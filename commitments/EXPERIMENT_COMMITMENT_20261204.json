@@ -1,0 +1,9 @@
+{
+  "commitment_id": "ERNOS-EXP-20261204-001",
+  "created_utc": "2026-12-04T10:02:00Z",
+  "author": "Maria Smith (Ernos Labs)",
+  "bytes": 3947,
+  "sha256": "32ce2a113dc3a5cd5df55aafefd76a4550f897bba83a8102c00cfe72634ac57d",
+  "status": "SEALED_BLIND_PREREGISTRATION",
+  "note": "Blind cryptographic SHA-256 pre-registration commitment for an upcoming public social experiment. Full unedited protocol file will be released against this exact digest at reveal."
+}
