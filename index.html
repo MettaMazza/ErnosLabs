@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ernos Labs — Echo, Smithian Fold Theory &amp; Ernos Language</title>
-  <meta name="description" content="Ernos Labs focuses on three open projects: Echo (local AI with lasting memory), Smithian Fold Theory (zero-parameter open science formalised in Lean 4), and the Ernos Programming Language.">
+  <meta name="description" content="Ernos Labs focuses on three open projects: Echo (local AI with lasting context), Smithian Fold Theory (zero-parameter open science formalised in Lean 4), and the Ernos Programming Language.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
   <script>
     (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=ada76896">
+  <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -59,14 +59,14 @@
   </header>
 
   <main id="main">
-    <!-- Hero: Crisp, balanced, fits cleanly above the fold -->
+    <!-- Hero: Clean, airy, visual diagram instead of duplicate text box -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">Independent Research Lab · Open Record</div>
+          <div class="eyebrow">Independent Research Lab · Open Source</div>
           <h1 class="display-title">Local AI, open science, and a language built for clarity.</h1>
           <p class="lead">
-            Ernos Labs centers on three open projects: <strong>Echo</strong> (local-first AI agents with lasting memory and offline research tools), <strong>Smithian Fold Theory</strong> (a zero-parameter scientific framework actively formalised in Lean 4), and the <strong>Ernos Programming Language</strong> (a compiled plain-English language that powers Echo).
+            Ernos Labs centers on three open works: <strong>Echo</strong>, <strong>Smithian Fold Theory</strong>, and the <strong>Ernos Programming Language</strong> — all published openly so anyone can read, run, and verify them.
           </p>
           <div class="btn-row">
             <a class="btn btn-echo" href="echo.html">Echo →</a>
@@ -75,207 +75,145 @@
           </div>
         </div>
 
-        <aside class="hero-summary-card" aria-label="Quick orientation">
-          <h2>The three core projects</h2>
-          <ul class="quick-index-list">
-            <li class="quick-index-item">
-              <span class="quick-dot echo" aria-hidden="true"></span>
-              <div>
-                <strong>Echo (Echo · EchoLite · EchoOffGrid)</strong>
-                <p>Persistent local AI agents for Mac, Android, and Discord with lasting memory, strict privacy boundaries, and offline libraries.</p>
-              </div>
-            </li>
-            <li class="quick-index-item">
-              <span class="quick-dot" aria-hidden="true"></span>
-              <div>
-                <strong>Smithian Fold Theory (SFT v4 &amp; v3)</strong>
-                <p>One starting point, one exact fold operation, zero free parameters — 1,483 / 2,781 entries verified in Lean 4 with 84,053 zero-axiom theorems, plus <span class="tabular" data-manifest-field="claims">2,777</span> searchable claims.</p>
-              </div>
-            </li>
-            <li class="quick-index-item">
-              <span class="quick-dot lang" aria-hidden="true"></span>
-              <div>
-                <strong>Ernos Programming Language</strong>
-                <p>Statically typed, memory-safe, self-hosting language (<code>.ep</code>) that reads like plain English and compiles to native C speed.</p>
-              </div>
-            </li>
-          </ul>
-        </aside>
+        <div class="hero-visual-card" aria-label="Ernos Labs three-pillar architecture diagram">
+          <svg viewBox="0 0 460 264" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram connecting Echo, Smithian Fold Theory, and Ernos Language">
+            <!-- Subtle connector lines -->
+            <path d="M230 86 L104 154" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M230 86 L356 154" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M192 188 L268 188" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5"/>
+
+            <!-- Top Node: Smithian Fold Theory -->
+            <rect x="85" y="18" width="290" height="68" rx="14" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.5"/>
+            <circle cx="111" cy="52" r="6" fill="var(--accent)"/>
+            <text x="128" y="47" fill="var(--ink)" font-family="Inter, sans-serif" font-size="14" font-weight="600">Smithian Fold Theory</text>
+            <text x="128" y="66" fill="var(--accent-ink)" font-family="JetBrains Mono, monospace" font-size="10.5">Lean 4 · 0 axioms · 2,781 claims</text>
+
+            <!-- Bottom-Left Node: Echo -->
+            <rect x="10" y="154" width="182" height="68" rx="14" fill="var(--echo-soft)" stroke="var(--echo-border)" stroke-width="1.5"/>
+            <circle cx="32" cy="188" r="6" fill="var(--echo)"/>
+            <text x="48" y="183" fill="var(--ink)" font-family="Inter, sans-serif" font-size="14" font-weight="600">Echo</text>
+            <text x="48" y="202" fill="var(--echo-ink)" font-family="JetBrains Mono, monospace" font-size="10.5">Local AI · Dev 1.9</text>
+
+            <!-- Bottom-Right Node: Ernos Language -->
+            <rect x="268" y="154" width="182" height="68" rx="14" fill="var(--lang-soft)" stroke="var(--lang-border)" stroke-width="1.5"/>
+            <circle cx="290" cy="188" r="6" fill="var(--lang)"/>
+            <text x="306" y="183" fill="var(--ink)" font-family="Inter, sans-serif" font-size="14" font-weight="600">Ernos Language</text>
+            <text x="306" y="202" fill="var(--lang-ink)" font-family="JetBrains Mono, monospace" font-size="10">v1.0.0 · Plain English</text>
+
+            <!-- Bridge label cleanly centered inside the 76px gap -->
+            <rect x="197" y="177" width="66" height="22" rx="11" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1"/>
+            <text x="230" y="191.5" text-anchor="middle" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="9">built with</text>
+
+            <!-- Bottom caption -->
+            <text x="230" y="250" text-anchor="middle" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="10">OPEN CODE · OPEN PROOFS · 14-BOOK LIBRARY</text>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <!-- Three Core Pillars Side-by-Side -->
+    <!-- Three Core Pillars (Compact, balanced cards — zero repetition) -->
     <section class="section section-subtle">
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">Three Core Pillars</div>
-            <h2 class="section-title">Start with what you came for</h2>
-            <p>Everything else on GitHub is a learning detour or experiment. These three projects are the real heart of Ernos Labs.</p>
+            <div class="eyebrow">Three Core Projects</div>
+            <h2 class="section-title">Start where you want</h2>
+            <p>Everything else on GitHub is a side detour for learning and experimenting. These three are the real work.</p>
           </div>
         </div>
 
         <div class="grid-3">
-          <!-- Pillar 1: Echo -->
           <article class="card pillar-card echo-pillar">
-            <div><span class="badge badge-echo">01 · Local AI Suite</span></div>
+            <div><span class="badge badge-echo">01 · Local AI</span></div>
             <h3>Echo</h3>
-            <p>
-              Local-first AI with lasting memory, private isolation, and offline research capabilities built to run on hardware you own.
-            </p>
-            <ul class="pillar-bullets">
-              <li><strong>Echo:</strong> Self-hosted Mac &amp; Discord agent with cross-session memory, private DM/Gmail isolation, voice, tools, and research HUD.</li>
-              <li><strong>EchoLite:</strong> Lightweight local cognitive agent (Qwen3.5-4B) for Mac &amp; Android with SQLite memory, <code>Me.txt</code> identity, and offline Wikipedia.</li>
-              <li><strong>EchoOffGrid:</strong> Offline library &amp; research workstation with OpenGov, OpenCorpo, maps, Tor browsing, and EchoLite integration.</li>
+            <p>A self-hosted AI with lasting local memory, private isolation, native tools, local voice, and a Discord community home — built in Ernos.</p>
+            <ul class="clean-list">
+              <li>Full-context <code>llama.cpp</code> on Apple Silicon</li>
+              <li>Inspectable reasoning, research HUD &amp; gated RSI</li>
             </ul>
             <div class="card-footer-links">
               <a class="btn btn-echo btn-sm" href="echo.html">Explore Echo →</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </article>
 
-          <!-- Pillar 2: Smithian Fold Theory -->
           <article class="card pillar-card sft-pillar">
             <div><span class="badge badge-sft">02 · Open Science</span></div>
             <h3>Smithian Fold Theory</h3>
-            <p>
-              A unified scientific model by Maria Smith working strictly in exact positive fractions on <code>(0, 1]</code> with zero fitted parameters.
-            </p>
-            <ul class="pillar-bullets">
-              <li><strong>SFT v4 in Lean 4.35.0:</strong> 1,483 / 2,781 entries verified across 84,053 theorems and 201,003 declarations with zero axiom dependencies.</li>
-              <li><strong>Knowledge Tree:</strong> Search <span class="tabular" data-manifest-field="claims">2,777</span> registered claims across <span data-manifest-field="branches">15</span> branches with dependencies &amp; SHA-256 receipts.</li>
-              <li><strong>Papers &amp; Library:</strong> 16 V3 Zenodo papers, Edition 0.6 PDF, and 14 full books readable in the browser.</li>
+            <p>One starting point, one exact fold on <code>(0, 1]</code>, zero free parameters — actively formalised 1:1 in Lean 4 with zero axiom dependencies.</p>
+            <ul class="clean-list">
+              <li><strong>1,483 / 2,781</strong> entries verified in Lean 4.35.0</li>
+              <li><span class="tabular" data-manifest-field="claims">2,781</span> claims across <span data-manifest-field="branches">15</span> branches + 16 V3 papers</li>
             </ul>
             <div class="card-footer-links">
               <a class="btn btn-primary btn-sm" href="sft.html">Explore SFT →</a>
-              <a class="btn btn-ghost btn-sm" href="knowledge-tree.html">Knowledge Tree</a>
+              <a class="btn btn-secondary btn-sm" href="knowledge-tree.html">Knowledge Tree</a>
             </div>
           </article>
 
-          <!-- Pillar 3: Ernos Programming Language -->
           <article class="card pillar-card lang-pillar">
             <div><span class="badge badge-lang">03 · Language</span></div>
             <h3>Ernos Language</h3>
-            <p>
-              A compiled, statically typed, memory-safe language (<code>ErnosPlain</code>) designed to read like English and run like C — used to build Echo.
-            </p>
-            <ul class="pillar-bullets">
-              <li><strong>Plain-English syntax:</strong> Indented instructions with zero curly braces or semicolons.</li>
-              <li><strong>Native C speed:</strong> Compiles via <code>clang -O2</code>/<code>-O3</code>, plus WASM, JS, Python, and LLVM IR targets.</li>
-              <li><strong>Self-hosting (v1.0.0):</strong> Rust reference compiler plus Rust-free Clang bootstrap reaching a byte-identical 3-stage fixpoint.</li>
+            <p>A compiled, statically typed, memory-safe programming language that reads like plain English and compiles to native C speed.</p>
+            <ul class="clean-list">
+              <li>No braces or semicolons; type &amp; borrow checked</li>
+              <li>Self-hosting (<code>v1.0.0</code>, MIT) with 3-stage Clang fixpoint</li>
             </ul>
             <div class="card-footer-links">
               <a class="btn btn-lang btn-sm" href="ernos.html">Explore Ernos →</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/MettaMazza/Ernos-Programming-Language" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Ernos-Programming-Language" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- How to Start (4 Clear Visitor Paths) -->
-    <section class="section">
+    <!-- Live Numbers & Quick Archive Access -->
+    <section class="section section-tight">
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">New Here?</div>
-            <h2 class="section-title">Four quick ways to jump in</h2>
-            <p>Whether you want to run local AI, verify Lean proofs, write plain-English code, or read a book, start straight where you want.</p>
+            <div class="eyebrow">Public Record</div>
+            <h2 class="section-title">Open numbers you can check yourself</h2>
           </div>
-        </div>
-
-        <div class="grid-4">
-          <a class="card card-interactive" href="echo.html#suite">
-            <span class="badge badge-echo" style="width:fit-content;">01 · Run local AI</span>
-            <h3 class="card-title mt-16">Compare the Echo suite</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem; margin-bottom:14px;">
-              See Echo, EchoLite, and EchoOffGrid side by side for Mac, Android, and Discord.
-            </p>
-            <span class="mono" style="margin-top:auto; font-size:0.82rem; color:var(--echo-ink);">Go to Echo →</span>
-          </a>
-
-          <a class="card card-interactive" href="sft.html">
-            <span class="badge badge-sft" style="width:fit-content;">02 · Verify SFT v4</span>
-            <h3 class="card-title mt-16">Inspect Lean 4 proofs</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem; margin-bottom:14px;">
-              Check the 1,483 / 2,781 verified entries, 84,053 theorems, and Edition 0.6 PDF.
-            </p>
-            <span class="mono" style="margin-top:auto; font-size:0.82rem; color:var(--accent-ink);">Open SFT v4 →</span>
-          </a>
-
-          <a class="card card-interactive" href="ernos.html#tour">
-            <span class="badge badge-lang" style="width:fit-content;">03 · Read Ernos code</span>
-            <h3 class="card-title mt-16">Take the syntax tour</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem; margin-bottom:14px;">
-              Compare Ernos vs Rust and C, explore structs and channels, and build in one minute.
-            </p>
-            <span class="mono" style="margin-top:auto; font-size:0.82rem; color:var(--lang-ink);">See Ernos →</span>
-          </a>
-
-          <a class="card card-interactive" href="library.html">
-            <span class="badge" style="width:fit-content;">04 · Read the books</span>
-            <h3 class="card-title mt-16">Open the Library</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem; margin-bottom:14px;">
-              Read all 14 books — including <em>Behind the Creator</em> and <em>The One and the Fold</em> — right in your browser.
-            </p>
-            <span class="mono" style="margin-top:auto; font-size:0.82rem; color:var(--ink);">Browse Library →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Live Public Record Snapshot -->
-    <section class="section section-tight section-bordered">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="eyebrow">Public Record At A Glance</div>
-            <h2 class="section-title">Open numbers, directly from the published snapshots</h2>
-          </div>
-          <div class="mono muted" style="font-size:0.8rem;">
-            SFT snapshot rev <span data-manifest-field="revision">b0691f43f76f</span> · updated <span data-manifest-field="updated">3 Aug 2026</span>
+          <div class="link-strip">
+            <a href="knowledge-tree.html">Knowledge Tree →</a>
+            <a href="papers.html">16 Papers →</a>
+            <a href="library.html">14-Book Library →</a>
           </div>
         </div>
 
         <div class="metrics-strip">
           <div class="metric-box">
             <div class="metric-value">84,053</div>
-            <div class="metric-label">Lean 4 theorems proved (SFT v4)</div>
-            <div class="metric-sub">0 axiom dependencies · 1,483 / 2,781 entries</div>
+            <div class="metric-label">Lean 4 theorems proved</div>
+            <div class="metric-sub">0 axioms · 1,483 / 2,781 entries</div>
           </div>
           <div class="metric-box">
-            <div class="metric-value" data-manifest-field="claims">2,777</div>
-            <div class="metric-label">Registered SFT v3 claims</div>
-            <div class="metric-sub"><span data-manifest-field="papers">16</span> V3 papers · <span data-manifest-field="branches">15</span> branches</div>
+            <div class="metric-value" data-manifest-field="claims">2,781</div>
+            <div class="metric-label">Registered SFT claims</div>
+            <div class="metric-sub"><span data-manifest-field="papers">16</span> papers · rev <span data-manifest-field="revision">76f1b34e9e96</span></div>
           </div>
           <div class="metric-box">
-            <div class="metric-value">3</div>
-            <div class="metric-label">Echo local-AI editions</div>
-            <div class="metric-sub">Echo · EchoLite · EchoOffGrid</div>
+            <div class="metric-value">Dev 1.9</div>
+            <div class="metric-label">Echo local AI runtime</div>
+            <div class="metric-sub">Apple Silicon · Browser · Discord</div>
           </div>
           <div class="metric-box">
             <div class="metric-value">v1.0.0</div>
-            <div class="metric-label">Ernos Programming Language</div>
-            <div class="metric-sub">84/84 tests · 3-stage self-hosted fixpoint</div>
+            <div class="metric-label">Ernos Language (MIT)</div>
+            <div class="metric-sub">84/84 tests · 14 books in Library</div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Quiet Mission Banner -->
-    <section class="section section-tight">
-      <div class="container">
-        <div class="card" style="padding:32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
-          <div style="max-width:62ch;">
-            <div class="eyebrow">Why Ernos Labs Exists</div>
-            <h2 class="section-title" style="margin-bottom:8px;">Knowledge held in public, not locked behind rent.</h2>
-            <p class="secondary mb-0">
-              Built independently by Maria &amp; Matthew Smith and working toward becoming a nonprofit research lab — so scientific claims can be rerun by anyone, personal AI stays on your own hardware, and programming reads like plain English.
-            </p>
+        <div class="card mt-24" style="padding:24px 28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+          <div style="max-width:60ch;">
+            <strong style="display:block; font-size:1.05rem; margin-bottom:4px;">Built by Maria &amp; Matthew Smith</strong>
+            <p class="secondary mb-0" style="font-size:0.93rem;">Independent research working toward a nonprofit lab — where knowledge is inspectable, reproducible, and held in public.</p>
           </div>
           <div class="btn-row" style="margin-top:0;">
-            <a class="btn btn-secondary" href="about.html">About &amp; Contact</a>
-            <a class="btn btn-ghost" href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Join Discord ↗</a>
+            <a class="btn btn-secondary btn-sm" href="about.html">About &amp; Contact</a>
+            <a class="btn btn-secondary btn-sm" href="library.html#behind-the-creator">Read Behind the Creator</a>
           </div>
         </div>
       </div>
@@ -297,7 +235,7 @@
           <h4>Echo &amp; Language</h4>
           <ul>
             <li><a href="echo.html">Echo Overview</a></li>
-            <li><a href="echo.html#suite">Echo, EchoLite &amp; EchoOffGrid</a></li>
+            <li><a href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a></li>
             <li><a href="ernos.html">Ernos Programming Language</a></li>
             <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
           </ul>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ernos Programming Language (ErnosPlain) | Ernos Labs</title>
-  <meta name="description" content="Ernos (ErnosPlain) is a compiled, statically typed, memory-safe, self-hosting programming language with plain-English syntax — MIT-licensed and used to build Echo and EchoLite.">
+  <meta name="description" content="Ernos (ErnosPlain) is a compiled, statically typed, memory-safe, self-hosting programming language with plain-English syntax — MIT-licensed and used to build Echo.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
   <script>
     (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=ada76896">
+  <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -59,88 +59,50 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Balanced 2-Column Hero -->
     <section class="hero-compact">
-      <div class="container">
-        <div class="eyebrow lang">Ernos Programming Language (ErnosPlain · v1.0.0 · MIT)</div>
-        <h1 class="page-title">Code that reads like English. Runs like C.</h1>
-        <p class="lead">
-          Ernos is a compiled, statically typed, memory-safe programming language designed to read like clear instructions — no curly braces, no semicolons, no unnecessary syntax noise. It builds itself through a verified self-hosting chain and is the language used to build <a href="echo.html">Echo and EchoLite</a>.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-lang" href="https://github.com/MettaMazza/Ernos-Programming-Language" target="_blank" rel="noopener">GitHub Repository ↗</a>
-          <a class="btn btn-secondary" href="#tour">See How It Reads ↓</a>
-          <a class="btn btn-secondary" href="#install">Build In One Minute ↓</a>
-          <a class="btn btn-ghost" href="https://github.com/MettaMazza/Ernos-Programming-Language/blob/main/LANGUAGE_REFERENCE.md" target="_blank" rel="noopener">Language Reference ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 Core Strengths -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="eyebrow lang">Why Ernos Exists</div>
-            <h2 class="section-title">Software that does not begin with exclusion</h2>
-            <p>Readable enough to follow on first glance, strict enough to catch memory and type errors before a program ever runs.</p>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow lang">Ernos Programming Language · v1.0.0 · MIT</div>
+          <h1 class="page-title">Code that reads like English. Runs like C.</h1>
+          <p class="lead">
+            Compiled, statically typed, memory-safe, and self-hosting — with no curly braces and no semicolons. Ernos compiles via <code>clang -O2</code> (plus WASM, JS, Python, and LLVM IR) and is the language used to build <a href="echo.html">Echo</a>.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-lang" href="https://github.com/MettaMazza/Ernos-Programming-Language" target="_blank" rel="noopener">GitHub Repository ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/MettaMazza/Ernos-Programming-Language/blob/main/LANGUAGE_REFERENCE.md" target="_blank" rel="noopener">Language Reference ↗</a>
           </div>
         </div>
 
-        <div class="grid-4">
-          <article class="card">
-            <span class="badge badge-lang" style="width:fit-content;">01 · Syntax</span>
-            <h3 class="card-title mt-16">Plain English</h3>
-            <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">
-              Write <code>define</code>, <code>set x to</code>, <code>define structure</code>, <code>define choice</code>, and <code>check</code> — indented blocks with zero braces or semicolons.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="badge badge-lang" style="width:fit-content;">02 · Speed</span>
-            <h3 class="card-title mt-16">Compiles to native C</h3>
-            <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">
-              Emits C compiled with <code>clang -O2</code> (or <code>-O3 -flto</code> in release mode), matching hand-written C — <code>fib(35)</code> runs in <strong>0.03 s</strong> on Apple Silicon.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="badge badge-lang" style="width:fit-content;">03 · Safety</span>
-            <h3 class="card-title mt-16">Types &amp; ownership</h3>
-            <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">
-              Unification type inference plus compile-time borrow checking reject use-after-move, modify-while-borrowed, and unsafe cross-thread references.
-            </p>
-          </article>
-
-          <article class="card">
-            <span class="badge badge-lang" style="width:fit-content;">04 · Independence</span>
-            <h3 class="card-title mt-16">Self-hosting compiler</h3>
-            <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">
-              Ships with both the Rust reference compiler (<code>ernos</code>) and <code>epc</code> — a ~7,100-line compiler written in Ernos that bootstraps from Clang alone to a 3-stage fixpoint.
-            </p>
-          </article>
-        </div>
+        <aside class="hero-visual-card" aria-label="Ernos compiler verification gates">
+          <ul class="hero-spec-list">
+            <li class="hero-spec-row"><span>Reference suite (<code>ernos</code>)</span><strong>84 / 84 passing</strong></li>
+            <li class="hero-spec-row"><span>Self-hosted parity (<code>epc</code>)</span><strong>55 / 55 (+ 12/12 errors)</strong></li>
+            <li class="hero-spec-row"><span>Differential parity</span><strong>43 / 43 byte-identical</strong></li>
+            <li class="hero-spec-row"><span>Self-hosting bootstrap</span><strong>3-stage Clang fixpoint</strong></li>
+            <li class="hero-spec-row"><span>Ecosystem</span><strong>24 stdlib · 29 C FFI</strong></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <!-- Interactive Code Tour -->
+    <!-- Interactive Code Tour (Equal-height panels, safe wrapping, high-contrast headers) -->
     <section class="section section-subtle" id="tour">
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow lang">Interactive Syntax Tour</div>
-            <h2 class="section-title">See how real Ernos programs read</h2>
-            <p>Every snippet below is valid Ernos (<code>.ep</code>) directly from the <code>Ernos-Programming-Language</code> repository.</p>
+            <div class="eyebrow lang">Syntax Tour</div>
+            <h2 class="section-title">How real Ernos code reads</h2>
           </div>
-          <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Ernos-Programming-Language/blob/main/examples/bakery.ep" target="_blank" rel="noopener">Read flagship demo (bakery.ep) ↗</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Ernos-Programming-Language/blob/main/examples/bakery.ep" target="_blank" rel="noopener">Read bakery.ep demo ↗</a>
         </div>
 
         <div class="filter-tabs" data-tour-tabs role="group" aria-label="Ernos syntax examples">
           <button type="button" class="tab-btn active" data-tour-target="compare" aria-pressed="true">Compare vs Rust &amp; C</button>
           <button type="button" class="tab-btn" data-tour-target="structs" aria-pressed="false">Structs &amp; Methods</button>
-          <button type="button" class="tab-btn" data-tour-target="choices" aria-pressed="false">Choices &amp; Pattern Matching</button>
-          <button type="button" class="tab-btn" data-tour-target="concurrency" aria-pressed="false">Channels &amp; Concurrency</button>
-          <button type="button" class="tab-btn" data-tour-target="ffi" aria-pressed="false">Modules &amp; C FFI</button>
+          <button type="button" class="tab-btn" data-tour-target="choices" aria-pressed="false">Choices &amp; Matching</button>
+          <button type="button" class="tab-btn" data-tour-target="concurrency" aria-pressed="false">Concurrency</button>
+          <button type="button" class="tab-btn" data-tour-target="ffi" aria-pressed="false">Modules &amp; FFI</button>
         </div>
 
         <!-- Tab 1: Compare vs Rust & C -->
@@ -165,7 +127,7 @@ define main:
             <div class="code-panel">
               <div class="code-panel-head">
                 <span>factorial.rs (Rust)</span>
-                <span class="muted">Reference</span>
+                <span>Reference</span>
               </div>
               <pre><code>fn factorial(n: i64) -&gt; i64 {
     if n &lt; 2 {
@@ -183,7 +145,7 @@ fn main() {
             <div class="code-panel">
               <div class="code-panel-head">
                 <span>factorial.c (C)</span>
-                <span class="muted">Reference</span>
+                <span>Reference</span>
               </div>
               <pre><code>#include &lt;stdio.h&gt;
 
@@ -227,7 +189,7 @@ define main:
 
             <div class="code-panel">
               <div class="code-panel-head">
-                <span>examples/bakery.ep — Real method with Outcome choice</span>
+                <span>examples/bakery.ep — Method with Outcome</span>
                 <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
               </div>
               <pre><code>define sell on Pastry with qty as Int returning Outcome:
@@ -245,7 +207,7 @@ define main:
         <div class="tour-panel" data-tour-panel="choices">
           <div class="code-panel">
             <div class="code-panel-head">
-              <span>shapes.ep — Tagged unions (choice) &amp; exhaustive pattern matching (check)</span>
+              <span>shapes.ep — Choice enums &amp; exhaustive pattern matching</span>
               <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
             </div>
             <pre><code>define choice Shape:
@@ -270,7 +232,7 @@ define main:
         <div class="tour-panel" data-tour-panel="concurrency">
           <div class="code-panel">
             <div class="code-panel-head">
-              <span>channels.ep — Typed threads &amp; message channels (checked for Send/Sync safety)</span>
+              <span>channels.ep — Spawned threads &amp; typed channels</span>
               <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
             </div>
             <pre><code>define worker with id as Int and ch:
@@ -293,7 +255,7 @@ define main:
           <div class="grid-2">
             <div class="code-panel">
               <div class="code-panel-head">
-                <span>import_math.ep — Namespaced standard library import</span>
+                <span>import_math.ep — Standard library</span>
                 <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
               </div>
               <pre><code>import "math" as m
@@ -306,7 +268,7 @@ define main:
 
             <div class="code-panel">
               <div class="code-panel-head">
-                <span>ffi_dlopen.ep — Direct dynamic C library calls</span>
+                <span>ffi_dlopen.ep — Dynamic C FFI</span>
                 <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
               </div>
               <pre><code>define main:
@@ -322,85 +284,25 @@ define main:
       </div>
     </section>
 
-    <!-- Compiler Pipeline & Verification Matrix -->
-    <section class="section">
+    <!-- Build In One Minute -->
+    <section class="section" id="install">
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow lang">Under The Hood</div>
-            <h2 class="section-title">From plain English to native binaries — and self-hosted parity</h2>
-            <p>Two independent compiler paths (Rust <code>ernos</code> and self-hosted <code>epc</code>) share one C runtime and are cross-checked on every test gate.</p>
+            <div class="eyebrow lang">Build &amp; Run</div>
+            <h2 class="section-title">Compile on macOS or Linux in one minute</h2>
+            <p>Use the Rust reference toolchain (with REPL, LSP, formatter, and transpilers) or bootstrap <code>epc</code> using only <code>clang</code>.</p>
           </div>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num" style="background:var(--lang-soft); border-color:var(--lang-border); color:var(--lang-ink);">1</div>
-            <h3>Source <code>.ep</code></h3>
-            <p>Readable plain-English source files, or transpiled in from Python, C, JS, Go, Rust, Ruby, Java, or TypeScript.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num" style="background:var(--lang-soft); border-color:var(--lang-border); color:var(--lang-ink);">2</div>
-            <h3>Lexer &amp; parser</h3>
-            <p>Indentation-aware grammar supporting natural phrasing, structs, traits, enums, and f-strings.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num" style="background:var(--lang-soft); border-color:var(--lang-border); color:var(--lang-ink);">3</div>
-            <h3>Type &amp; borrow check</h3>
-            <p>HM unification inference plus compile-time ownership, borrow-conflict, and thread-safety checks.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num" style="background:var(--lang-soft); border-color:var(--lang-border); color:var(--lang-ink);">4</div>
-            <h3>Multi-target emit</h3>
-            <p>Emits C by default, plus WebAssembly (<code>--wasm</code>), ARM64/x86-64 native assembly, LLVM IR, JS, or Python.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num" style="background:var(--lang-soft); border-color:var(--lang-border); color:var(--lang-ink);">5</div>
-            <h3>Native binary</h3>
-            <p>Compiled via <code>clang -O2</code> / <code>-O3 -flto</code> with generational GC (stripped from pure numeric functions).</p>
-          </div>
-        </div>
-
-        <div class="metrics-strip mt-24">
-          <div class="metric-box">
-            <div class="metric-value">84 / 84</div>
-            <div class="metric-label">Reference compiler tests</div>
-            <div class="metric-sub">67 primary · 6 conformance · 11 forensic</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-value">55 / 55</div>
-            <div class="metric-label">Self-hosted <code>epc</code> parity</div>
-            <div class="metric-sub">+ 12/12 compile-error rejections</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-value">43 / 43</div>
-            <div class="metric-label">Adversarial differential tests</div>
-            <div class="metric-sub">Byte-identical output: <code>ernos</code> == <code>epc</code></div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-value">24 + 29</div>
-            <div class="metric-label">Stdlib modules &amp; C FFI bindings</div>
-            <div class="metric-sub">HTTP, SQL, JSON, Crypto, Raylib, SQLite…</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Build & Run In One Minute -->
-    <section class="section section-subtle" id="install">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="eyebrow lang">Get Started</div>
-            <h2 class="section-title">Build Ernos in one minute (macOS &amp; Linux)</h2>
-            <p>Build the full Rust toolchain (including REPL, LSP, formatter, and transpilers) — or bootstrap the self-hosted <code>epc</code> compiler using only <code>clang</code> with zero Rust dependency.</p>
+          <div class="link-strip">
+            <a href="https://github.com/MettaMazza/Ernos-Programming-Language/blob/main/spec/ernos-spec.md" target="_blank" rel="noopener">Language Spec ↗</a>
+            <a href="https://github.com/MettaMazza/Ernos-Programming-Language/tree/main/conformance" target="_blank" rel="noopener">Conformance Suite ↗</a>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="code-panel">
             <div class="code-panel-head">
-              <span>Option 1 · Reference compiler &amp; full toolchain (Rust + Clang)</span>
+              <span>Full toolchain (Rust + Clang)</span>
               <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
             </div>
             <pre><code>git clone https://github.com/MettaMazza/Ernos-Programming-Language.git
@@ -411,7 +313,7 @@ cargo build --release
 
           <div class="code-panel">
             <div class="code-panel-head">
-              <span>Option 2 · Rust-free self-hosted bootstrap (Clang only)</span>
+              <span>Rust-free self-hosted bootstrap (Clang only)</span>
               <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
             </div>
             <pre><code>git clone https://github.com/MettaMazza/Ernos-Programming-Language.git
@@ -419,13 +321,6 @@ cd Ernos-Programming-Language
 bash bootstrap/build.sh
 bash bootstrap/verify.sh</code></pre>
           </div>
-        </div>
-
-        <div class="btn-row">
-          <a class="btn btn-lang" href="https://github.com/MettaMazza/Ernos-Programming-Language" target="_blank" rel="noopener">Open GitHub Repository ↗</a>
-          <a class="btn btn-secondary" href="https://github.com/MettaMazza/Ernos-Programming-Language/blob/main/spec/ernos-spec.md" target="_blank" rel="noopener">Language Specification ↗</a>
-          <a class="btn btn-secondary" href="https://github.com/MettaMazza/Ernos-Programming-Language/blob/main/LANGUAGE_REFERENCE.md" target="_blank" rel="noopener">Language Reference ↗</a>
-          <a class="btn btn-ghost" href="https://github.com/MettaMazza/Ernos-Programming-Language/tree/main/conformance" target="_blank" rel="noopener">Conformance Suite ↗</a>
         </div>
       </div>
     </section>
@@ -446,7 +341,7 @@ bash bootstrap/verify.sh</code></pre>
           <h4>Echo &amp; Language</h4>
           <ul>
             <li><a href="echo.html">Echo Overview</a></li>
-            <li><a href="echo.html#suite">Echo, EchoLite &amp; EchoOffGrid</a></li>
+            <li><a href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a></li>
             <li><a href="ernos.html">Ernos Programming Language</a></li>
             <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
           </ul>

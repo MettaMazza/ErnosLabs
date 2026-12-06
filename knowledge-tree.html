@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knowledge Tree — Smithian Fold Theory | Ernos Labs</title>
-  <meta name="description" content="Search and inspect every registered claim in Smithian Fold Theory — dependencies, downstream links, controls, excluded inputs, and SHA-256 evidence receipts.">
+  <meta name="description" content="Search every registered claim in Smithian Fold Theory — dependencies, downstream links, controls, excluded inputs, and SHA-256 GitHub receipts.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
   <script>
     (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=ada76896">
+  <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -61,18 +61,18 @@
   <main id="main">
     <section class="hero-compact">
       <div class="container">
-        <div class="eyebrow">Interactive Claim Ledger · SFT v3</div>
+        <div class="eyebrow">SFT Knowledge Tree</div>
         <h1 class="page-title">Follow the reasoning, not a sales pitch.</h1>
         <p class="lead">
-          Search every registered claim in Smithian Fold Theory. Click any card to inspect its full statement, jump across upstream and downstream dependencies, review excluded inputs and controls, and open its SHA-256 receipts directly on GitHub.
+          Search every registered claim in Smithian Fold Theory. Click any card to inspect dependencies, controls, and SHA-256 GitHub receipts.
         </p>
-        <div class="status-banner mt-24">
+        <div class="status-banner mt-16">
           <span>
-            Model snapshot: <strong class="tabular" data-manifest-field="claims">2,777</strong> claims ·
-            <strong data-manifest-field="branches">15</strong> scientific branches ·
-            rev <code data-manifest-field="revision">b0691f43f76f</code> (<span data-manifest-field="updated">3 Aug 2026</span>)
+            <strong class="tabular" data-manifest-field="claims">2,781</strong> claims ·
+            <strong data-manifest-field="branches">15</strong> branches ·
+            rev <code data-manifest-field="revision">76f1b34e9e96</code>
           </span>
-          <a href="https://github.com/MettaMazza/ernos-labs-sft-platform" target="_blank" rel="noopener">Inspect full source repository ↗</a>
+          <a href="https://github.com/MettaMazza/ernos-labs-sft-platform" target="_blank" rel="noopener">Source repository ↗</a>
         </div>
       </div>
     </section>
@@ -84,32 +84,32 @@
             type="search"
             id="claim-search"
             class="search-input"
-            placeholder="Search by claim ID, title, or phrase (e.g. fine structure, One, Fold, entropy)…"
+            placeholder="Search claim ID, title, or keyword…"
             aria-label="Search claims"
           >
           <select id="claim-branch" class="select-input" aria-label="Filter by branch">
             <option value="">All branches</option>
           </select>
-          <select id="claim-scope" class="select-input" aria-label="Filter by validation scope" style="flex:0 1 200px;">
-            <option value="all">All claim statuses</option>
-            <option value="replicated">Independently replicated</option>
-            <option value="roots">Root claims (0 dependencies)</option>
+          <select id="claim-scope" class="select-input" aria-label="Filter by validation scope" style="flex:0 1 190px;">
+            <option value="all">All statuses</option>
+            <option value="replicated">Replicated</option>
+            <option value="roots">Root claims (0 deps)</option>
           </select>
           <button type="button" id="reset-filters" class="btn btn-secondary btn-sm">Reset</button>
         </div>
 
-        <div class="status-banner" style="margin-bottom:20px;">
-          <span id="claims-count-status">Loading claim dataset…</span>
-          <span class="muted" style="font-size:0.82rem;">Click any claim card to open full dependency &amp; receipt inspector</span>
+        <div class="status-banner" style="margin-bottom:16px;">
+          <span id="claims-count-status">Loading claims…</span>
+          <span class="muted" style="font-size:0.82rem;">Click any card to inspect dependencies &amp; receipts</span>
         </div>
 
         <div class="claims-grid" id="claims-grid">
           <div class="card" style="grid-column:1 / -1;">
-            <p class="secondary mb-0">Loading registered SFT claims from <code>assets/data/sft/claims.json</code>…</p>
+            <p class="secondary mb-0">Loading registered SFT claims…</p>
           </div>
         </div>
 
-        <div style="text-align:center; margin-top:28px;">
+        <div style="text-align:center; margin-top:24px;">
           <button type="button" id="load-more-claims" class="btn btn-secondary hidden">Load more claims</button>
         </div>
       </div>
@@ -120,11 +120,13 @@
   <div class="modal-backdrop" id="claim-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="claim-modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
-        <div>
+        <div class="modal-header-main">
           <div class="claim-id" id="claim-modal-id"></div>
-          <h2 id="claim-modal-title" style="font-size:1.3rem; margin-top:4px;">Claim Detail</h2>
+          <h2 id="claim-modal-title" style="font-size:1.22rem; margin-top:4px;">Claim Detail</h2>
         </div>
-        <button type="button" class="modal-close" id="claim-modal-close" aria-label="Close claim inspector">×</button>
+        <div class="modal-header-actions">
+          <button type="button" class="modal-close" id="claim-modal-close" aria-label="Close claim inspector">×</button>
+        </div>
       </div>
       <div class="modal-body" id="claim-modal-body"></div>
     </div>
@@ -145,7 +147,7 @@
           <h4>Echo &amp; Language</h4>
           <ul>
             <li><a href="echo.html">Echo Overview</a></li>
-            <li><a href="echo.html#suite">Echo, EchoLite &amp; EchoOffGrid</a></li>
+            <li><a href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a></li>
             <li><a href="ernos.html">Ernos Programming Language</a></li>
             <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
           </ul>
@@ -180,6 +182,6 @@
   </footer>
 
   <script src="assets/js/site.js?v=8d7369d0"></script>
-  <script src="assets/js/knowledge-tree.js?v=75bf8bb9"></script>
+  <script src="assets/js/knowledge-tree.js?v=520b99a6"></script>
 </body>
 </html>

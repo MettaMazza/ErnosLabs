@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smithian Fold Theory — SFT v4 Lean Verification, Guide &amp; Model | Ernos Labs</title>
-  <meta name="description" content="Smithian Fold Theory: native Lean 4.35.0 formalisation (1,483 / 2,781 entries, 84,053 zero-axiom theorems), plain-English guide, live Fold Explorer, 15 branches, and open Knowledge Tree.">
+  <title>Smithian Fold Theory — SFT v4 Lean 4 &amp; Open Model | Ernos Labs</title>
+  <meta name="description" content="Smithian Fold Theory: native Lean 4.35.0 formalisation (1,483 / 2,781 entries, 84,053 zero-axiom theorems), plain-English guide, live Fold Explorer, and 15 branches.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
   <script>
     (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=ada76896">
+  <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -59,19 +59,18 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Tight Hero -->
     <section class="hero-compact">
       <div class="container">
-        <div class="eyebrow">Smithian Fold Theory (SFT) · Active Lean 4 Formalisation</div>
+        <div class="eyebrow">Smithian Fold Theory · SFT v4 (Lean 4.35.0)</div>
         <h1 class="page-title">One starting point. One operation. Zero free parameters.</h1>
         <p class="lead">
-          Developed by Maria Smith, Smithian Fold Theory builds mathematics, physics, computation, chemistry, biology, and consciousness from a single exact operation on positive fractions in <code>(0, 1]</code>. The complete 2,781-entry V3 model is actively being formalised 1:1 in <strong>Lean 4.35.0</strong> with zero axiom dependencies.
+          Developed by Maria Smith, Smithian Fold Theory builds mathematics, physics, computation, chemistry, biology, and consciousness from one exact fold on positive fractions in <code>(0, 1]</code> — actively formalised 1:1 in Lean 4 with zero axiom dependencies.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED" target="_blank" rel="noopener">Inspect SFT v4 in Lean ↗</a>
-          <a class="btn btn-secondary" href="https://zenodo.org/records/24640113/files/SFT_PAPER.pdf" target="_blank" rel="noopener">Read Edition 0.6 PDF ↗</a>
-          <a class="btn btn-secondary" href="knowledge-tree.html">Browse Knowledge Tree →</a>
-          <a class="btn btn-ghost" href="#guide">Plain-English Guide ↓</a>
+          <a class="btn btn-primary" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED" target="_blank" rel="noopener">SFT v4 Lean Repo ↗</a>
+          <a class="btn btn-secondary" href="https://zenodo.org/records/24640113/files/SFT_PAPER.pdf" target="_blank" rel="noopener">Edition 0.6 PDF ↗</a>
+          <a class="btn btn-secondary" href="knowledge-tree.html">Knowledge Tree →</a>
         </div>
       </div>
     </section>
@@ -80,162 +79,133 @@
     <section class="section section-subtle" id="lean-v4">
       <div class="container">
         <div class="progress-panel">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:flex-start;">
-            <div style="max-width:68ch;">
-              <div class="eyebrow">Current Active Frontier · SFT v4 (Lean 4.35.0)</div>
-              <h2 class="section-title" style="margin-bottom:8px;">Native Lean 4 formalisation — zero axioms, 1:1 parity with V3</h2>
-              <p class="secondary mb-0">
-                <code>SFT-v4-LEAN-VERIFIED</code> translates all 2,781 registered V3 entries (pinned to commit <code>76f1b34</code>) into native Lean proofs — preserving exact definitions, constraints, dependency order, and candidate records with every declaration audited for zero axiom dependencies and zero free parameters.
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:flex-start;">
+            <div style="max-width:64ch;">
+              <h2 class="section-title">SFT v4 Native Lean 4 Formalisation</h2>
+              <p class="secondary mb-0" style="font-size:0.95rem;">
+                Translating all 2,781 registered V3 entries (pinned to commit <code>76f1b34</code>) into native Lean 4.35.0 with 1:1 correspondence and zero hidden axioms.
               </p>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <span class="badge badge-ok">0 Axiom Dependencies</span>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="badge badge-ok">0 Axioms</span>
               <span class="badge badge-sft">Lean 4.35.0</span>
-              <span class="badge">Commit efafe2a · 4 Dec 2026</span>
+              <span class="badge">efafe2a · 4 Dec 2026</span>
             </div>
           </div>
 
-          <div class="mt-24">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:0.9rem; font-weight:500;">
-              <span>Verified V3 entries: <strong class="tabular">1,483 / 2,781</strong> (53.3% complete · 1,298 remaining)</span>
-              <span class="muted">Active milestone: 1,500 entries (checkpoints every 250: 1,500 → 1,750 → 2,000 → 2,250 → 2,500 → 2,750 → 2,781)</span>
+          <div class="mt-16">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:0.88rem;">
+              <span>Verified entries: <strong class="tabular">1,483 / 2,781</strong> (53.3%)</span>
+              <span class="muted">Next checkpoint: 1,500 (milestones every 250)</span>
             </div>
             <div class="progress-bar-track" role="progressbar" aria-valuenow="53" aria-valuemin="0" aria-valuemax="100" aria-label="SFT v4 Lean formalisation progress">
               <div class="progress-bar-fill"></div>
             </div>
           </div>
 
-          <div class="metrics-strip mt-24">
+          <div class="metrics-strip mt-16">
             <div class="metric-box">
               <div class="metric-value">84,053</div>
               <div class="metric-label">Lean theorems proved</div>
-              <div class="metric-sub">All audited with 0 axiom dependencies</div>
+              <div class="metric-sub">0 axiom dependencies</div>
             </div>
             <div class="metric-box">
               <div class="metric-value">201,003</div>
               <div class="metric-label">Declarations audited</div>
-              <div class="metric-sub">Definitions &amp; theorems checked by Audit.lean</div>
+              <div class="metric-sub">Checked by Audit.lean</div>
             </div>
             <div class="metric-box">
               <div class="metric-value">532,310</div>
               <div class="metric-label">Candidate records matched</div>
-              <div class="metric-sub">100% 1:1 parity to pinned V3 source</div>
+              <div class="metric-sub">1:1 parity to V3 source</div>
             </div>
             <div class="metric-box">
               <div class="metric-value">Ed. 0.6</div>
-              <div class="metric-label">Published Zenodo checkpoint</div>
-              <div class="metric-sub">1,250 entries · 1,960-page PDF + source zip</div>
+              <div class="metric-label">Zenodo Lean checkpoint</div>
+              <div class="metric-sub">1,250 entries · 1,960-page PDF</div>
             </div>
           </div>
 
-          <!-- Completed Highlights + Local Verification -->
           <div class="grid-2 mt-24">
             <div class="card" style="background:var(--bg-subtle); box-shadow:none;">
-              <h3 class="card-title">What is already machine-verified in Lean</h3>
-              <ul class="pillar-bullets mt-8 mb-0">
-                <li><strong>Core foundation &amp; arithmetic:</strong> Root, One, Count, Part, Fold, Exact Operations, Half-One, Fold Dynamics, Form Grammar, Exact Trace Arithmetic, and Decision/Evidence/Census gates.</li>
-                <li><strong>Physics &amp; Unified Constants:</strong> Initial mechanics (acceleration, inertia, momentum, force), Measurement Closure, and the Unified Constants milestone (7 direct sector inputs + Unified Constants Object).</li>
-                <li><strong>Mind &amp; cross-branch blocks:</strong> All <strong>77 consciousness entries</strong>, plus Chemistry (adverse validation vector complete at entry 1,483), Materials, Earth/Environment, Astronomy/Cosmology, and Social/Collective systems.</li>
-                <li><strong>Applications &amp; companion papers:</strong> Chess, discovery, and protein handoffs complete; companion deposits including the 42-paper standalone series.</li>
+              <h3 class="card-title">Completed in Lean</h3>
+              <ul class="clean-list mt-12 mb-0">
+                <li><strong>Foundation &amp; gates:</strong> Root, One, Count, Part, Fold, Exact Operations, Trace Arithmetic, and Decision/Evidence/Census gates.</li>
+                <li><strong>Physics &amp; constants:</strong> Initial mechanics, Measurement Closure, and the Unified Constants milestone.</li>
+                <li><strong>Cross-branch blocks:</strong> All 77 consciousness entries, plus Chemistry (entry 1,483), Materials, Earth, Astronomy, and Social systems.</li>
+                <li><strong>Applications:</strong> Chess, discovery, and protein handoffs complete; 42 standalone papers published.</li>
               </ul>
             </div>
 
             <div class="code-panel">
               <div class="code-panel-head">
-                <span>Verify locally yourself (Lean 4.35.0)</span>
+                <span>Verify locally (Lean 4.35.0)</span>
                 <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
               </div>
               <pre><code>git clone https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED.git
 cd SFT-v4-LEAN-VERIFIED
 
-# Compile Lean formalisation &amp; run zero-axiom audit:
 lake build
 lake env lean Audit.lean
-
-# Emit parity records against pinned V3 (commit 76f1b34):
-lake env lean --run Parity.lean
-lake env lean --run RootParity.lean</code></pre>
+lake env lean --run Parity.lean</code></pre>
             </div>
           </div>
 
-          <!-- Zenodo Releases, Companion Papers & Peer Review -->
-          <div class="mt-24" style="padding-top:18px; border-top:1px solid var(--border);">
-            <div class="mono muted" style="font-size:0.76rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">
-              Published Lean Editions, Companion Papers &amp; Open Peer Review
-            </div>
+          <div class="mt-16" style="padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
             <div class="btn-row" style="margin-top:0;">
-              <a class="btn btn-primary btn-sm" href="https://doi.org/10.5281/zenodo.24640113" target="_blank" rel="noopener">Edition 0.6 · 1,250 entries (DOI) ↗</a>
-              <a class="btn btn-secondary btn-sm" href="https://zenodo.org/records/24640113/files/SFT_PAPER.pdf" target="_blank" rel="noopener">Edition 0.6 Full PDF ↗</a>
-              <a class="btn btn-secondary btn-sm" href="https://zenodo.org/records/24640113/files/SFT_FULL_SOURCE_AND_EVIDENCE.zip" target="_blank" rel="noopener">Source &amp; Evidence ZIP ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://doi.org/10.5281/zenodo.24560920" target="_blank" rel="noopener">Ed. 0.5 (1,000) ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://doi.org/10.5281/zenodo.24320778" target="_blank" rel="noopener">Ed. 0.4 (750) ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://doi.org/10.5281/zenodo.24418347" target="_blank" rel="noopener">Münchhausen Trilemma ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://doi.org/10.5281/zenodo.24430714" target="_blank" rel="noopener">Synthesis Hypothesis ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/issues/1" target="_blank" rel="noopener">Open Review Issue #1 ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://discord.gg/QCNkzq6kZC" target="_blank" rel="noopener">SFT Review Discord ↗</a>
+              <a class="btn btn-primary btn-sm" href="https://doi.org/10.5281/zenodo.24640113" target="_blank" rel="noopener">Edition 0.6 DOI ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://zenodo.org/records/24640113/files/SFT_FULL_SOURCE_AND_EVIDENCE.zip" target="_blank" rel="noopener">Source ZIP ↗</a>
+            </div>
+            <div class="link-strip">
+              <a href="https://doi.org/10.5281/zenodo.24560920" target="_blank" rel="noopener">Ed. 0.5 ↗</a>
+              <a href="https://doi.org/10.5281/zenodo.24320778" target="_blank" rel="noopener">Ed. 0.4 ↗</a>
+              <a href="https://doi.org/10.5281/zenodo.24418347" target="_blank" rel="noopener">Münchhausen Trilemma ↗</a>
+              <a href="https://doi.org/10.5281/zenodo.24430714" target="_blank" rel="noopener">Synthesis Hypothesis ↗</a>
+              <a href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/issues/1" target="_blank" rel="noopener">Review #1 ↗</a>
+              <a href="https://discord.gg/QCNkzq6kZC" target="_blank" rel="noopener">Review Discord ↗</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Plain-English Guide -->
+    <!-- Core Idea + Interactive Fold Explorer -->
     <section class="section" id="guide">
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">Understand SFT In 3 Minutes</div>
-            <h2 class="section-title">The core idea, without the jargon</h2>
-            <p>Every branch of Smithian Fold Theory grows out of four disciplined structural rules.</p>
+            <div class="eyebrow">How It Works</div>
+            <h2 class="section-title">The four rules behind Smithian Fold Theory</h2>
           </div>
-          <a class="btn btn-secondary btn-sm" href="library.html#the-one-and-the-fold">Read The One and the Fold →</a>
+          <a class="btn btn-secondary btn-sm" href="library.html#the-one-and-the-fold">Read math-free book →</a>
         </div>
 
         <div class="grid-2">
           <article class="card">
-            <span class="badge badge-sft" style="width:fit-content;">01 · The Root</span>
-            <h3 class="card-title mt-16">There Is No Nothing</h3>
-            <p class="secondary mt-8 mb-0">
-              Any claim, record, proof, or counterexample is already an occurrence — never absolute nothingness. Instead of assuming external axioms, SFT starts from that single self-evident operational fact (<code>SFT-ROOT-THERE-IS-NO-NOTHING</code>).
-            </p>
+            <h3 class="card-title">1. There Is No Nothing</h3>
+            <p class="secondary mt-8 mb-0" style="font-size:0.93rem;">Every claim, proof, or counterexample is an occurrence. Instead of external axioms, SFT begins from that single operational root.</p>
           </article>
 
           <article class="card">
-            <span class="badge badge-sft" style="width:fit-content;">02 · The Domain</span>
-            <h3 class="card-title mt-16">The One &amp; Exact Positive Fractions</h3>
-            <p class="secondary mt-8 mb-0">
-              The minimal whole is <strong>the One</strong>. Every quantity in the generative model lives strictly inside the exact positive rationals <code>(0, 1]</code> — no true zero, no negative magnitudes, and no smooth real-number continuum assumed upfront.
-            </p>
+            <h3 class="card-title">2. The One &amp; Exact Fractions</h3>
+            <p class="secondary mt-8 mb-0" style="font-size:0.93rem;">Every quantity lives strictly in exact positive rationals <code>(0, 1]</code> — no true zero, no negative numbers, and no assumed continuum.</p>
           </article>
 
           <article class="card">
-            <span class="badge badge-sft" style="width:fit-content;">03 · The Operation</span>
-            <h3 class="card-title mt-16">The Fold: Double, and Cast Out the One</h3>
-            <p class="secondary mt-8 mb-0">
-              Only one operation generates dynamics: take a positive fraction <code>x</code> in <code>(0, 1]</code>, double it to <code>2x</code>, and if it exceeds <code>1</code>, subtract <code>1</code> (casting out the One). Repeated folds produce closed, exact rational orbits whose geometry encodes counts, symmetries, and couplings.
-            </p>
+            <h3 class="card-title">3. The Fold (Double, Cast Out One)</h3>
+            <p class="secondary mt-8 mb-0" style="font-size:0.93rem;">One operation drives everything: double <code>x</code> to <code>2x</code>, and if <code>2x &gt; 1</code>, subtract <code>1</code>. Closed orbits generate exact counts and symmetries.</p>
           </article>
 
           <article class="card">
-            <span class="badge badge-sft" style="width:fit-content;">04 · The Rule</span>
-            <h3 class="card-title mt-16">Derive First, Check Against Nature After</h3>
-            <p class="secondary mt-8 mb-0">
-              No measured constant is smuggled into the inputs or tuned to fit data. Structures and ratios (such as exact inverse fine-structure constructions) are forced from the fold first, checked against controls, and compared with experiment afterward.
-            </p>
+            <h3 class="card-title">4. Derive First, Check After</h3>
+            <p class="secondary mt-8 mb-0" style="font-size:0.93rem;">No measured constant is tuned as an input. Ratios are forced structurally, tested against controls, and compared with nature afterward.</p>
           </article>
         </div>
 
-        <!-- Interactive Fold Orbit Explorer -->
-        <div class="fold-lab mt-32" id="fold-explorer">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:flex-start;">
-            <div>
-              <div class="eyebrow" style="margin-bottom:6px;">Try The Operation Live</div>
-              <h3 class="card-title" style="font-size:1.2rem;">Exact-Rational Fold Orbit Explorer</h3>
-              <p class="secondary mt-8 mb-0" style="font-size:0.92rem; max-width:62ch;">
-                Pick a fraction in <code>(0, 1]</code> to watch the fold act in exact arithmetic: double <code>x</code>, and cast out <code>1</code> whenever <code>2x &gt; 1</code>. Highlighted cells mark a cast-out (<code>2x − 1</code>).
-              </p>
-            </div>
-          </div>
+        <!-- Live Fold Explorer -->
+        <div class="fold-lab mt-24" id="fold-explorer">
+          <h3 class="card-title">Try the Fold Live — Exact-Rational Orbit Explorer</h3>
+          <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">Pick a fraction in <code>(0, 1]</code> to trace its exact orbit. Highlighted steps cast out the One (<code>2x − 1</code>).</p>
 
           <div class="fold-controls">
             <button type="button" class="pill-btn" data-fold-preset="1/1">1/1</button>
@@ -247,7 +217,6 @@ lake env lean --run RootParity.lean</code></pre>
             <button type="button" class="pill-btn" data-fold-preset="1/137">1/137</button>
 
             <form class="fold-custom-form" id="fold-custom-form">
-              <label for="fold-custom-input" class="mono muted" style="font-size:0.8rem;">Custom:</label>
               <input class="fold-input" id="fold-custom-input" type="text" value="1/7" aria-label="Custom fraction p/q" placeholder="e.g. 2/9">
               <button type="submit" class="btn btn-secondary btn-sm">Fold</button>
             </form>
@@ -259,117 +228,38 @@ lake env lean --run RootParity.lean</code></pre>
       </div>
     </section>
 
-    <!-- 5-Step Verification Method -->
-    <section class="section section-subtle">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="eyebrow">How Verification Works</div>
-            <h2 class="section-title">A claim is only admitted when its entire path is inspectable</h2>
-            <p>Every entry in the SFT v3 Knowledge Tree passes through the same five-step audit pipeline before being translated into Lean in SFT v4.</p>
-          </div>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h3>Register the question</h3>
-            <p>Fix the exact claim statement, upstream dependencies, and explicitly excluded inputs before testing.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h3>Generate alternatives</h3>
-            <p>Test the candidate construction against competing structures under exhaustive forcing rules.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h3>Run the controls</h3>
-            <p>Execute falsification and tamper controls (false premises, boundary checks, tampered source checks).</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">4</div>
-            <h3>Compare with evidence</h3>
-            <p>Check outputs against independent mathematical or empirical measurements after derivation.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">5</div>
-            <h3>Keep the receipt</h3>
-            <p>Publish the registration, controls, certificate, and SHA-256 receipt publicly on GitHub and Zenodo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 15 Scientific Branches -->
-    <section class="section" id="branches">
+    <section class="section section-subtle" id="branches">
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow">SFT v3 Model By Branch</div>
+            <div class="eyebrow">SFT v3 Complete Model</div>
             <h2 class="section-title">15 registered scientific branches</h2>
-            <p id="sft-branches-summary">All 15 registered scientific branches are foundationally complete. Click any branch to inspect its claims, dependencies, and receipts in the Knowledge Tree.</p>
+            <p id="sft-branches-summary">Click any branch to inspect its claims, dependencies, controls, and SHA-256 receipts.</p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="knowledge-tree.html">Search all claims →</a>
+          <div class="link-strip">
+            <a href="knowledge-tree.html">Search All Claims →</a>
+            <a href="papers.html">16 V3 Papers →</a>
+            <a href="https://github.com/MettaMazza/ernos-labs-sft-platform" target="_blank" rel="noopener">Platform Repo ↗</a>
+          </div>
         </div>
 
         <div class="branch-grid" id="sft-branches-grid">
-          <!-- Dynamically hydrated from assets/data/sft/branches.json; static fallback below -->
-          <a class="branch-card" href="knowledge-tree.html?branch=foundation"><div class="branch-card-top"><strong>Foundation</strong><span class="branch-count">16 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=mathematics"><div class="branch-card-top"><strong>Mathematics</strong><span class="branch-count">341 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=information_science"><div class="branch-card-top"><strong>Information science</strong><span class="branch-count">262 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=computation"><div class="branch-card-top"><strong>Classical computation</strong><span class="branch-count">375 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=quantum_computation"><div class="branch-card-top"><strong>Quantum computation</strong><span class="branch-count">290 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=physics"><div class="branch-card-top"><strong>Physics</strong><span class="branch-count">368 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=chemistry"><div class="branch-card-top"><strong>Chemistry</strong><span class="branch-count">281 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=materials"><div class="branch-card-top"><strong>Materials science</strong><span class="branch-count">289 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=biology"><div class="branch-card-top"><strong>Biology and life sciences</strong><span class="branch-count">82 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=medicine"><div class="branch-card-top"><strong>Medicine and health sciences</strong><span class="branch-count">76 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=consciousness_cognitive_science"><div class="branch-card-top"><strong>Consciousness &amp; cognitive science</strong><span class="branch-count">77 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=earth_environment"><div class="branch-card-top"><strong>Earth &amp; environmental sciences</strong><span class="branch-count">75 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=astronomy_cosmology"><div class="branch-card-top"><strong>Astronomy &amp; cosmology</strong><span class="branch-count">77 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=social_collective_systems"><div class="branch-card-top"><strong>Social &amp; collective sciences</strong><span class="branch-count">72 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-          <a class="branch-card" href="knowledge-tree.html?branch=engineering_translation"><div class="branch-card-top"><strong>Engineering translation</strong><span class="branch-count">80 claims</span></div><div class="branch-card-meta">Foundationally complete · Inspect claims →</div></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Primary Repositories & Reading Paths -->
-    <section class="section section-tight section-bordered">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="eyebrow">Go Deeper</div>
-            <h2 class="section-title">Primary SFT source repositories &amp; reading paths</h2>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <h3 class="card-title">SFT Platform &amp; Knowledge Tree</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem;">Open Apache-2.0 repository containing the full claim packages, controls, certificates, and reproducible branch papers.</p>
-            <div class="card-footer-links">
-              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/ernos-labs-sft-platform" target="_blank" rel="noopener">GitHub Repo ↗</a>
-              <a class="btn btn-ghost btn-sm" href="knowledge-tree.html">Browse Tree</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title">16 V3 Branch Papers &amp; Library Books</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem;">Read all 16 V3 scientific monographs on Papers, or explore narrative introductions like <em>The One and the Fold</em> in the Library.</p>
-            <div class="card-footer-links">
-              <a class="btn btn-primary btn-sm" href="papers.html">Open Papers →</a>
-              <a class="btn btn-ghost btn-sm" href="library.html">Open Library</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title">Prefer a math-free book introduction?</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem;">Read <em>The One and the Fold</em>, <em>The Big Unfolding</em>, or <em>The Unfolding Adventures</em> right in your browser in the Library.</p>
-            <div class="card-footer-links">
-              <a class="btn btn-secondary btn-sm" href="library.html#the-one-and-the-fold">Open Library →</a>
-              <a class="btn btn-ghost btn-sm" href="https://zenodo.org/records/22851991" target="_blank" rel="noopener">Audit Archive ↗</a>
-            </div>
-          </div>
+          <a class="branch-card" href="knowledge-tree.html?branch=foundation"><div class="branch-card-top"><strong>Foundation</strong><span class="branch-count">16 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=mathematics"><div class="branch-card-top"><strong>Mathematics</strong><span class="branch-count">341 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=information_science"><div class="branch-card-top"><strong>Information science</strong><span class="branch-count">262 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=computation"><div class="branch-card-top"><strong>Classical computation</strong><span class="branch-count">375 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=quantum_computation"><div class="branch-card-top"><strong>Quantum computation</strong><span class="branch-count">290 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=physics"><div class="branch-card-top"><strong>Physics</strong><span class="branch-count">368 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=chemistry"><div class="branch-card-top"><strong>Chemistry</strong><span class="branch-count">281 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=materials"><div class="branch-card-top"><strong>Materials science</strong><span class="branch-count">289 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=biology"><div class="branch-card-top"><strong>Biology and life sciences</strong><span class="branch-count">82 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=medicine"><div class="branch-card-top"><strong>Medicine and health sciences</strong><span class="branch-count">76 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=consciousness_cognitive_science"><div class="branch-card-top"><strong>Consciousness &amp; cognitive science</strong><span class="branch-count">77 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=earth_environment"><div class="branch-card-top"><strong>Earth &amp; environmental sciences</strong><span class="branch-count">75 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=astronomy_cosmology"><div class="branch-card-top"><strong>Astronomy &amp; cosmology</strong><span class="branch-count">77 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=social_collective_systems"><div class="branch-card-top"><strong>Social &amp; collective sciences</strong><span class="branch-count">72 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
+          <a class="branch-card" href="knowledge-tree.html?branch=engineering_translation"><div class="branch-card-top"><strong>Engineering translation</strong><span class="branch-count">80 claims</span></div><div class="branch-card-meta">Foundationally complete →</div></a>
         </div>
       </div>
     </section>
@@ -390,7 +280,7 @@ lake env lean --run RootParity.lean</code></pre>
           <h4>Echo &amp; Language</h4>
           <ul>
             <li><a href="echo.html">Echo Overview</a></li>
-            <li><a href="echo.html#suite">Echo, EchoLite &amp; EchoOffGrid</a></li>
+            <li><a href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a></li>
             <li><a href="ernos.html">Ernos Programming Language</a></li>
             <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
           </ul>
@@ -411,8 +301,8 @@ lake env lean --run RootParity.lean</code></pre>
           <ul>
             <li><a href="about.html">About &amp; Contact</a></li>
             <li><a href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED" target="_blank" rel="noopener">SFT v4 Lean Repo ↗</a></li>
+            <li><a href="https://github.com/MettaMazza/Ernos-Programming-Language" target="_blank" rel="noopener">Ernos Language Repo ↗</a></li>
             <li><a href="https://github.com/MettaMazza?tab=repositories" target="_blank" rel="noopener">All GitHub Repos ↗</a></li>
-            <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
           </ul>
         </div>
       </div>

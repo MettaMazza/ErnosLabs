@@ -1,6 +1,6 @@
 /* ==========================================================================
    Ernos Labs — Publications & Built-in Markdown Reader (papers.html)
-   Hydrates from assets/data/sft/publications.json & publication-archive.json
+   Properly merges wrapped Markdown paragraphs & multi-line italics/bold.
    ========================================================================== */
 
 (function () {
@@ -23,49 +23,72 @@
     return `${n} words`;
   }
 
-  /* Lightweight, safe Markdown-to-HTML converter for paper reading */
+  function slugifyHeading(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[*_`]/g, "")
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-");
+  }
+
+  function formatInline(text) {
+    let s = esc(text);
+    s = s.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[\s(])\*([^*\s][\s\S]*?[^*\s]|[^*\s])\*(?=[\s.,;:!?)]|$)/g, "$1<em>$2</em>");
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\((mailto:[^)]+)\)/gi, '<a href="$2">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\((#[^)\s]+)\)/g, '<a href="$2" data-reader-anchor="$2">$1</a>');
+    s = s.replace(
+      /\[([^\]]+)\]\(([^)#\s][^)]*)\)/g,
+      '<a href="https://github.com/MettaMazza/ernos-labs-sft-platform/blob/main/$2" target="_blank" rel="noopener">$1 ↗</a>'
+    );
+    return s;
+  }
+
   function renderMarkdown(md) {
     const lines = md.replace(/\r\n/g, "\n").split("\n");
     const out = [];
     let inCode = false;
     let inList = false;
-    let inQuote = false;
     let codeBuf = [];
     let quoteBuf = [];
+    let paraBuf = [];
 
-    function inline(text) {
-      let s = esc(text);
-      s = s.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
-      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-      s = s.replace(/\[([^\]]+)\]\((mailto:[^)]+)\)/gi, '<a href="$2">$1</a>');
-      s = s.replace(/\[([^\]]+)\]\(([^)#\s][^)]*)\)/g, '<a href="https://github.com/MettaMazza/ernos-labs-sft-platform/blob/main/$2" target="_blank" rel="noopener">$1 ↗</a>');
-      return s;
+    function flushPara() {
+      if (paraBuf.length) {
+        out.push(`<p>${formatInline(paraBuf.join(" "))}</p>`);
+        paraBuf = [];
+      }
     }
 
-    function closeList() {
+    function flushQuote() {
+      if (quoteBuf.length) {
+        out.push(`<blockquote>${formatInline(quoteBuf.join(" "))}</blockquote>`);
+        quoteBuf = [];
+      }
+    }
+
+    function flushList() {
       if (inList) {
         out.push("</ul>");
         inList = false;
       }
     }
 
-    function closeQuote() {
-      if (inQuote) {
-        out.push(`<blockquote>${quoteBuf.join(" <br>")}</blockquote>`);
-        quoteBuf = [];
-        inQuote = false;
-      }
+    function flushAll() {
+      flushPara();
+      flushQuote();
+      flushList();
     }
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
 
-      if (line.startsWith("```")) {
-        closeList();
-        closeQuote();
+      if (line.trim().startsWith("```")) {
+        flushAll();
         if (inCode) {
           out.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`);
           codeBuf = [];
@@ -83,51 +106,51 @@
 
       const trimmed = line.trim();
       if (!trimmed) {
-        closeList();
-        closeQuote();
+        flushAll();
         continue;
       }
 
-      if (/^---+$/.test(trimmed)) {
-        closeList();
-        closeQuote();
+      if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
+        flushAll();
         out.push('<hr style="border:none; border-top:1px solid var(--border); margin:1.4em 0;">');
         continue;
       }
 
-      if (trimmed.startsWith("> ")) {
-        closeList();
-        inQuote = true;
-        quoteBuf.push(inline(trimmed.slice(2)));
+      if (trimmed.startsWith(">")) {
+        flushPara();
+        flushList();
+        const qText = trimmed.replace(/^>\s?/, "");
+        if (qText) quoteBuf.push(qText);
         continue;
-      } else {
-        closeQuote();
       }
 
       const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
       if (heading) {
-        closeList();
+        flushAll();
         const level = Math.min(heading[1].length, 3);
-        out.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+        const slug = slugifyHeading(heading[2]);
+        out.push(`<h${level} id="${esc(slug)}">${formatInline(heading[2])}</h${level}>`);
         continue;
       }
 
       const bullet = trimmed.match(/^[-*]\s+(.+)$/);
       if (bullet) {
+        flushPara();
+        flushQuote();
         if (!inList) {
           out.push("<ul>");
           inList = true;
         }
-        out.push(`<li>${inline(bullet[1])}</li>`);
+        out.push(`<li>${formatInline(bullet[1])}</li>`);
         continue;
       }
 
-      closeList();
-      out.push(`<p>${inline(trimmed)}</p>`);
+      flushQuote();
+      flushList();
+      paraBuf.push(trimmed);
     }
 
-    closeList();
-    closeQuote();
+    flushAll();
     if (inCode && codeBuf.length) {
       out.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`);
     }
@@ -229,14 +252,14 @@
           <article class="card" id="${esc(p.branch)}">
             <div class="claim-card-head">
               <span class="badge badge-sft">${esc(p.branch_label)}</span>
-              <span class="mono muted" style="font-size:0.78rem;">v${esc(p.version)} · ${esc(formatWords(p.word_count))}</span>
+              <span class="mono muted" style="font-size:0.76rem;">v${esc(p.version)} · ${esc(formatWords(p.word_count))}</span>
             </div>
             <h3 class="card-title mt-8">${esc(p.short_title)}</h3>
-            <p class="secondary mt-8" style="font-size:0.92rem; margin-bottom:16px;">${esc(p.summary)}</p>
+            <p class="secondary mt-8" style="font-size:0.9rem; margin-bottom:14px;">${esc(p.summary)}</p>
             <div class="card-footer-links">
-              <button type="button" class="btn btn-primary btn-sm" data-read-branch="${esc(p.branch)}">Read on site</button>
+              <button type="button" class="btn btn-primary btn-sm" data-read-branch="${esc(p.branch)}">Read</button>
               <a class="btn btn-secondary btn-sm" href="${esc(p.doi_url)}" target="_blank" rel="noopener">Zenodo DOI ↗</a>
-              <a class="btn btn-ghost btn-sm" href="${esc(p.content_path)}" download>Raw .md</a>
+              <a class="btn btn-secondary btn-sm" href="${esc(p.content_path)}" download>.md</a>
             </div>
           </article>
         `;
@@ -293,9 +316,7 @@
           });
         }
       }
-    } catch (_) {
-      // Static HTML cards remain intact
-    }
+    } catch (_) {}
 
     if (archiveEl) {
       try {
@@ -313,8 +334,8 @@
               return `
                 <div class="archive-item">
                   <div>
-                    <strong style="display:block; color:var(--ink);">${esc(w.title)}</strong>
-                    <span class="muted" style="font-size:0.8rem;">${esc(succ)}</span>
+                    <strong style="color:var(--ink);">${esc(w.title)}</strong>
+                    <span class="muted" style="margin-left:8px; font-size:0.82rem;">${esc(succ)}</span>
                   </div>
                   <a href="${esc(w.doi_url)}" target="_blank" rel="noopener">${esc(w.doi)} ↗</a>
                 </div>

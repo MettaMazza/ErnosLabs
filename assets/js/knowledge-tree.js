@@ -6,7 +6,7 @@
 
 (function () {
   const PLATFORM_REPO = "https://github.com/MettaMazza/ernos-labs-sft-platform/blob/main/";
-  const PAGE_SIZE = 48;
+  const PAGE_SIZE = 18;
 
   let allClaims = [];
   let claimById = new Map();
@@ -251,13 +251,8 @@
               <h3>${esc(c.title || c.claim_id)}</h3>
               <p class="claim-statement">${esc(c.statement)}</p>
               <div class="claim-badges">
-                ${isReplicated ? `<span class="badge badge-ok">Independently replicated</span>` : ""}
+                ${isReplicated ? `<span class="badge badge-ok">Replicated</span>` : ""}
                 <span class="badge">${depsCount} dep${depsCount === 1 ? "" : "s"}</span>
-                ${
-                  c.closure_status
-                    ? `<span class="badge">${esc(humanize(c.closure_status))}</span>`
-                    : ""
-                }
               </div>
             </button>
           `;

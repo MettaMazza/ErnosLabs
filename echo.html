@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Echo — Local AI With Lasting Memory | Ernos Labs</title>
-  <meta name="description" content="Echo, EchoLite, and EchoOffGrid — local-first AI agents with lasting memory, private isolation, native tools, and offline research workstations for Mac, Android, and Discord.">
+  <title>Echo — Local AI With Lasting Context | Ernos Labs</title>
+  <meta name="description" content="Echo is a self-hosted local AI built in the Ernos Programming Language — combining a browser workspace and Discord with durable local memory, native tools, local voice, and inspectable reasoning.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
   <script>
     (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=ada76896">
+  <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -59,207 +59,112 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Balanced 2-Column Hero -->
     <section class="hero-compact">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow echo">Echo · Development Update 1.9</div>
+          <h1 class="page-title">A local AI with lasting context and a community home.</h1>
+          <p class="lead">
+            Self-hosted conversational AI written in the <a href="ernos.html">Ernos Programming Language</a>. Echo runs locally via <code>llama.cpp</code>, combining a browser workspace and Discord with durable memory, native tools, local voice, and inspectable reasoning.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-echo" href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a>
+            <a class="btn btn-secondary" href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a>
+          </div>
+        </div>
+
+        <aside class="hero-visual-card" aria-label="Echo technical snapshot">
+          <ul class="hero-spec-list">
+            <li class="hero-spec-row"><span>Status</span><strong>Dev 1.9 (Phase Two)</strong></li>
+            <li class="hero-spec-row"><span>Runtime</span><strong>Local <code>llama.cpp</code> (full context)</strong></li>
+            <li class="hero-spec-row"><span>Language</span><strong><a href="ernos.html">Ernos</a> native binary</strong></li>
+            <li class="hero-spec-row"><span>Interfaces</span><strong>Browser UI &amp; Discord</strong></li>
+            <li class="hero-spec-row"><span>Target Hardware</span><strong>Apple Silicon Macs</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Capabilities (4 crisp, balanced cards) -->
+    <section class="section" id="capabilities">
       <div class="container">
-        <div class="eyebrow echo">Echo · Local-First AI Suite</div>
-        <h1 class="page-title">A local AI with lasting memory — built to run on hardware you own.</h1>
-        <p class="lead">
-          Echo is a family of local-first AI agents and offline tools written in the <a href="ernos.html">Ernos Programming Language</a>: <strong>Echo</strong> (a full self-hosted Mac and Discord agent with durable memory, tools, voice, and inspectable reasoning), <strong>EchoLite</strong> (a lightweight local cognitive agent for Mac and Android), and <strong>EchoOffGrid</strong> (an offline library and research workstation that pairs with EchoLite).
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-echo" href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a>
-          <a class="btn btn-secondary" href="#suite">Compare All Three Editions ↓</a>
-          <a class="btn btn-ghost" href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Join Echo's Garden Discord ↗</a>
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow echo">Capabilities</div>
+            <h2 class="section-title">Built to stay local, durable, and inspectable</h2>
+          </div>
+        </div>
+
+        <div class="grid-2 echo-accent">
+          <article class="card">
+            <h3 class="card-title">Cross-session &amp; community memory</h3>
+            <p class="secondary mt-8 mb-0" style="font-size:0.93rem;">
+              Saves original conversation and tool events locally with source-linked compaction. Recalls permitted public Discord rooms with speaker attribution while keeping private DMs, Gmail, and web histories strictly isolated.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Workspace, code &amp; integrations</h3>
+            <p class="secondary mt-8 mb-0" style="font-size:0.93rem;">
+              Includes projects, files, checklists, schedules, delegated work, scoped shell and Git tools, operator-supplied Brave search, private Gmail sync, and optional isolated external inference adapters.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Local media &amp; voice</h3>
+            <p class="secondary mt-8 mb-0" style="font-size:0.93rem;">
+              Supports document and image understanding, local image generation, audio transcription, CPU spoken replies (Chatterbox Nano), and Discord voice workflows without relying on cloud media APIs.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Inspectable reasoning, HUD &amp; RSI</h3>
+            <p class="secondary mt-8 mb-0" style="font-size:0.93rem;">
+              Exposes model reasoning, tool traces, persistent inference caching, and an owner-scoped hash-verified research HUD — plus a gated self-improvement pipeline with native rebuild, review, health checks, and rollback.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Echo Software Suite -->
-    <section class="section" id="suite">
+    <!-- Documentation & Community (Uniform button hierarchy) -->
+    <section class="section section-tight section-subtle" id="architecture">
       <div class="container">
         <div class="section-head">
           <div class="section-head-copy">
-            <div class="eyebrow echo">The Echo Family</div>
-            <h2 class="section-title">Three editions, one goal: your AI and memory stay yours</h2>
-            <p>Pick the edition built for your device — from a full Apple Silicon + Discord home agent to a small local model on an 8 GB Mac or Android phone.</p>
+            <div class="eyebrow echo">Docs &amp; Community</div>
+            <h2 class="section-title">Inspect the architecture or meet Echo</h2>
           </div>
         </div>
 
         <div class="grid-3">
-          <!-- Echo -->
           <article class="card">
-            <div class="claim-card-head">
-              <span class="badge badge-echo">Flagship · Dev 1.9</span>
-              <span class="mono muted" style="font-size:0.78rem;">Apple Silicon · Discord</span>
-            </div>
-            <h3 class="card-title mt-16" style="font-size:1.3rem;">Echo</h3>
-            <p class="secondary mt-8" style="font-size:0.93rem;">
-              A self-hosted conversational AI with lasting context and a community home. Runs a full-context local reasoning model via <code>llama.cpp</code>, combining a browser workspace and Discord with durable local memory.
-            </p>
-            <ul class="pillar-bullets mt-8" style="margin-bottom:18px;">
-              <li>Cross-session &amp; public Discord memory with strict isolation for private DMs, Gmail, and linked web history.</li>
-              <li>Projects, files, checklists, schedules, scoped command &amp; Git tools, local image generation, and CPU voice replies.</li>
-              <li>Inspectable reasoning traces, hash-verified research HUD, and a gated self-improvement (RSI) pipeline with rollback.</li>
-            </ul>
+            <h3 class="card-title">Build &amp; Operations</h3>
+            <p class="secondary mt-8" style="font-size:0.9rem;">Source release and setup toolkit for Apple Silicon Macs (models, credentials, and private prompts stay operator-managed).</p>
             <div class="card-footer-links">
-              <a class="btn btn-echo btn-sm" href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">GitHub Repo ↗</a>
-              <a class="btn btn-secondary btn-sm" href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Echo/blob/main/docs/BUILD-AND-TEST.md" target="_blank" rel="noopener">Build &amp; Test ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Echo/blob/main/docs/OPERATIONS.md" target="_blank" rel="noopener">Operations ↗</a>
             </div>
           </article>
 
-          <!-- EchoLite -->
           <article class="card">
-            <div class="claim-card-head">
-              <span class="badge badge-echo">v0.2.6-dev · MIT</span>
-              <span class="mono muted" style="font-size:0.78rem;">Mac &amp; Android</span>
-            </div>
-            <h3 class="card-title mt-16" style="font-size:1.3rem;">EchoLite</h3>
-            <p class="secondary mt-8" style="font-size:0.93rem;">
-              <em>"A small model. A growing memory."</em> A persistent local cognitive agent built in the <a href="ernos.html">Ernos Programming Language</a>, developed originally on an 8 GB M1 Mac with native installers for macOS and ARM64 Android.
-            </p>
-            <ul class="pillar-bullets mt-8" style="margin-bottom:18px;">
-              <li>Runs <code>Qwen3.5-4B</code> locally with vision support and up to 262k context capacity via pinned <code>llama.cpp</code>.</li>
-              <li>SQLite layered memory, passive vector recall (<code>all-MiniLM-L6-v2</code>), editable <code>Me.txt</code> identity, and revisable belief history.</li>
-              <li>Offline English Wikipedia (Kiwix), exact-rational calculator, PDF/DOCX reading, and native USB Android installer.</li>
-            </ul>
+            <h3 class="card-title">Architecture &amp; Security</h3>
+            <p class="secondary mt-8" style="font-size:0.9rem;">Internal system design, tool API specification, model qualification rules, and data isolation boundaries.</p>
             <div class="card-footer-links">
-              <a class="btn btn-echo btn-sm" href="https://github.com/MettaMazza/EchoLite" target="_blank" rel="noopener">GitHub Repo ↗</a>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/EchoLite/releases/tag/v0.2.6-dev.20261120" target="_blank" rel="noopener">Release ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Echo/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Echo/blob/main/docs/SECURITY-AND-DATA.md" target="_blank" rel="noopener">Security ↗</a>
             </div>
           </article>
 
-          <!-- EchoOffGrid -->
           <article class="card">
-            <div class="claim-card-head">
-              <span class="badge badge-echo">Preview 5 · MIT</span>
-              <span class="mono muted" style="font-size:0.78rem;">Mac &amp; Android</span>
-            </div>
-            <h3 class="card-title mt-16" style="font-size:1.3rem;">EchoOffGrid</h3>
-            <p class="secondary mt-8" style="font-size:0.93rem;">
-              An offline library and research workstation for Mac and Android that pairs directly with EchoLite — putting encyclopaedias, public registries, maps, history, and media directly on your own device.
-            </p>
-            <ul class="pillar-bullets mt-8" style="margin-bottom:18px;">
-              <li>Offline shelves for books, videos, audio, documents, Wikipedia editions, dictionary, history chronology, and map tiles.</li>
-              <li><strong>OpenGov</strong> (197 jurisdictions), <strong>OpenCorpo</strong> (233 jurisdictions), and <strong>OpenIntel</strong> maps &amp; feeds.</li>
-              <li>External links routed via Tor, Mac-to-Android sync over USB/Wi-Fi, and direct EchoLite launch &amp; integration.</li>
-            </ul>
-            <div class="card-footer-links">
-              <a class="btn btn-echo btn-sm" href="https://github.com/MettaMazza/EchoOffGrid" target="_blank" rel="noopener">GitHub Repo ↗</a>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/EchoOffGrid#readme" target="_blank" rel="noopener">Setup Guide ↗</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Comparison Table -->
-        <div class="mt-32">
-          <h3 class="card-title" style="margin-bottom:12px;">Which Echo should I choose?</h3>
-          <div class="table-wrap">
-            <table class="compare-table">
-              <thead>
-                <tr>
-                  <th>Edition</th>
-                  <th>Best For</th>
-                  <th>Platforms</th>
-                  <th>Core Engine &amp; Memory</th>
-                  <th>Status / License</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Echo</strong></td>
-                  <td>Full self-hosted daily workstation &amp; Discord community agent with tools, voice, Gmail, and research HUD</td>
-                  <td>Apple Silicon Mac + Browser + Discord</td>
-                  <td>Local full-context <code>llama.cpp</code>, source-linked compaction, isolated private scopes</td>
-                  <td>Dev Update 1.9 (Source release)</td>
-                </tr>
-                <tr>
-                  <td><strong>EchoLite</strong></td>
-                  <td>Lightweight personal AI that runs on modest hardware (8 GB Mac or phone) and builds memory across sessions</td>
-                  <td>Apple Silicon macOS &amp; ARM64 Android</td>
-                  <td><code>Qwen3.5-4B</code> + SQLite layered memory + <code>all-MiniLM-L6-v2</code> recall + editable <code>Me.txt</code></td>
-                  <td>v0.2.6-dev · MIT</td>
-                </tr>
-                <tr>
-                  <td><strong>EchoOffGrid</strong></td>
-                  <td>Offline research library, public corporate/gov records, maps, and Tor-routed browsing paired with EchoLite</td>
-                  <td>macOS 15+ (<code>.pkg</code>), Android 9+ (<code>.apk</code>), Python 3.11+</td>
-                  <td>Local Wikipedia, OpenGov, OpenCorpo, OpenIntel, USB/Wi-Fi sync, EchoLite launch</td>
-                  <td>Public Preview 5 · MIT</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture & Design Commitments -->
-    <section class="section section-subtle">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="eyebrow echo">How Echo Works</div>
-            <h2 class="section-title">Four architectural commitments</h2>
-            <p>Built from the ground up for longevity, privacy boundaries, and user ownership — not rented cloud chat sessions.</p>
-          </div>
-        </div>
-        <div class="grid-4">
-          <div class="card">
-            <h3 class="card-title">Lasting local memory</h3>
-            <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">Conversations, tool runs, and belief revisions stay saved locally on your machine — compaction preserves continuity without erasing originals.</p>
-          </div>
-          <div class="card">
-            <h3 class="card-title">Strict privacy boundaries</h3>
-            <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">Public Discord memory recalls shared rooms with speaker attribution while keeping private DMs, Gmail, and linked web history strictly isolated.</p>
-          </div>
-          <div class="card">
-            <h3 class="card-title">Inspectable reasoning</h3>
-            <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">Model reasoning, tool requests/results, task state, and hash-verified experiment records stay visible so you can inspect every step.</p>
-          </div>
-          <div class="card">
-            <h3 class="card-title">Offline-first capability</h3>
-            <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">From local GGUF inference and CPU voice synthesis to Kiwix Wikipedia and OpenGov records, the core workflow runs without external cloud rent.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Community & Documentation -->
-    <section class="section section-tight">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <div class="eyebrow echo">Documentation &amp; Community</div>
-            <h2 class="section-title">Explore the code or meet Echo in Echo's Garden</h2>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <h3 class="card-title">Echo Architecture &amp; Build Docs</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem;">Read the build guide, model qualification rules, API &amp; tools spec, and security/data model directly in the Echo repository.</p>
-            <div class="card-footer-links">
-              <a class="btn btn-echo btn-sm" href="https://github.com/MettaMazza/Echo/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/MettaMazza/Echo/blob/main/docs/BUILD-AND-TEST.md" target="_blank" rel="noopener">Build Guide ↗</a>
-            </div>
-          </div>
-
-          <div class="card">
             <h3 class="card-title">Echo's Garden Discord</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem;">Echo's community home on Discord — talk with Echo, follow development updates, and swap local setup notes.</p>
+            <p class="secondary mt-8" style="font-size:0.9rem;">Meet Echo in public Discord channels, follow Phase Two updates, and read the 1.9 feature notes.</p>
             <div class="card-footer-links">
-              <a class="btn btn-echo btn-sm" href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Join Echo's Garden ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Join Discord ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/Echo/blob/main/docs/releases/1.9/FEATURES.md" target="_blank" rel="noopener">1.9 Notes ↗</a>
             </div>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title">Built in the Ernos Language</h3>
-            <p class="secondary mt-8" style="font-size:0.9rem;">Echo and EchoLite are written in Ernos (ErnosPlain) — a compiled, memory-safe plain-English language that compiles to native C speed.</p>
-            <div class="card-footer-links">
-              <a class="btn btn-lang btn-sm" href="ernos.html">Explore Ernos Language →</a>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -280,7 +185,7 @@
           <h4>Echo &amp; Language</h4>
           <ul>
             <li><a href="echo.html">Echo Overview</a></li>
-            <li><a href="echo.html#suite">Echo, EchoLite &amp; EchoOffGrid</a></li>
+            <li><a href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a></li>
             <li><a href="ernos.html">Ernos Programming Language</a></li>
             <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
           </ul>

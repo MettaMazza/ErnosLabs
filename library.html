@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Library — Books &amp; Long-Form Reading | Ernos Labs</title>
-  <meta name="description" content="Read all 14 books in the Ernos Labs Library — Behind the Creator, four ways into Smithian Fold Theory, The Last Mind, and constructive works — free in your browser or downloadable as Markdown.">
+  <title>Library — 14 Open Books | Ernos Labs</title>
+  <meta name="description" content="Read all 14 books in the Ernos Labs Library — Behind the Creator, four ways into Smithian Fold Theory, The Last Mind, and archive works — free in your browser or downloadable as Markdown.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
   <script>
     (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=ada76896">
+  <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -64,9 +64,9 @@
       <section class="hero-compact">
         <div class="container">
           <div class="eyebrow">Ernos Labs Library · 14 Open Books</div>
-          <h1 class="page-title">Books, narrative guides, and the full story behind the work.</h1>
+          <h1 class="page-title">Books, guides, and the story behind the work.</h1>
           <p class="lead">
-            Every book in the Ernos Labs Library is open to read directly in your browser or download as plain Markdown — from math-free introductions to Smithian Fold Theory to <em>Behind the Creator</em> and <em>The Last Mind</em>.
+            Read any book directly in your browser or download the plain Markdown file — from math-free introductions to Smithian Fold Theory to <em>Behind the Creator</em> and <em>The Last Mind</em>.
           </p>
         </div>
       </section>
@@ -78,17 +78,17 @@
               type="search"
               id="library-search"
               class="search-input"
-              placeholder="Search books by title or topic (e.g. Fold, Glasgow, Creator, Seed)…"
+              placeholder="Search books by title or topic…"
               aria-label="Search library books"
             >
           </div>
 
           <div class="filter-tabs" role="group" aria-label="Filter library collections">
-            <button type="button" class="tab-btn active" data-library-filter="all" aria-pressed="true">All Books (14)</button>
-            <button type="button" class="tab-btn" data-library-filter="documentary" aria-pressed="false">Behind the Creator (1)</button>
+            <button type="button" class="tab-btn active" data-library-filter="all" aria-pressed="true">All (14)</button>
+            <button type="button" class="tab-btn" data-library-filter="documentary" aria-pressed="false">Documentary (1)</button>
             <button type="button" class="tab-btn" data-library-filter="fold" aria-pressed="false">The Fold (4)</button>
             <button type="button" class="tab-btn" data-library-filter="lastmind" aria-pressed="false">The Last Mind (6)</button>
-            <button type="button" class="tab-btn" data-library-filter="constructive" aria-pressed="false">Constructive &amp; Archive (3)</button>
+            <button type="button" class="tab-btn" data-library-filter="constructive" aria-pressed="false">Archive (3)</button>
           </div>
 
           <div id="library-catalog-sections"></div>
@@ -101,10 +101,10 @@
       <div class="container">
         <div class="library-reader-bar">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
-            <button type="button" class="btn btn-secondary btn-sm" id="reader-back-btn">← Back to Library</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="reader-back-btn">← Library</button>
             <div>
-              <strong id="reader-book-title" style="display:block; font-size:1.02rem;">Book</strong>
-              <span class="mono muted" id="reader-book-meta" style="font-size:0.78rem;"></span>
+              <strong id="reader-book-title" style="display:block; font-size:1rem;">Book</strong>
+              <span class="mono muted" id="reader-book-meta" style="font-size:0.76rem;"></span>
             </div>
           </div>
 
@@ -113,7 +113,7 @@
             <button type="button" class="btn btn-secondary btn-sm" id="reader-font-inc" aria-label="Increase text size">A+</button>
             <button type="button" class="btn btn-secondary btn-sm" id="reader-tts-btn">Read aloud</button>
             <button type="button" class="btn btn-secondary btn-sm" id="reader-copy-link">Copy link</button>
-            <a class="btn btn-primary btn-sm" id="reader-download-link" href="#" download>Download .md</a>
+            <a class="btn btn-primary btn-sm" id="reader-download-link" href="#" download>.md</a>
           </div>
         </div>
 
@@ -125,7 +125,7 @@
 
           <article class="reader-article">
             <div class="markdown-body" id="reader-content"></div>
-            <div id="reader-load-more-wrap" class="hidden" style="text-align:center; padding-top:24px; margin-top:28px; border-top:1px solid var(--border);">
+            <div id="reader-load-more-wrap" class="hidden" style="text-align:center; padding-top:22px; margin-top:26px; border-top:1px solid var(--border);">
               <button type="button" class="btn btn-primary" id="reader-load-more-btn">Load next section</button>
             </div>
           </article>
@@ -149,7 +149,7 @@
           <h4>Echo &amp; Language</h4>
           <ul>
             <li><a href="echo.html">Echo Overview</a></li>
-            <li><a href="echo.html#suite">Echo, EchoLite &amp; EchoOffGrid</a></li>
+            <li><a href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a></li>
             <li><a href="ernos.html">Ernos Programming Language</a></li>
             <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
           </ul>
@@ -170,8 +170,8 @@
           <ul>
             <li><a href="about.html">About &amp; Contact</a></li>
             <li><a href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED" target="_blank" rel="noopener">SFT v4 Lean Repo ↗</a></li>
+            <li><a href="https://github.com/MettaMazza/Ernos-Programming-Language" target="_blank" rel="noopener">Ernos Language Repo ↗</a></li>
             <li><a href="https://github.com/MettaMazza?tab=repositories" target="_blank" rel="noopener">All GitHub Repos ↗</a></li>
-            <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
           </ul>
         </div>
       </div>
@@ -184,6 +184,6 @@
   </footer>
 
   <script src="assets/js/site.js?v=8d7369d0"></script>
-  <script src="assets/js/library.js?v=a6320060"></script>
+  <script src="assets/js/library.js?v=10f787ce"></script>
 </body>
 </html>
