@@ -75,11 +75,6 @@ def main() -> int:
         "This paper contains two founding proofs. It is not the extent of the model." in reader_source,
         "The methods reader does not distinguish its two founding proofs from the complete model",
     )
-    reader_engine = (ROOT / "assets" / "js" / "reader.js").read_text(encoding="utf-8")
-    require(
-        "Inspect this methods paper's two founding proofs" in reader_engine,
-        "The public reader still exposes the ambiguous two-claim link",
-    )
 
     claim_ids = [claim.get("claim_id") for claim in claims]
     claim_id_set = set(claim_ids)

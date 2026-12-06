@@ -1,510 +1,298 @@
-// Auto-generated JavaScript from ErnosPlain
+/* ==========================================================================
+   Ernos Labs — Shared Site Behavior
+   - Light default theme + persisted Dark mode toggle
+   - Accessible mobile menu drawer
+   - Live SFT manifest hydration (optional per page)
+   - Interactive Fold Orbit Explorer (on sft.html)
+   - SFT Echo category filter (on echo.html)
+   ========================================================================== */
 
-function new_obj() {
-    return JSON.parse("{}");
-}
+(function () {
+  const THEME_KEY = "ernos-theme";
 
-function rand_between(lo, hi) {
-    return (lo + (Math.random() * (hi - lo)));
-}
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      const label = btn.querySelector(".theme-label");
+      if (label) label.textContent = isDark ? "Light" : "Dark";
+    });
+  }
 
-function mesh_make_nodes(count, w, h) {
-    let nodes, n, i;
-    nodes = [];
-    i = 0;
-    while ((i < count)) {
-        n = new_obj();
-        n.x = (Math.random() * w);
-        n.y = (Math.random() * h);
-        n.vx = rand_between((0 - 0.18), 0.18);
-        n.vy = rand_between((0 - 0.18), 0.18);
-        nodes.push(n);
-        i = (i + 1);
-    }
-    return nodes;
-}
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    // Light default as requested; switch only when user has explicitly chosen dark
+    const initial = saved === "dark" ? "dark" : "light";
+    applyTheme(initial);
 
-function mesh_resize() {
-    let dpr, w, ctx, canvas, h;
-    canvas = window.ernCanvas;
-    if (!canvas) {
-        return 0;
-    }
-    dpr = (window.devicePixelRatio || 1);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = (w * dpr);
-    canvas.height = (h * dpr);
-    ctx = window.ernCtx;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    window.ernW = w;
-    window.ernH = h;
-    return 0;
-}
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+    });
+  }
 
-function mesh_frame() {
-    let nodes, w, h, i, dy, b, a, ctx, count, j, alpha, dist, n, dx;
-    ctx = window.ernCtx;
-    nodes = window.ernNodes;
-    w = window.ernW;
-    h = window.ernH;
-    if (!ctx) {
-        return 0;
-    }
-    ctx.clearRect(0, 0, w, h);
-    count = nodes.length;
-    i = 0;
-    while ((i < count)) {
-        n = nodes[i];
-        n.x = (n.x + n.vx);
-        n.y = (n.y + n.vy);
-        if ((n.x < 0)) {
-            n.x = w;
+  function initMobileMenu() {
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const drawer = document.getElementById("mobile-nav");
+    if (!toggle || !drawer) return;
+
+    toggle.addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        drawer.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  async function initManifestMetrics() {
+    const targets = document.querySelectorAll("[data-manifest-field]");
+    if (!targets.length) return;
+
+    try {
+      const res = await fetch("assets/data/sft/manifest.json");
+      if (!res.ok) return;
+      const data = await res.json();
+
+      targets.forEach((el) => {
+        const field = el.getAttribute("data-manifest-field");
+        if (field === "claims" && typeof data.whole_model_claim_count === "number") {
+          el.textContent = data.whole_model_claim_count.toLocaleString("en-US");
+        } else if (field === "papers" && typeof data.publication_count === "number") {
+          el.textContent = String(data.publication_count);
+        } else if (field === "branches" && typeof data.publication_inventory_branch_count === "number") {
+          el.textContent = String(data.publication_inventory_branch_count);
+        } else if (field === "revision" && data.source_revision) {
+          el.textContent = String(data.source_revision).slice(0, 12);
+        } else if (field === "updated" && data.generated_at) {
+          const d = new Date(data.generated_at);
+          if (!Number.isNaN(d.getTime())) {
+            el.textContent = d.toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            });
+          }
         }
-        if ((n.x > w)) {
-            n.x = 0;
+      });
+    } catch (_) {
+      // Static fallback numbers remain intact in HTML
+    }
+  }
+
+  /* Interactive Exact-Rational Fold Explorer (2x, cast out 1 if > 1) */
+  function gcd(a, b) {
+    let x = Math.abs(a);
+    let y = Math.abs(b);
+    while (y !== 0) {
+      const t = x % y;
+      x = y;
+      y = t;
+    }
+    return x || 1;
+  }
+
+  function foldStep(num, den) {
+    let n = num * 2;
+    let castOut = false;
+    if (n > den) {
+      n = n - den;
+      castOut = true;
+    }
+    const g = gcd(n, den);
+    return { num: n / g, den: den / g, castOut };
+  }
+
+  function initFoldExplorer() {
+    const root = document.getElementById("fold-explorer");
+    if (!root) return;
+
+    const track = document.getElementById("fold-orbit-track");
+    const summary = document.getElementById("fold-orbit-summary");
+    const presets = root.querySelectorAll("[data-fold-preset]");
+    const form = document.getElementById("fold-custom-form");
+    const input = document.getElementById("fold-custom-input");
+
+    function renderOrbit(startNum, startDen) {
+      const g = gcd(startNum, startDen);
+      let num = startNum / g;
+      let den = startDen / g;
+
+      const visited = new Map();
+      const steps = [{ num, den, castOut: false, step: 0 }];
+      visited.set(`${num}/${den}`, 0);
+
+      let cycleStart = -1;
+      const MAX_STEPS = 24;
+
+      for (let i = 1; i <= MAX_STEPS; i++) {
+        const next = foldStep(num, den);
+        num = next.num;
+        den = next.den;
+        const key = `${num}/${den}`;
+        if (visited.has(key)) {
+          cycleStart = visited.get(key);
+          steps.push({ num, den, castOut: next.castOut, step: i, repeated: true });
+          break;
         }
-        if ((n.y < 0)) {
-            n.y = h;
+        visited.set(key, i);
+        steps.push({ num, den, castOut: next.castOut, step: i });
+      }
+
+      track.innerHTML = "";
+      steps.forEach((item, idx) => {
+        if (idx > 0) {
+          const arrow = document.createElement("span");
+          arrow.className = "fold-arrow";
+          arrow.textContent = "→";
+          arrow.setAttribute("aria-hidden", "true");
+          track.appendChild(arrow);
         }
-        if ((n.y > h)) {
-            n.y = 0;
-        }
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.4, 0, 6.2832);
-        ctx.fillStyle = "rgba(79,240,196,0.55)";
-        ctx.fill();
-        i = (i + 1);
-    }
-    i = 0;
-    while ((i < count)) {
-        a = nodes[i];
-        j = (i + 1);
-        while ((j < count)) {
-            b = nodes[j];
-            dx = (a.x - b.x);
-            dy = (a.y - b.y);
-            dist = Math.sqrt(((dx * dx) + (dy * dy)));
-            if ((dist < 130)) {
-                alpha = ((1 - (dist / 130)) * 0.22);
-                ctx.beginPath();
-                ctx.moveTo(a.x, a.y);
-                ctx.lineTo(b.x, b.y);
-                ctx.strokeStyle = (("rgba(124,140,255," + String(alpha)) + ")");
-                ctx.lineWidth = 1;
-                ctx.stroke();
-            }
-            j = (j + 1);
-        }
-        i = (i + 1);
-    }
-    window.requestAnimationFrame(mesh_frame);
-    return 0;
-}
 
-function mesh_init() {
-    let density, reduce, canvas;
-    canvas = document.getElementById("mesh");
-    if (!canvas) {
-        return 0;
-    }
-    reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    window.ernCanvas = canvas;
-    window.ernCtx = canvas.getContext("2d");
-    mesh_resize();
-    density = Math.round(((window.ernW * window.ernH) / 22000));
-    if ((density > 80)) {
-        density = 80;
-    }
-    if ((density < 24)) {
-        density = 24;
-    }
-    window.ernNodes = mesh_make_nodes(density, window.ernW, window.ernH);
-    window.addEventListener("resize", mesh_resize);
-    if (reduce.matches) {
-        mesh_frame();
-        return 0;
-    }
-    window.requestAnimationFrame(mesh_frame);
-    return 0;
-}
-
-function nav_set_open(open) {
-    let burger, links;
-    links = document.getElementById("navlinks");
-    burger = document.getElementById("burger");
-    if (!links) {
-        return 0;
-    }
-    if (open) {
-        drop_close_all();
-        links.classList.add("open");
-        document.body.classList.add("nav-open");
-        if (burger) {
-            burger.setAttribute("aria-expanded", "true");
-            burger.setAttribute("aria-label", "Close menu");
-            burger.textContent = "Close";
-        }
-    } else {
-        links.classList.remove("open");
-        document.body.classList.remove("nav-open");
-        if (burger) {
-            burger.setAttribute("aria-expanded", "false");
-            burger.setAttribute("aria-label", "Menu");
-            burger.textContent = "Menu";
-        }
-    }
-    return 0;
-}
-
-function nav_toggle(ev) {
-    let links;
-    links = document.getElementById("navlinks");
-    if (links) {
-        nav_set_open(!links.classList.contains("open"));
-    }
-    return 0;
-}
-
-function nav_hover_enabled() {
-    let fine;
-    if ((window.innerWidth <= 1180)) {
-        return false;
-    }
-    fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    return fine.matches;
-}
-
-function drop_open_only(me) {
-    let mybtn, drops, b;
-    if (window.navCloseTimer) {
-        window.clearTimeout(window.navCloseTimer);
-        window.navCloseTimer = 0;
-    }
-    drops = document.querySelectorAll(".nav__drop");
-    for (const d of drops) {
-        b = d.querySelector(".nav__drop-btn");
-        if (!(d.id === me.id)) {
-            d.classList.remove("open");
-            if (b) {
-                b.setAttribute("aria-expanded", "false");
-            }
-        }
-    }
-    me.classList.add("open");
-    mybtn = me.querySelector(".nav__drop-btn");
-    if (mybtn) {
-        mybtn.setAttribute("aria-expanded", "true");
-    }
-    return 0;
-}
-
-function drop_enter(ev) {
-    if (!nav_hover_enabled()) {
-        return 0;
-    }
-    if ((ev.pointerType === "touch")) {
-        return 0;
-    }
-    if ((ev.pointerType === "pen")) {
-        return 0;
-    }
-    drop_open_only(ev.currentTarget);
-    return 0;
-}
-
-function drop_close_all() {
-    let b, drops;
-    drops = document.querySelectorAll(".nav__drop");
-    for (const d of drops) {
-        d.classList.remove("open");
-        b = d.querySelector(".nav__drop-btn");
-        if (b) {
-            b.setAttribute("aria-expanded", "false");
-        }
-    }
-    return 0;
-}
-
-function drop_leave(ev) {
-    if (!nav_hover_enabled()) {
-        return 0;
-    }
-    if ((ev.pointerType === "touch")) {
-        return 0;
-    }
-    if ((ev.pointerType === "pen")) {
-        return 0;
-    }
-    if (window.navCloseTimer) {
-        window.clearTimeout(window.navCloseTimer);
-    }
-    window.navCloseTimer = window.setTimeout(drop_close_all, 300);
-    return 0;
-}
-
-function drop_toggle(ev) {
-    let me;
-    ev.stopPropagation();
-    me = ev.currentTarget.parentElement;
-    if (me.classList.contains("open")) {
-        me.classList.remove("open");
-        ev.currentTarget.setAttribute("aria-expanded", "false");
-    } else {
-        drop_open_only(me);
-    }
-    return 0;
-}
-
-function drop_close(ev) {
-    drop_close_all();
-    return 0;
-}
-
-function nav_keydown(ev) {
-    if ((ev.key === "Escape")) {
-        nav_set_open(false);
-        drop_close_all();
-    }
-    return 0;
-}
-
-function nav_init() {
-    let burger, dbtns, drops;
-    burger = document.getElementById("burger");
-    if (burger) {
-        burger.setAttribute("aria-controls", "navlinks");
-        burger.setAttribute("aria-expanded", "false");
-        burger.addEventListener("click", nav_toggle);
-    }
-    dbtns = document.querySelectorAll(".nav__drop-btn");
-    for (const b of dbtns) {
-        b.setAttribute("aria-expanded", "false");
-        b.addEventListener("click", drop_toggle);
-    }
-    drops = document.querySelectorAll(".nav__drop");
-    for (const d of drops) {
-        d.addEventListener("pointerenter", drop_enter);
-        d.addEventListener("pointerleave", drop_leave);
-    }
-    document.addEventListener("click", drop_close);
-    document.addEventListener("keydown", nav_keydown);
-    return 0;
-}
-
-function nav_highlight() {
-    let path, qi, href, drops, links, hp, b, act;
-    path = window.location.pathname;
-    links = document.querySelectorAll(".nav__links a");
-    for (const a of links) {
-        a.classList.remove("active");
-        href = a.getAttribute("href");
-        if (href) {
-            qi = href.indexOf("?");
-            hp = href;
-            if ((qi >= 0)) {
-                hp = href.substring(0, qi);
-            }
-            if (path.endsWith(("/" + hp))) {
-                if ((qi >= 0)) {
-                    if ((window.location.search === href.substring(qi))) {
-                        a.classList.add("active");
-                    }
-                } else {
-                    a.classList.add("active");
-                }
-            }
-        }
-    }
-    drops = document.querySelectorAll(".nav__drop");
-    for (const d of drops) {
-        b = d.querySelector(".nav__drop-btn");
-        if (b) {
-            b.classList.remove("active");
-            act = d.querySelector(".nav__drop-menu a.active");
-            if (act) {
-                b.classList.add("active");
-            }
-        }
-    }
-    return 0;
-}
-
-function reveal_cb(entries, observer) {
-    let el;
-    for (const e of entries) {
-        if (e.isIntersecting) {
-            el = e.target;
-            el.classList.add("in");
-            observer.unobserve(el);
-        }
-    }
-    return 0;
-}
-
-function reveal_init() {
-    let opts, obs, args, els, IO;
-    els = document.querySelectorAll(".reveal");
-    IO = window.IntersectionObserver;
-    if (!IO) {
-        for (const el of els) {
-            el.classList.add("in");
-        }
-        return 0;
-    }
-    opts = new_obj();
-    opts.threshold = 0.12;
-    args = [reveal_cb, opts];
-    obs = Reflect.construct(IO, args);
-    for (const el of els) {
-        obs.observe(el);
-    }
-    return 0;
-}
-
-function year_init() {
-    let y, d;
-    y = document.getElementById("year");
-    if (y) {
-        d = Reflect.construct(window.Date, []);
-        y.textContent = d.getFullYear();
-    }
-    return 0;
-}
-
-function narration_text() {
-    let cls, n, txt, doc, dt, parts, nodes, i;
-    doc = document.getElementById("doc");
-    if (doc) {
-        dt = doc.textContent;
-        if (dt) {
-            if ((dt.length > 60)) {
-                return dt;
-            }
-        }
-    }
-    parts = [];
-    nodes = document.querySelectorAll("header h1, header p, section h2, section h3, section p");
-    i = 0;
-    while ((i < nodes.length)) {
-        n = nodes[i];
-        cls = n.className;
-        if ((cls.indexOf("eyebrow") < 0)) {
-            txt = n.textContent;
-            if (txt) {
-                if ((txt.length > 2)) {
-                    parts.push(txt);
-                }
-            }
-        }
-        i = (i + 1);
-    }
-    return parts.join(". ");
-}
-
-function np_toggle(ev) {
-    let st, btn;
-    if (!window.kokoroTTS) {
-        return 0;
-    }
-    st = window.kokoroTTS.toggle(narration_text(), "bm_fable");
-    btn = document.getElementById("np-toggle");
-    if ((st === "paused")) {
-        btn.textContent = "▶";
-    } else {
-        btn.textContent = "⏸";
-    }
-    return 0;
-}
-
-function np_progress(info) {
-    let status, fill, pct, btn, ph;
-    fill = document.getElementById("np-fill");
-    if (!fill) {
-        return 0;
-    }
-    status = document.getElementById("np-status");
-    btn = document.getElementById("np-toggle");
-    pct = Math.round((info.fraction * 100));
-    ph = info.phase;
-    if ((ph === "loading")) {
-        btn.classList.add("np-load");
-        if ((info.total > 0)) {
-            status.textContent = (("loading voice… " + String(pct)) + "%");
-            fill.classList.remove("np-indet");
-            fill.style.width = (String(pct) + "%");
+        const node = document.createElement("div");
+        node.className = "fold-node" + (item.castOut ? " cast-out" : "");
+        const frac = document.createElement("span");
+        frac.textContent = `${item.num}/${item.den}`;
+        const sub = document.createElement("small");
+        if (idx === 0) {
+          sub.textContent = "start";
+        } else if (item.repeated) {
+          sub.textContent = "returns";
         } else {
-            status.textContent = "loading voice…";
-            fill.classList.add("np-indet");
+          sub.textContent = item.castOut ? "2x − 1" : "2x";
         }
-    } else {
-        fill.classList.remove("np-indet");
-    }
-    if ((ph === "buffering")) {
-        status.textContent = "buffering…";
-        fill.classList.add("np-indet");
-        btn.classList.add("np-load");
-    }
-    if ((ph === "speaking")) {
-        status.textContent = ((String(info.current) + " / ") + String(info.total));
-        btn.textContent = "⏸";
-        btn.classList.remove("np-load");
-        fill.style.width = (String(pct) + "%");
-    }
-    if ((ph === "paused")) {
-        status.textContent = "paused";
-        btn.textContent = "▶";
-        btn.classList.remove("np-load");
-    }
-    if ((ph === "done")) {
-        status.textContent = "done";
-        btn.textContent = "▶";
-        btn.classList.remove("np-load");
-        fill.style.width = "0%";
-    }
-    if ((ph === "idle")) {
-        status.textContent = "Listen";
-        btn.textContent = "▶";
-        btn.classList.remove("np-load");
-        fill.style.width = "0%";
-    }
-    if ((ph === "fallback")) {
-        status.textContent = "browser voice";
-    }
-    return 0;
-}
+        node.appendChild(frac);
+        node.appendChild(sub);
+        track.appendChild(node);
+      });
 
-function player_init() {
-    let btn, status;
-    btn = document.getElementById("np-toggle");
-    if (!btn) {
-        return 0;
+      const cycleLen = cycleStart >= 0 ? steps.length - 1 - cycleStart : null;
+      const castCount = steps.slice(1).filter((s) => s.castOut).length;
+      if (cycleLen !== null) {
+        const isFixedOne = startNum === 1 && startDen === 1;
+        summary.innerHTML = isFixedOne
+          ? `<span><strong>1/1 (the One)</strong> folds to itself: 2(1) − 1 = 1.</span>`
+          : `<span><strong>Closed orbit length:</strong> ${cycleLen} fold${cycleLen === 1 ? "" : "s"}</span>` +
+            `<span><strong>Cast-outs (2x − 1):</strong> ${castCount}</span>` +
+            `<span><strong>Domain:</strong> exact positive rationals in (0, 1] — zero floating-point rounding.</span>`;
+      } else {
+        summary.innerHTML =
+          `<span>Showing first ${MAX_STEPS} exact folds of <strong>${startNum}/${startDen}</strong>.</span>` +
+          `<span>Every state stays an exact fraction in (0, 1].</span>`;
+      }
     }
-    if (!window.kokoroTTS) {
-        status = document.getElementById("np-status");
-        if (status) {
-            status.textContent = "voice unavailable";
+
+    presets.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presets.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const [n, d] = btn.getAttribute("data-fold-preset").split("/").map(Number);
+        if (input) input.value = `${n}/${d}`;
+        renderOrbit(n, d);
+      });
+    });
+
+    if (form && input) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = input.value.trim();
+        const match = raw.match(/^(\d+)\s*\/\s*(\d+)$/);
+        if (!match) {
+          summary.textContent = "Enter a positive fraction like 1/7 or 3/11 with numerator <= denominator.";
+          return;
         }
-        return 0;
+        const n = parseInt(match[1], 10);
+        const d = parseInt(match[2], 10);
+        if (n <= 0 || d <= 0 || n > d || d > 9999) {
+          summary.textContent = "Choose a positive fraction in (0, 1], e.g. 1/3, 2/9, or 1/137 (denominator <= 9999).";
+          return;
+        }
+        presets.forEach((b) => b.classList.remove("active"));
+        renderOrbit(n, d);
+      });
     }
-    btn.addEventListener("click", np_toggle);
-    window.kokoroTTS.setOnProgress(np_progress);
-    return 0;
-}
 
-function site_page_init() {
-    nav_highlight();
-    reveal_init();
-    year_init();
-    return 0;
-}
+    renderOrbit(1, 7);
+  }
 
-function main() {
-    mesh_init();
-    nav_init();
-    player_init();
-    site_page_init();
-    return 0;
-}
+  /* SFT Echo Publication Category Tabs (on echo.html) */
+  function initCategoryTabs() {
+    const tabGroup = document.querySelector("[data-filter-tabs]");
+    if (!tabGroup) return;
+    const buttons = tabGroup.querySelectorAll("[data-filter]");
+    const items = document.querySelectorAll("[data-category]");
 
-main();
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        buttons.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        items.forEach((item) => {
+          const cats = (item.getAttribute("data-category") || "").split(/\s+/);
+          const show = filter === "all" || cats.includes(filter);
+          item.classList.toggle("hidden", !show);
+        });
+      });
+    });
+  }
+
+  /* Code Tour Tabs & Copy Buttons (on ernos.html) */
+  function initCodeTour() {
+    const tabGroup = document.querySelector("[data-tour-tabs]");
+    if (tabGroup) {
+      const buttons = tabGroup.querySelectorAll("[data-tour-target]");
+      const panels = document.querySelectorAll("[data-tour-panel]");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tour-target");
+          buttons.forEach((b) => {
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          panels.forEach((p) => {
+            p.classList.toggle("active", p.getAttribute("data-tour-panel") === target);
+          });
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-copy-code]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const panel = btn.closest(".code-panel");
+        const code = panel ? panel.querySelector("pre code") : null;
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code.textContent || "");
+          const prev = btn.textContent;
+          btn.textContent = "Copied ✓";
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1600);
+        } catch (_) {
+          btn.textContent = "Select & copy";
+        }
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+    initMobileMenu();
+    initManifestMetrics();
+    initFoldExplorer();
+    initCategoryTabs();
+    initCodeTour();
+  });
+})();
