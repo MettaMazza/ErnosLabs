@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smithian Fold Theory — SFT v4 Lean 4 &amp; Open Model | Ernos Labs</title>
-  <meta name="description" content="Smithian Fold Theory: native Lean 4.35.0 formalisation (1,483 / 2,781 entries, 84,053 zero-axiom theorems), plain-English guide, live Fold Explorer, and 15 branches.">
+  <meta name="description" content="Smithian Fold Theory: Edition 0.12 Lean 4 release, paper and reviewer guide, plain-English introduction, and live Fold Explorer.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,19 +69,34 @@
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED" target="_blank" rel="noopener">SFT v4 Lean Repo ↗</a>
-          <a class="btn btn-secondary" href="https://zenodo.org/records/24640113/files/SFT_PAPER.pdf" target="_blank" rel="noopener">Edition 0.6 PDF ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v0.12" target="_blank" rel="noopener">Edition 0.12 release ↗</a>
           <a class="btn btn-secondary" href="knowledge-tree.html">Knowledge Tree →</a>
         </div>
       </div>
     </section>
 
-    <!-- UP FRONT: SFT v4 Native Lean 4 Formalisation -->
+    <section class="section section-tight" id="edition-012" aria-labelledby="edition-012-title">
+      <div class="container">
+        <div class="card">
+          <div class="eyebrow">Published 13 December 2026</div>
+          <h2 class="section-title" id="edition-012-title">Edition 0.12: all 2,781 V3 entries translated</h2>
+          <p>The tagged Lean 4 release records 1,487 full reconstructions and 1,294 compiled translations. The reviewer guide distinguishes formal checks from comparisons with observations and explains what remains to check.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v0.12">Release, manuscript and source</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/v0.12/model/milestone2781/review/Guide.md">Read the reviewer guide</a>
+            <a class="btn btn-secondary btn-sm" href="index.html#public-work">Explore related work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historical Lean checkpoint -->
     <section class="section section-subtle" id="lean-v4">
       <div class="container">
         <div class="progress-panel">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:flex-start;">
             <div style="max-width:64ch;">
-              <h2 class="section-title">SFT v4 Native Lean 4 Formalisation</h2>
+              <h2 class="section-title">Archive: Lean 4 progress as of 4 December 2026</h2>
               <p class="secondary mb-0" style="font-size:0.95rem;">
                 Translating all 2,781 registered V3 entries (pinned to commit <code>76f1b34</code>) into native Lean 4.35.0 with 1:1 correspondence and zero hidden axioms.
               </p>
@@ -96,7 +111,7 @@
           <div class="mt-16">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:0.88rem;">
               <span>Verified entries: <strong class="tabular">1,483 / 2,781</strong> (53.3%)</span>
-              <span class="muted">Next checkpoint: 1,500 (milestones every 250)</span>
+              <span class="muted">Historical snapshot · <a href="#edition-012">See Edition 0.12 above</a></span>
             </div>
             <div class="progress-bar-track" role="progressbar" aria-valuenow="53" aria-valuemin="0" aria-valuemax="100" aria-label="SFT v4 Lean formalisation progress">
               <div class="progress-bar-fill"></div>
@@ -139,11 +154,12 @@
 
             <div class="code-panel">
               <div class="code-panel-head">
-                <span>Verify locally (Lean 4.35.0)</span>
+                <span>Historical commands · 4 December checkpoint</span>
                 <button type="button" class="copy-code-btn" data-copy-code>Copy</button>
               </div>
               <pre><code>git clone https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED.git
 cd SFT-v4-LEAN-VERIFIED
+git checkout efafe2a
 
 lake build
 lake env lean Audit.lean
