@@ -150,6 +150,7 @@
       }
 
       track.innerHTML = "";
+      track.hidden = false;
       steps.forEach((item, idx) => {
         if (idx > 0) {
           const arrow = document.createElement("span");
@@ -222,7 +223,6 @@
       });
     }
 
-    renderOrbit(1, 7);
   }
 
   /* SFT Echo Publication Category Tabs (on echo.html) */

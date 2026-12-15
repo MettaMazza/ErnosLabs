@@ -1,4 +1,4 @@
-import {createLabyrinth,mountLabyrinth} from './fold-labyrinth-full.mjs';
+import {createLabyrinth,mountLabyrinth} from './fold-labyrinth-full.mjs?v=on-demand-1';
 import {chambers,move,part,show} from './sft-demo-core.mjs';
 export {chambers,move,part} from './sft-demo-core.mjs';
 function fibre(x) { return [move(x,'lower'),move(x,'upper')]; }
@@ -63,7 +63,6 @@ if (typeof document!=='undefined') {
   };
   const runFullHello=()=>{el('hello-full-output').textContent=fullHello();};
   el('hello-full-run').addEventListener('click',runFullHello);
-  runFullHello();
   el('hello-form').addEventListener('submit',e=>{e.preventDefault();runHello();});
   el('demo-test').addEventListener('click',()=>{
     const result=checks(), passed=result.filter(x=>x[1]).length;
