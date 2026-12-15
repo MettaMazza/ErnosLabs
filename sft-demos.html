@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SFT Demos — Ernos Labs</title>
+  <meta name="description" content="Play two exact-arithmetic FoldProse demos and reproduce their native verification.">
+  <link rel="canonical" href="https://ernoslabs.com/sft-demos.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
+  <link rel="stylesheet" href="assets/css/sft-demos.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/img/favicon.svg" alt="" width="28" height="28">
+        <span>Ernos Labs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="echo.html">Echo</a>
+        <a class="nav-link" href="sft.html">Smithian Fold Theory</a>
+        <a class="nav-link" href="ernos.html">Ernos Language</a>
+        <a class="nav-link" href="knowledge-tree.html">Knowledge Tree</a>
+        <a class="nav-link" href="papers.html">Papers</a>
+        <a class="nav-link" href="library.html">Library</a>
+        <a class="nav-link" href="field-log.html">Field Log</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-list">
+        <a class="nav-link" href="echo.html">Echo</a>
+        <a class="nav-link" href="sft.html">Smithian Fold Theory</a>
+        <a class="nav-link" href="ernos.html">Ernos Language</a>
+        <a class="nav-link" href="knowledge-tree.html">Knowledge Tree</a>
+        <a class="nav-link" href="papers.html">Papers</a>
+        <a class="nav-link" href="library.html">Library</a>
+        <a class="nav-link" href="field-log.html">Field Log</a>
+        <a class="nav-link" href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero-compact">
+      <div class="container">
+        <p class="eyebrow"><a href="sft.html">Smithian Fold Theory</a> · Play and verify</p>
+        <h1 class="page-title">SFT Demos</h1>
+        <p class="lead">Try the exact fractions behind two of Maria Smith’s FoldProse programs. No installation needed.</p>
+        <nav class="link-strip" aria-label="Smithian Fold Theory sections">
+          <a href="sft.html">Overview</a>
+          <a href="sft-demos.html" aria-current="page">Demos</a>
+          <a href="sft.html#foldprose">FoldProse</a>
+        </nav>
+        <div class="link-strip"><a href="#hello-world">Hello World</a><a href="#fold-labyrinth">Fold Labyrinth</a><a href="#verify">Verify the native programs</a><a href="sft.html#fold-explorer">Fold Orbit Explorer</a></div>
+      </div>
+    </section>
+    <section class="section section-tight">
+      <div class="container-narrow prose sft-demo">
+        <noscript><p>The controls need JavaScript. You can still read the source and follow the native instructions below.</p></noscript>
+        <article class="card" id="hello-world">
+          <h2>01 · Hello World</h2>
+          <p>The published program finds two fractions that both fold to ½. Try its original input or choose another exact fraction.</p>
+          <form id="hello-form" class="demo-controls">
+            <label>Numerator <input id="num" type="number" min="1" max="9999" step="1" value="1" required></label>
+            <label>Denominator <input id="den" type="number" min="1" max="9999" step="1" value="2" required></label>
+            <button type="submit" class="btn btn-primary">Run the example</button>
+          </form>
+          <pre class="demo-output" id="hello-output" role="status" aria-live="polite">Choose a positive fraction no greater than 1.</pre>
+          <button type="button" class="btn" id="demo-test">Run browser checks</button>
+          <p id="test-output" role="status"></p>
+          <p><a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/demos/hello_world.fp">Read the FoldProse program</a></p>
+        </article>
+        <article class="card mt-12" id="fold-labyrinth">
+          <h2>02 · Fold Labyrinth</h2>
+          <p>Reach the chamber’s target fraction. Try to match par, then compare your route with the original game.</p>
+          <label for="chamber">Chamber</label>
+          <select id="chamber"><option value="0">1 · The Binary Awakening</option><option value="1">2 · The Riemann Mirror Vault</option><option value="2">3 · The Periodic Fibre Sanctum</option></select>
+          <p id="board" class="demo-board" role="status" aria-live="polite"></p>
+          <div class="demo-controls" id="moves" aria-label="Labyrinth moves">
+            <button class="btn" type="button" data-move="fold">Fold</button>
+            <button class="btn" type="button" data-move="lower">Lower · x/2</button>
+            <button class="btn" type="button" data-move="upper">Upper · (x+1)/2</button>
+            <button class="btn" type="button" data-move="mirror">Mirror · 1−x</button>
+            <button class="btn" type="button" data-move="probe">Probe</button>
+            <button class="btn" type="button" data-move="reset">Reset</button>
+          </div>
+          <p>Fold doubles x at or below ½; otherwise it doubles x and subtracts 1. Mirror is not allowed at 1.</p>
+          <p id="probe" role="status"></p>
+          <ol id="trail" class="demo-trail" aria-label="Move history"></ol>
+          <p><a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/demos/fold_labyrinth.fp">Read the original game and rules</a></p>
+        </article>
+        <article class="card mt-12" id="verify">
+          <h2>Verify the original programs</h2>
+          <p>The controls above are browser adaptations of the published examples, using exact integer fractions. They do not run the Lean kernel or the FoldProse compiler in your browser. To check the actual compiler and programs, use the native suite at the pinned release:</p>
+          <pre class="demo-output"><code>git clone https://github.com/MettaMazza/FoldProse.git
+cd FoldProse
+git checkout bcd2c0a974c05843e9e9523509b8bb87f8794802
+./scripts/build_all.sh
+./verify_fixpoint.sh
+./demos/run_hello.sh
+./play_game.sh</code></pre>
+          <p>The native build uses Lean 4.35.0 and Python 3. Quill ran all seven native checks on Linux, with networking disabled after staging the source and toolchain. The three compiler generations produced identical bytecode.</p>
+          <p><a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/docs/SELF_HOSTING_AND_REPRODUCIBILITY.md">Reproduction guide</a> · <a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/verify_fixpoint.sh">Verification script</a> · <a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/paper/SFT_PAPER.pdf">FoldProse paper</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-mark" src="assets/img/favicon.svg" alt="" width="26" height="26">
+            <span>Ernos Labs</span>
+          </a>
+          <p>Independent open research lab by Maria &amp; Matthew Smith, focused on Echo, Smithian Fold Theory, and the Ernos Programming Language.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Echo &amp; Language</h4>
+          <ul>
+            <li><a href="echo.html">Echo Overview</a></li>
+            <li><a href="https://github.com/MettaMazza/Echo" target="_blank" rel="noopener">Echo on GitHub ↗</a></li>
+            <li><a href="ernos.html">Ernos Programming Language</a></li>
+            <li><a href="https://discord.gg/9QU2rXwGVF" target="_blank" rel="noopener">Echo's Garden Discord ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Smithian Fold Theory</h4>
+          <ul>
+            <li><a href="sft.html">SFT v4 Lean &amp; Guide</a></li>
+            <li><a href="knowledge-tree.html">Knowledge Tree</a></li>
+            <li><a href="papers.html">Papers &amp; Archive</a></li>
+            <li><a href="library.html">Library</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Lab &amp; Source</h4>
+          <ul>
+            <li><a href="about.html">About &amp; Contact</a></li>
+            <li><a href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED" target="_blank" rel="noopener">SFT v4 Lean Repo ↗</a></li>
+            <li><a href="https://github.com/MettaMazza/Ernos-Programming-Language" target="_blank" rel="noopener">Ernos Language Repo ↗</a></li>
+            <li><a href="https://github.com/MettaMazza?tab=repositories" target="_blank" rel="noopener">All GitHub Repos ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Ernos Labs · Maria Smith</span>
+        <span>Open source &amp; open record — inspect, rerun, and verify.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js?v=8d7369d0"></script>
+  <script type="module" src="assets/js/sft-demos.mjs"></script>
+</body>
+</html>

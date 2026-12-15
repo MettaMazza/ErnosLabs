@@ -1696,7 +1696,7 @@ details.archive-box[open] .toggle-close-label { display: inline; }
   }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 1000px) {
   .nav-links { display: none; }
   .menu-toggle { display: inline-flex; }
   .theme-toggle span { display: none; }
@@ -1750,3 +1750,22 @@ details.archive-box[open] .toggle-close-label { display: inline; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Field Log question handoff */
+.question-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 7rem;
+  resize: vertical;
+  margin-block: 0.45rem 0.75rem;
+  padding: 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font: inherit;
+}
+
+#ask-quill .btn-row { margin-bottom: 1rem; }
