@@ -90,7 +90,9 @@ export function createLabyrinth(){
 }
 
 export function mountLabyrinth(root){
-  let game=createLabyrinth();
+  if(!root)return;
+  let game;
+  const start=root.querySelector('[data-lab-start]'),session=root.querySelector('[data-lab-session]');
   const log=root.querySelector('[data-lab-log]'),summary=root.querySelector('[data-lab-summary]');
   const form=root.querySelector('[data-lab-form]'),input=root.querySelector('[data-lab-command]');
   const buttons=root.querySelectorAll('[data-lab-move]'),restart=root.querySelector('[data-lab-restart]');
@@ -105,9 +107,17 @@ export function mountLabyrinth(root){
     for(const button of buttons)button.disabled=s.finished;
     if(s.finished)restart.focus();
   };
-  const send=command=>{ const added=game.submit(command);if(added.length)render(added); };
+  const begin=()=>{
+    game=createLabyrinth();
+    input.value='';
+    start.hidden=true;
+    session.hidden=false;
+    render();
+    log.focus({preventScroll:true});
+  };
+  const send=command=>{ if(!game)return;const added=game.submit(command);if(added.length)render(added); };
+  start.addEventListener('click',begin);
   form.addEventListener('submit',e=>{e.preventDefault();const raw=input.value;input.value='';send(raw);});
   for(const b of buttons)b.addEventListener('click',()=>send(b.dataset.labMove));
-  restart.addEventListener('click',()=>{game=createLabyrinth();input.value='';render();input.focus();});
-  render();
+  restart.addEventListener('click',begin);
 }

@@ -13,6 +13,7 @@
     (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
   </script>
   <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
+  <link rel="stylesheet" href="assets/css/sft-demos.css?v=on-demand-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -244,25 +245,25 @@ lake env lean --run Parity.lean</code></pre>
         <!-- Live Fold Explorer -->
         <div class="fold-lab mt-24" id="fold-explorer">
           <h3 class="card-title">Try the Fold Live — Exact-Rational Orbit Explorer</h3>
-          <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">Pick a fraction in <code>(0, 1]</code> to trace its exact orbit. Highlighted steps cast out the One (<code>2x − 1</code>).</p>
+          <p class="secondary mt-8 mb-0" style="font-size:0.9rem;">Tap a preset or enter a fraction in <code>(0, 1]</code> and press Run orbit. Highlighted steps cast out the One (<code>2x − 1</code>).</p>
 
           <div class="fold-controls">
             <button type="button" class="pill-btn" data-fold-preset="1/1">1/1</button>
             <button type="button" class="pill-btn" data-fold-preset="1/3">1/3</button>
             <button type="button" class="pill-btn" data-fold-preset="1/5">1/5</button>
-            <button type="button" class="pill-btn active" data-fold-preset="1/7">1/7</button>
+            <button type="button" class="pill-btn" data-fold-preset="1/7">1/7</button>
             <button type="button" class="pill-btn" data-fold-preset="3/11">3/11</button>
             <button type="button" class="pill-btn" data-fold-preset="1/17">1/17</button>
             <button type="button" class="pill-btn" data-fold-preset="1/137">1/137</button>
 
             <form class="fold-custom-form" id="fold-custom-form">
               <input class="fold-input" id="fold-custom-input" type="text" value="1/7" aria-label="Custom fraction p/q" placeholder="e.g. 2/9">
-              <button type="submit" class="btn btn-secondary btn-sm">Fold</button>
+              <button type="submit" class="btn btn-secondary btn-sm">Run orbit</button>
             </form>
           </div>
 
-          <div class="fold-orbit-track" id="fold-orbit-track" aria-live="polite"></div>
-          <div class="fold-meta" id="fold-orbit-summary"></div>
+          <div class="fold-orbit-track" id="fold-orbit-track" aria-live="polite" hidden></div>
+          <div class="fold-meta" id="fold-orbit-summary" role="status">No orbit run yet.</div>
         </div>
       </div>
     </section>

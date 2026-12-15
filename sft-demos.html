@@ -14,7 +14,7 @@
     (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
   </script>
   <link rel="stylesheet" href="assets/css/styles.css?v=319a24e4">
-  <link rel="stylesheet" href="assets/css/sft-demos.css?v=589fd8e1">
+  <link rel="stylesheet" href="assets/css/sft-demos.css?v=on-demand-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -83,7 +83,7 @@
           <h2>01 · Hello World</h2>
           <p>Run the complete published example: the greeting, exact Fold preimages, mirroring, guarded subtraction, oriented cancellation, and the exact inverse fine-structure ratio.</p>
           <button type="button" class="btn btn-primary" id="hello-full-run">Run full Hello World</button>
-          <pre class="demo-output" id="hello-full-output" role="status" aria-live="polite">Enable JavaScript to run the full browser example.</pre>
+          <pre class="demo-output" id="hello-full-output" role="status" aria-live="polite">Press Run full Hello World to see the output.</pre>
           <h3>Try a different fraction</h3>
           <p>This separate exercise lets you change the target. The full published program above always starts at ½.</p>
           <form id="hello-form" class="demo-controls">
@@ -99,21 +99,24 @@
         <article class="card mt-12" id="fold-labyrinth" data-fold-labyrinth>
           <h2>02 · Fold Labyrinth: Path to the One</h2>
           <p>Play the full three-chamber campaign. Use the move buttons or type the original commands and aliases. FoldProse’s exact-arithmetic rules, map, probe, scoring and win conditions are reproduced in this browser adaptation.</p>
-          <p data-lab-summary role="status"></p>
-          <pre class="demo-output" data-lab-log tabindex="0" aria-label="Labyrinth terminal transcript"></pre>
-          <form class="demo-controls" data-lab-form>
-            <label>Command <input data-lab-command type="text" maxlength="128" autocomplete="off" spellcheck="false" placeholder="e.g. fold or f"></label>
-            <button class="btn btn-primary" type="submit">Send command</button>
-          </form>
-          <div class="demo-controls" aria-label="Labyrinth moves">
-            <button class="btn" type="button" data-lab-move="fold">Fold</button>
-            <button class="btn" type="button" data-lab-move="lower">Lower</button>
-            <button class="btn" type="button" data-lab-move="upper">Upper</button>
-            <button class="btn" type="button" data-lab-move="mirror">Mirror</button>
-            <button class="btn" type="button" data-lab-move="probe">Probe</button>
-            <button class="btn" type="button" data-lab-move="reset">Reset chamber</button>
-            <button class="btn" type="button" data-lab-move="help">Help</button>
-            <button class="btn" type="button" data-lab-move="quit">Quit</button>
+          <button class="btn btn-primary" type="button" data-lab-start aria-controls="lab-session">Start Labyrinth</button>
+          <div id="lab-session" data-lab-session hidden>
+            <p data-lab-summary role="status"></p>
+            <pre class="demo-output" data-lab-log tabindex="0" aria-label="Labyrinth terminal transcript"></pre>
+            <form class="demo-controls" data-lab-form>
+              <label>Command <input data-lab-command type="text" maxlength="128" autocomplete="off" spellcheck="false" placeholder="e.g. fold or f"></label>
+              <button class="btn btn-primary" type="submit">Send command</button>
+            </form>
+            <div class="demo-controls" aria-label="Labyrinth moves">
+              <button class="btn" type="button" data-lab-move="fold">Fold</button>
+              <button class="btn" type="button" data-lab-move="lower">Lower</button>
+              <button class="btn" type="button" data-lab-move="upper">Upper</button>
+              <button class="btn" type="button" data-lab-move="mirror">Mirror</button>
+              <button class="btn" type="button" data-lab-move="probe">Probe</button>
+              <button class="btn" type="button" data-lab-move="reset">Reset chamber</button>
+              <button class="btn" type="button" data-lab-move="help">Help</button>
+              <button class="btn" type="button" data-lab-move="quit">Quit</button>
+            </div>
             <button class="btn" type="button" data-lab-restart>Restart campaign</button>
           </div>
           <p><a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/demos/fold_labyrinth.fp">Read the original FoldProse program</a></p>
@@ -185,6 +188,6 @@ git checkout bcd2c0a974c05843e9e9523509b8bb87f8794802
   </footer>
 
   <script src="assets/js/site.js?v=8d7369d0"></script>
-  <script type="module" src="assets/js/sft-demos.mjs?v=full-demos-2"></script>
+  <script type="module" src="assets/js/sft-demos.mjs?v=on-demand-1"></script>
 </body>
 </html>
