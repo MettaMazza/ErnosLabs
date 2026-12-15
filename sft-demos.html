@@ -67,7 +67,7 @@
       <div class="container">
         <p class="eyebrow"><a href="sft.html">Smithian Fold Theory</a> · Play and verify</p>
         <h1 class="page-title">SFT Demos</h1>
-        <p class="lead">Try the exact fractions behind two of Maria Smith’s FoldProse programs. No installation needed.</p>
+        <p class="lead">Run the complete Hello World example and play the full Fold Labyrinth campaign. No installation needed.</p>
         <nav class="link-strip" aria-label="Smithian Fold Theory sections">
           <a href="sft.html">Overview</a>
           <a href="sft-demos.html" aria-current="page">Demos</a>
@@ -81,35 +81,42 @@
         <noscript><p>The controls need JavaScript. You can still read the source and follow the native instructions below.</p></noscript>
         <article class="card" id="hello-world">
           <h2>01 · Hello World</h2>
-          <p>The published program finds two fractions that both fold to ½. Try its original input or choose another exact fraction.</p>
+          <p>Run the complete published example: the greeting, exact Fold preimages, mirroring, guarded subtraction, oriented cancellation, and the exact inverse fine-structure ratio.</p>
+          <button type="button" class="btn btn-primary" id="hello-full-run">Run full Hello World</button>
+          <pre class="demo-output" id="hello-full-output" role="status" aria-live="polite">Enable JavaScript to run the full browser example.</pre>
+          <h3>Try a different fraction</h3>
+          <p>This separate exercise lets you change the target. The full published program above always starts at ½.</p>
           <form id="hello-form" class="demo-controls">
             <label>Numerator <input id="num" type="number" min="1" max="9999" step="1" value="1" required></label>
             <label>Denominator <input id="den" type="number" min="1" max="9999" step="1" value="2" required></label>
-            <button type="submit" class="btn btn-primary">Run the example</button>
+            <button type="submit" class="btn btn-primary">Test this fraction</button>
           </form>
           <pre class="demo-output" id="hello-output" role="status" aria-live="polite">Choose a positive fraction no greater than 1.</pre>
           <button type="button" class="btn" id="demo-test">Run browser checks</button>
           <p id="test-output" role="status"></p>
           <p><a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/demos/hello_world.fp">Read the FoldProse program</a></p>
         </article>
-        <article class="card mt-12" id="fold-labyrinth">
-          <h2>02 · Fold Labyrinth</h2>
-          <p>Reach the chamber’s target fraction. Try to match par, then compare your route with the original game.</p>
-          <label for="chamber">Chamber</label>
-          <select id="chamber"><option value="0">1 · The Binary Awakening</option><option value="1">2 · The Riemann Mirror Vault</option><option value="2">3 · The Periodic Fibre Sanctum</option></select>
-          <p id="board" class="demo-board" role="status" aria-live="polite"></p>
-          <div class="demo-controls" id="moves" aria-label="Labyrinth moves">
-            <button class="btn" type="button" data-move="fold">Fold</button>
-            <button class="btn" type="button" data-move="lower">Lower · x/2</button>
-            <button class="btn" type="button" data-move="upper">Upper · (x+1)/2</button>
-            <button class="btn" type="button" data-move="mirror">Mirror · 1−x</button>
-            <button class="btn" type="button" data-move="probe">Probe</button>
-            <button class="btn" type="button" data-move="reset">Reset</button>
+        <article class="card mt-12" id="fold-labyrinth" data-fold-labyrinth>
+          <h2>02 · Fold Labyrinth: Path to the One</h2>
+          <p>Play the full three-chamber campaign. Use the move buttons or type the original commands and aliases. FoldProse’s exact-arithmetic rules, map, probe, scoring and win conditions are reproduced in this browser adaptation.</p>
+          <p data-lab-summary role="status"></p>
+          <pre class="demo-output" data-lab-log tabindex="0" aria-label="Labyrinth terminal transcript"></pre>
+          <form class="demo-controls" data-lab-form>
+            <label>Command <input data-lab-command type="text" maxlength="128" autocomplete="off" spellcheck="false" placeholder="e.g. fold or f"></label>
+            <button class="btn btn-primary" type="submit">Send command</button>
+          </form>
+          <div class="demo-controls" aria-label="Labyrinth moves">
+            <button class="btn" type="button" data-lab-move="fold">Fold</button>
+            <button class="btn" type="button" data-lab-move="lower">Lower</button>
+            <button class="btn" type="button" data-lab-move="upper">Upper</button>
+            <button class="btn" type="button" data-lab-move="mirror">Mirror</button>
+            <button class="btn" type="button" data-lab-move="probe">Probe</button>
+            <button class="btn" type="button" data-lab-move="reset">Reset chamber</button>
+            <button class="btn" type="button" data-lab-move="help">Help</button>
+            <button class="btn" type="button" data-lab-move="quit">Quit</button>
+            <button class="btn" type="button" data-lab-restart>Restart campaign</button>
           </div>
-          <p>Fold doubles x at or below ½; otherwise it doubles x and subtracts 1. Mirror is not allowed at 1.</p>
-          <p id="probe" role="status"></p>
-          <ol id="trail" class="demo-trail" aria-label="Move history"></ol>
-          <p><a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/demos/fold_labyrinth.fp">Read the original game and rules</a></p>
+          <p><a href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/demos/fold_labyrinth.fp">Read the original FoldProse program</a></p>
         </article>
         <article class="card mt-12" id="verify">
           <h2>Verify the original programs</h2>
@@ -178,6 +185,6 @@ git checkout bcd2c0a974c05843e9e9523509b8bb87f8794802
   </footer>
 
   <script src="assets/js/site.js?v=8d7369d0"></script>
-  <script type="module" src="assets/js/sft-demos.mjs"></script>
+  <script type="module" src="assets/js/sft-demos.mjs?v=full-demos"></script>
 </body>
 </html>
