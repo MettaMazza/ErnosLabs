@@ -7,3 +7,5 @@
 .sft-demo .demo-board{padding:.75rem;border-inline-start:3px solid currentColor;font-weight:650;overflow-wrap:anywhere}
 .sft-demo .demo-trail{max-height:13rem;overflow:auto;overflow-wrap:anywhere}
 .sft-demo button:disabled{opacity:.55;cursor:not-allowed}
+
+[data-lab-log]{max-height:24rem;overflow:auto;overscroll-behavior:contain;}
