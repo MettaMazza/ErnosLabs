@@ -1,4 +1,4 @@
-import {chambers,move,part} from './sft-demos.mjs';
+import {chambers,move,part} from './sft-demo-core.mjs';
 const sep='========================================================';
 const title=['The Binary Awakening','The Riemann Mirror Vault','The Periodic Fibre Sanctum'];
 const lore=[
