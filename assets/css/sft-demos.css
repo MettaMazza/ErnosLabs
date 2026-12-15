@@ -9,3 +9,16 @@
 .sft-demo button:disabled{opacity:.55;cursor:not-allowed}
 
 [data-lab-log]{max-height:24rem;overflow:auto;overscroll-behavior:contain;}
+
+/* Keep the complete greeting and exact values readable on narrow screens. */
+@media (max-width: 640px) {
+  .sft-demo #hello-world { min-width: 0; }
+  .sft-demo #hello-world .demo-output {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    padding: .65rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
