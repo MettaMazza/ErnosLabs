@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smithian Fold Theory — SFT v4 Lean 4 &amp; Open Model | Ernos Labs</title>
-  <meta name="description" content="Smithian Fold Theory: Edition 0.12 Lean 4 release, paper and reviewer guide, plain-English introduction, and live Fold Explorer.">
+  <meta name="description" content="Smithian Fold Theory: final v1.0 Lean 4 release, manuscript and Lean packages, plain-English introduction, and live Fold Explorer.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,7 @@
         </nav>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED" target="_blank" rel="noopener">SFT v4 Lean Repo ↗</a>
-          <a class="btn btn-secondary" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v0.12" target="_blank" rel="noopener">Edition 0.12 release ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v1.0" target="_blank" rel="noopener">Final v1.0 release ↗</a>
           <a class="btn btn-secondary" href="knowledge-tree.html">Knowledge Tree →</a>
         </div>
       </div>
@@ -86,13 +86,13 @@
     <section class="section section-tight" id="edition-012" aria-labelledby="edition-012-title">
       <div class="container">
         <div class="card">
-          <div class="eyebrow">Published 13 December 2026</div>
-          <h2 class="section-title" id="edition-012-title">Edition 0.12: all 2,781 V3 entries translated</h2>
-          <p>The tagged Lean 4 release records 1,487 full reconstructions and 1,294 compiled translations. The reviewer guide distinguishes formal checks from comparisons with observations and explains what remains to check.</p>
+          <div class="eyebrow">Published 16 December 2026</div>
+          <h2 class="section-title" id="edition-012-title">SFT v1.0: final Lean 4 release</h2>
+          <p>Start with the final v1.0 manuscript and Lean packages. The <a href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v0.12">Edition 0.12 checkpoint</a> remains available: it records 1,487 full reconstructions and 1,294 compiled translations.</p>
           <div class="btn-row">
-            <a class="btn btn-primary btn-sm" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v0.12">Release, manuscript and source</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/v0.12/model/milestone2781/review/Guide.md">Read the reviewer guide</a>
-            <a class="btn btn-secondary btn-sm" href="index.html#public-work">Explore related work</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v1.0">Release and Lean packages</a>
+            <a class="btn btn-secondary btn-sm" href="https://doi.org/10.5281/zenodo.25265019">Read the final manuscript</a>
+            <a class="btn btn-secondary btn-sm" href="papers.html#sft-reading">Explore the papers archive</a>
           </div>
         </div>
       </div>
@@ -101,14 +101,15 @@
     <section class="section section-tight" id="foldprose" aria-labelledby="foldprose-title">
       <div class="container">
         <div class="card">
-          <p class="eyebrow">SFT in code · Published 15 December 2026</p>
-          <h2 class="section-title" id="foldprose-title">FoldProse</h2>
+          <p class="eyebrow">SFT in code · v2.0 published 16 December 2026</p>
+          <h2 class="section-title" id="foldprose-title">FoldProse v2.0 and the autonomous Turing tape</h2>
           <p>Maria Smith’s plain-English programming language puts SFT’s exact value rules to work: positive counts, exact fractions, and oriented cancellation. The release includes a Lean reference compiler and a compiler written in FoldProse that builds itself.</p>
-          <p>On a fresh Linux build, Quill reproduced all seven native verification checks. The compiler’s three successive outputs were byte-for-byte identical and matched the published hash.</p>
+          <p>The autonomous tape demonstration runs the exact Fold and shows both outcomes: 5/8 reaches 1 in three steps, while 1/3 and 2/3 repeat. The companion paper gives the Lean proof for this tape.</p>
           <div class="btn-row">
             <a class="btn btn-primary btn-sm" href="sft-demos.html">Play and test the demos</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/FoldProse/tree/bcd2c0a974c05843e9e9523509b8bb87f8794802">FoldProse source</a>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/FoldProse/blob/bcd2c0a974c05843e9e9523509b8bb87f8794802/paper/manuscript.md">Read Maria’s FoldProse paper</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/MettaMazza/FoldProse/blob/fefc6ffd4b60db5d33e33701451c1c1de487fa7c/demos/autonomous_turing_tape.fp">Autonomous tape demo source</a>
+            <a class="btn btn-secondary btn-sm" href="https://doi.org/10.5281/zenodo.25264127">Read the autonomous tape proof</a>
+            <a class="btn btn-secondary btn-sm" href="https://doi.org/10.5281/zenodo.25265561">Read the FoldProse v2.0 paper</a>
           </div>
         </div>
       </div>
@@ -135,7 +136,7 @@
           <div class="mt-16">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:0.88rem;">
               <span>Verified entries: <strong class="tabular">1,483 / 2,781</strong> (53.3%)</span>
-              <span class="muted">Historical snapshot · <a href="#edition-012">See Edition 0.12 above</a></span>
+              <span class="muted">Historical snapshot · <a href="#edition-012">See the final release above</a></span>
             </div>
             <div class="progress-bar-track" role="progressbar" aria-valuenow="53" aria-valuemin="0" aria-valuemax="100" aria-label="SFT v4 Lean formalisation progress">
               <div class="progress-bar-fill"></div>
