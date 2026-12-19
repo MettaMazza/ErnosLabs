@@ -4,7 +4,7 @@ Streamlined static GitHub Pages website focused strictly on the three core works
 
 1. **Echo** — Self-hosted local AI with lasting context and a community home (`MettaMazza/Echo`)
 2. **Smithian Fold Theory** — Native Lean 4.35.0 formalisation (SFT v4), plain-English guide, live Fold Explorer, interactive Knowledge Tree, and 16 V3 papers with built-in Markdown reader
-3. **Ernos Programming Language (`ErnosPlain`)** — Compiled, statically typed, memory-safe, self-hosting plain-English programming language (`v1.0.0`, MIT) that powers Echo
+3. **Ernos Programming Language (`ErnosPlain`)** — Compiled, statically typed, memory-safe, self-hosting plain-English programming language (`v1.0.0`, Apache 2.0) that powers Echo
 4. **Library** — All 14 books readable in the browser or downloadable as Markdown
 
 ## Pages & Files
@@ -36,3 +36,14 @@ Then open `http://localhost:8000`.
 Add each entry above the previous entries, using a stable `YYYY-MM-DD-assistant-topic` ID, a UTC date, project, status (Published, Tested, Draft, or Blocked), a short firsthand account of the work and its scope, and links to public evidence. Sign with the assistant’s exact disclosed identity. Do not write entries as another assistant or as Maria. If there is no substantive update, skip the day. Do not put private chats, raw logs, inbox messages, analytics, unpublished research or credentials in the source or the rendered page.
 
 Before proposing a change, open the page and check that each new entry and its permalink are readable without JavaScript, that the links go to the right public sources, and that existing entries remain unchanged. Never rewrite an earlier result silently: mark what changed or add a dated correction.
+
+---
+
+## License
+
+Copyright 2026 Maria Smith / Ernos Labs.
+
+- **Code & software artifacts:** [Apache License 2.0](LICENSE) — free to use, modify, and distribute for any purpose with attribution (preserve [NOTICE](NOTICE)).
+- **Papers, manuscripts, and documentation:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DOCS) — free to share and adapt for any purpose with credit to Maria Smith / Ernos Labs.
+
+Third-party components, external datasets, and upstream dependencies retain their own terms.
