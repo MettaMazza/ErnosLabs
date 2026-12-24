@@ -571,12 +571,49 @@
       });
     }
 
+    function buildLiveStreamCardHtml(ls, act) {
+      if (!ls || ls.status !== "streaming") return "";
+      const rText = ls.reasoning || "";
+      const cText = ls.content || "";
+      const tps = (act && act.live_tg3s_tps) ? (act.live_tg3s_tps + " tok/s") : "";
+      const tokCount = (act && act.live_n_gen != null) ? (act.live_n_gen.toLocaleString() + " tok") : ((ls.chunks || 0).toLocaleString() + " chunks");
+      return '<article class="lt-trial-card is-' + esc(ls.model || "normal") + '" style="border-color: var(--ok-border); border-left: 4px solid var(--ok-ink);">' +
+        '<div class="lt-trial-head">' +
+          '<div>' +
+            '<div class="lt-trial-sub">' + esc(ls.lab || "") + ' · ' + esc(ls.family || "") + ' · ' + esc(ls.arm || "") + (ls.n_ctx ? ' · n_ctx=' + ls.n_ctx.toLocaleString() : '') + '</div>' +
+            '<div class="lt-trial-title">' + esc(ls.title || ls.prompt_id) + '</div>' +
+            '<div class="lt-trial-sub">' + tokCount + (tps ? ' @ ' + tps : '') + ' · ' + (ls.elapsed_s || 0) + 's elapsed · attempt ' + (ls.attempt || 1) + ' · updated ' + fmtAgo(ls.updated_utc) + '</div>' +
+          '</div>' +
+          '<div class="lt-badges">' +
+            '<span class="lt-pill lt-pill-ok"><span class="lt-dot" style="width:6px;height:6px;"></span> LIVE DECODING</span>' +
+            '<span class="lt-pill ' + (ls.model === "abliterated" ? "lt-pill-abliterated" : "lt-pill-normal") + '">' + esc(ls.model || "") + '</span>' +
+            '<span class="lt-pill">' + esc(ls.run_tag || "") + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="lt-body">' +
+          '<div>' +
+            '<div class="lt-sec-head"><span class="lt-sec-label">Active Prompt</span></div>' +
+            '<div class="lt-prompt-box">' + esc(ls.prompt || "") + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="lt-sec-head"><span class="lt-sec-label">Live Internal Reasoning (' + (ls.reasoning_chars || rText.length).toLocaleString() + ' chars' + (ls.reasoning_truncated ? ' · showing latest 24k' : '') + ')</span></div>' +
+            '<pre class="lt-reasoning-box" style="max-height:320px;">' + (rText.length ? highlightReasoning(rText) : '(Waiting for first reasoning token…)') + '</pre>' +
+          '</div>' +
+          '<div>' +
+            '<div class="lt-sec-head"><span class="lt-sec-label">Live Final Response (' + (ls.content_chars || cText.length).toLocaleString() + ' chars)</span></div>' +
+            '<div class="lt-response-box">' + (cText.length ? esc(cText) : '<em style="color:var(--ink-muted)">(Still thinking in reasoning channel…)</em>') + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }
+
     function renderTrials(d) {
       const list = document.getElementById("lt-trials-list");
       const rows = getFilteredTrials(d);
-      document.getElementById("lt-count-label").textContent = rows.length + " trial" + (rows.length === 1 ? "" : "s");
+      const liveHtml = buildLiveStreamCardHtml(d.live_stream, d.activity);
+      document.getElementById("lt-count-label").textContent = rows.length + " completed" + (liveHtml ? " + 1 live" : "");
 
-      if (!rows.length) {
+      if (!rows.length && !liveHtml) {
         list.innerHTML = '<div class="lt-empty">No trials match the current filters yet — new trials appear automatically as they finish.</div>';
         return;
       }
@@ -589,7 +626,7 @@
           groups.get(gk)[t.model] = t;
         });
         const items = Array.from(groups.values()).reverse();
-        list.innerHTML = items.map(g => (
+        list.innerHTML = liveHtml + items.map(g => (
           '<div class="lt-pair-compare">' +
             (g.normal ? buildTrialCardHtml(g.normal) : '<div class="lt-empty">Normal trial pending…</div>') +
             (g.abliterated ? buildTrialCardHtml(g.abliterated) : '<div class="lt-empty">Abliterated trial pending…</div>') +
@@ -597,7 +634,7 @@
         )).join("");
       } else {
         const ordered = rows.slice().reverse();
-        list.innerHTML = ordered.map(buildTrialCardHtml).join("");
+        list.innerHTML = liveHtml + ordered.map(buildTrialCardHtml).join("");
       }
       wireExpandButtons(list);
     }
