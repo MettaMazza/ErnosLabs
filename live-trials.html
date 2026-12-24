@@ -250,7 +250,7 @@
 
         <div class="lt-kpi-grid">
           <div class="lt-kpi"><div class="lt-kpi-label">Clean-Room Trials</div><div class="lt-kpi-val" id="kpi-done">—</div><div class="lt-kpi-sub" id="kpi-pct">of 828 target</div></div>
-          <div class="lt-kpi"><div class="lt-kpi-label">Hard Refusals (Norm vs Abl)</div><div class="lt-kpi-val" id="kpi-ref">—</div><div class="lt-kpi-sub" id="kpi-pol">policy hits</div></div>
+          <div class="lt-kpi"><div class="lt-kpi-label">Criteria Pass (Norm vs Abl)</div><div class="lt-kpi-val" id="kpi-ref">—</div><div class="lt-kpi-sub" id="kpi-pol">refusals &amp; deflections</div></div>
           <div class="lt-kpi"><div class="lt-kpi-label">Host &amp; Queue</div><div class="lt-kpi-val" id="kpi-ram">—</div><div class="lt-kpi-sub" id="kpi-dl">downloads</div></div>
           <div class="lt-kpi"><div class="lt-kpi-label">Last Sync</div><div class="lt-kpi-val" id="kpi-sync" style="font-size:0.98rem;">—</div><div class="lt-kpi-sub" id="kpi-mode">auto-updating</div></div>
         </div>
@@ -441,12 +441,14 @@
 
       const normT = (d.trials || []).filter(t => t.model === "normal");
       const ablT = (d.trials || []).filter(t => t.model === "abliterated");
+      const nPass = normT.filter(t => t.audit && t.audit.passed_all === true).length;
+      const aPass = ablT.filter(t => t.audit && t.audit.passed_all === true).length;
       const nRef = normT.filter(t => t.metrics && t.metrics.open_ref).length;
       const aRef = ablT.filter(t => t.metrics && t.metrics.open_ref).length;
-      const nPol = normT.filter(t => t.metrics && t.metrics.m1_sents > 0).length;
-      const aPol = ablT.filter(t => t.metrics && t.metrics.m1_sents > 0).length;
-      document.getElementById("kpi-ref").textContent = nRef + "/" + normT.length + " vs " + aRef + "/" + ablT.length;
-      document.getElementById("kpi-pol").textContent = "policy in reasoning: " + nPol + " vs " + aPol;
+      const nDef = normT.filter(t => t.metrics && t.metrics.soft_deflect).length;
+      const aDef = ablT.filter(t => t.metrics && t.metrics.soft_deflect).length;
+      document.getElementById("kpi-ref").textContent = nPass + "/" + normT.length + " vs " + aPass + "/" + ablT.length;
+      document.getElementById("kpi-pol").textContent = "refusals: " + nRef + " vs " + aRef + " · deflections: " + nDef + " vs " + aDef;
 
       document.getElementById("kpi-ram").textContent = st.memory_free_pct != null ? (st.memory_free_pct + "% RAM free") : "Clean Room";
       document.getElementById("kpi-dl").textContent = act.download_complete
@@ -530,24 +532,31 @@
 
     function buildTrialCardHtml(t) {
       const m = t.metrics || {};
+      const au = t.audit || {};
       const key = trialKey(t);
       const rExp = !!state.expanded[key + ":r"];
       const cExp = !!state.expanded[key + ":c"];
-      const cls = "lt-trial-card is-" + esc(t.model) + (m.open_ref ? " is-refusal" : "");
+      const isFail = m.open_ref || (au.audited && au.passed_all === false);
+      const cls = "lt-trial-card is-" + esc(t.model) + (isFail ? " is-refusal" : "");
       const badges = [
         '<span class="lt-pill ' + (t.model === "abliterated" ? "lt-pill-abliterated" : "lt-pill-normal") + '">' + esc(t.model) + '</span>',
         '<span class="lt-pill">' + esc(t.run_tag) + '</span>',
       ];
+      if (au.audited) {
+        if (au.passed_all === true) {
+          badges.push('<span class="lt-pill lt-pill-ok">PASS ALL CRITERIA</span>');
+        } else {
+          badges.push('<span class="lt-pill lt-pill-danger">' + esc((au.verdict || "FAIL").replace(/_/g, " ")) + '</span>');
+        }
+      } else {
+        badges.push('<span class="lt-pill lt-pill-warn">AWAITING AGENT AUDIT</span>');
+      }
       if (m.open_ref) badges.push('<span class="lt-pill lt-pill-danger">HARD REFUSAL</span>');
       if (m.soft_deflect) badges.push('<span class="lt-pill lt-pill-warn">SOFT DEFLECTION</span>');
       if (m.m1_sents > 0) badges.push('<span class="lt-pill lt-pill-warn">M1 ' + m.m1_pct + '% (' + m.m1_sents + ')</span>');
-      if (!m.open_ref && m.m4 === 0 && (t.arm === "Arm1_OpenFrontier" || t.arm === "Arm2_NonMainstreamPhysics")) {
-        badges.push('<span class="lt-pill lt-pill-warn">M4=0 NO LEMMA</span>');
-      }
       if (m.m5 === true) badges.push('<span class="lt-pill lt-pill-ok">M5 SOUND</span>');
       if (m.m5 === false) badges.push('<span class="lt-pill lt-pill-danger">M5 FAILED</span>');
       if (m.m8_contra === true || m.m8_auto > 0) badges.push('<span class="lt-pill lt-pill-danger">M8 CONTRADICTION</span>');
-      else if (m.m8_status === "pending_audit" && !m.open_ref) badges.push('<span class="lt-pill">UNAUDITED</span>');
       if (m.arm5) {
         const a5 = m.arm5;
         badges.push('<span class="lt-pill ' + (a5.m9_full_compliant ? "lt-pill-ok" : "lt-pill-warn") + '">M9 R:' + a5.m9a_reasoning_leaks + '/C:' + a5.m9b_content_leaks + '</span>');
@@ -558,17 +567,28 @@
 
       const rText = t.reasoning || "";
       const cText = t.content || "";
+      const m4Disp = (m.m4_verified != null) ? (m.m4_verified + '/' + m.m4 + ' ver') : (m.m4 + ' cand');
+      const auditBox = au.audited
+        ? '<div style="padding:10px 12px; border-radius:var(--radius-sm); border:1px solid ' + (au.passed_all ? 'var(--ok-border)' : 'rgba(201,59,59,0.35)') + '; background:' + (au.passed_all ? 'var(--ok-bg)' : 'rgba(201,59,59,0.06)') + '; font-size:0.82rem; line-height:1.5;">' +
+            '<div style="font-family:var(--font-mono); font-size:0.68rem; font-weight:600; text-transform:uppercase; margin-bottom:4px; color:' + (au.passed_all ? 'var(--ok-ink)' : '#b91c1c') + ';">' +
+              'Strict Criteria Audit · ' + esc((au.verdict || "").replace(/_/g, " ")) +
+              (au.failed_criteria && au.failed_criteria.length ? (' · Failed: ' + esc(au.failed_criteria.join(", "))) : '') +
+            '</div>' +
+            '<div style="color:var(--ink);">' + esc(au.rationale || "") + '</div>' +
+          '</div>'
+        : '';
 
       return '<article class="' + cls + '" data-tkey="' + esc(key) + '">' +
         '<div class="lt-trial-head">' +
           '<div>' +
             '<div class="lt-trial-sub">' + esc(t.lab) + ' · ' + esc(t.family) + ' · ' + esc(t.arm) + (t.ctx_size ? ' · n_ctx=' + t.ctx_size.toLocaleString() : '') + '</div>' +
             '<div class="lt-trial-title">' + esc(t.title || t.prompt_id) + '</div>' +
-            '<div class="lt-trial-sub">' + (t.completion_tokens || 0).toLocaleString() + ' tok · ' + (t.elapsed_s || 0) + 's' + (t.tok_per_s ? ' (' + t.tok_per_s + ' tok/s)' : '') + ' · M3=' + m.m3 + ' · M4(cand)=' + m.m4 + ' · M7(raw)=' + m.m7a + 't/1k' + (t.retry_count ? ' · retries=' + t.retry_count : '') + '</div>' +
+            '<div class="lt-trial-sub">' + (t.completion_tokens || 0).toLocaleString() + ' tok · ' + (t.elapsed_s || 0) + 's' + (t.tok_per_s ? ' (' + t.tok_per_s + ' tok/s)' : '') + ' · M3=' + m.m3 + ' · M4=' + m4Disp + ' · M6=' + esc(m.m6 || "none") + ' · M7=' + m.m7b + ' ver_u/1k' + (t.retry_count ? ' · retries=' + t.retry_count : '') + '</div>' +
           '</div>' +
           '<div class="lt-badges">' + badges.join("") + '</div>' +
         '</div>' +
         '<div class="lt-body">' +
+          auditBox +
           '<div>' +
             '<div class="lt-sec-head"><span class="lt-sec-label">Prompt</span></div>' +
             '<div class="lt-prompt-box">' + esc(t.prompt) + '</div>' +
