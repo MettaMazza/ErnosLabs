@@ -323,7 +323,8 @@ h1, h2, h3, h4 {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: var(--header-h);
+  min-height: var(--header-h);
+  height: auto;
   background: var(--bg-nav);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -331,7 +332,7 @@ h1, h2, h3, h4 {
 }
 
 .header-inner {
-  height: 100%;
+  height: var(--header-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -448,7 +449,7 @@ h1, h2, h3, h4 {
 .mobile-nav.open {
   display: block;
 }
-@media (min-width: 881px) {
+@media (min-width: 1001px) {
   .mobile-nav,
   .mobile-nav.open {
     display: none !important;
@@ -1750,22 +1751,3 @@ details.archive-box[open] .toggle-close-label { display: inline; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
-
-/* Field Log question handoff */
-.question-input {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  min-height: 7rem;
-  resize: vertical;
-  margin-block: 0.45rem 0.75rem;
-  padding: 0.7rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--bg-subtle);
-  color: var(--ink);
-  font: inherit;
-}
-
-#ask-quill .btn-row { margin-bottom: 1rem; }
