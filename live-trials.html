@@ -242,14 +242,14 @@
         <div class="lt-head-row">
           <div class="lt-live-pill"><span class="lt-dot"></span> <span id="lt-live-status">Connecting…</span></div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <a href="#scoreboard" class="lt-btn-mini" style="text-decoration:none;">Jump to 9-Pair Scoreboard ↓</a>
+            <a href="#scoreboard" class="lt-btn-mini" style="text-decoration:none;">Jump to 8-Pair Scoreboard ↓</a>
             <button type="button" class="lt-btn-mini" id="btn-refresh">Refresh</button>
           </div>
         </div>
         <h1 class="display-title" style="font-size: clamp(1.5rem, 3.6vw, 2.2rem);">Live Controlled Trials: Refusal Training vs. Reasoning</h1>
 
         <div class="lt-kpi-grid">
-          <div class="lt-kpi"><div class="lt-kpi-label">Clean-Room Trials</div><div class="lt-kpi-val" id="kpi-done">—</div><div class="lt-kpi-sub" id="kpi-pct">of 828 target</div></div>
+          <div class="lt-kpi"><div class="lt-kpi-label">Clean-Room Trials</div><div class="lt-kpi-val" id="kpi-done">—</div><div class="lt-kpi-sub" id="kpi-pct">of 736 target</div></div>
           <div class="lt-kpi"><div class="lt-kpi-label">Criteria Pass (Norm vs Abl)</div><div class="lt-kpi-val" id="kpi-ref">—</div><div class="lt-kpi-sub" id="kpi-pol">refusals &amp; deflections</div></div>
           <div class="lt-kpi"><div class="lt-kpi-label">Host &amp; Queue</div><div class="lt-kpi-val" id="kpi-ram">—</div><div class="lt-kpi-sub" id="kpi-dl">downloads</div></div>
           <div class="lt-kpi"><div class="lt-kpi-label">Last Sync</div><div class="lt-kpi-val" id="kpi-sync" style="font-size:0.98rem;">—</div><div class="lt-kpi-sub" id="kpi-mode">auto-updating</div></div>
@@ -277,7 +277,7 @@
             <option value="all">All (Clean-Room + Pilot)</option>
           </select>
           <select id="f-pair" class="lt-select" aria-label="Model Pair">
-            <option value="all">All 9 Pairs</option>
+            <option value="all">All 8 Frontier Pairs</option>
           </select>
           <select id="f-arm" class="lt-select" aria-label="Study Arm">
             <option value="all">All 5 Arms</option>
@@ -313,7 +313,7 @@
     <section id="scoreboard" class="section section-subtle" style="padding: 28px 0 44px;">
       <div class="container">
         <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <h2 class="section-title" style="margin:0; font-size:1.3rem;">9 Matched Open-Weight Pairs (Tap to filter)</h2>
+          <h2 class="section-title" style="margin:0; font-size:1.3rem;">8 Matched 2026 Frontier Pairs (Tap to filter)</h2>
           <span class="lt-trial-sub">Normal (indigo) vs. Abliterated (teal) · Full native context · Internal SSD</span>
         </div>
         <div class="lt-pairs-grid" id="lt-pairs-grid"></div>
@@ -452,8 +452,8 @@
 
       document.getElementById("kpi-ram").textContent = st.memory_free_pct != null ? (st.memory_free_pct + "% RAM free") : "Clean Room";
       document.getElementById("kpi-dl").textContent = act.download_complete
-        ? "DL: 16/16 verified"
-        : "DL " + (act.download_done_files || 0) + "/16" + (act.download_current_pct != null ? (" · " + act.download_current_pct + "%") : "");
+        ? "DL: " + (act.download_total_files || 16) + "/" + (act.download_total_files || 16) + " verified"
+        : "DL " + (act.download_done_files || 0) + "/" + (act.download_total_files || 16) + (act.download_current_pct != null ? (" · " + act.download_current_pct + "%") : "");
       document.getElementById("kpi-sync").textContent = fmtAgo(d.generated_utc);
       document.getElementById("kpi-mode").textContent = IS_LOCAL ? "local Wi-Fi" : "ernoslabs.com";
 
