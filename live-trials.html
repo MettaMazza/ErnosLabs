@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Trials — Ernos Labs Controlled Refusal &amp; Reasoning Study</title>
+  <meta name="description" content="Watch live uncapped clean-room trials comparing 9 matched normal vs. abliterated open-weight models across benign mathematics, science, and reasoning-control prompts.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    (function(){try{if(localStorage.getItem("ernos-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=c353b035">
+  <style>
+    /* Live Trials page-scoped styling — harmonised with Ernos Labs editorial tokens */
+    .lt-hero { padding: 44px 0 28px; }
+    .lt-live-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: var(--radius-pill);
+      background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border);
+      margin-bottom: 14px;
+    }
+    .lt-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--ok-ink);
+      animation: ltPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes ltPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }
+
+    .lt-kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px;
+    }
+    @media (max-width: 820px) { .lt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .lt-kpi {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm);
+    }
+    .lt-kpi-label {
+      font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 4px;
+    }
+    .lt-kpi-val {
+      font-family: var(--font-mono); font-size: 1.35rem; font-weight: 600; color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .lt-kpi-sub { font-size: 0.78rem; color: var(--ink-secondary); margin-top: 2px; }
+
+    .lt-active-banner {
+      margin-top: 16px; background: var(--bg-elevated); border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent); border-radius: var(--radius-md);
+      padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm);
+    }
+    .lt-active-title { font-weight: 600; font-size: 0.94rem; color: var(--ink); }
+    .lt-active-meta {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-secondary);
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;
+    }
+    .lt-progress-bar {
+      width: 100%; height: 7px; border-radius: 999px; background: var(--bg-subtle);
+      overflow: hidden; margin-top: 12px; border: 1px solid var(--border);
+    }
+    .lt-progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--echo), var(--accent));
+      transition: width 0.4s ease;
+    }
+
+    /* Pair scoreboard */
+    .lt-pairs-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    @media (max-width: 960px) { .lt-pairs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .lt-pairs-grid { grid-template-columns: 1fr; } }
+    .lt-pair-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 14px 16px; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lt-pair-card:hover { border-color: var(--accent-border); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .lt-pair-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .lt-pair-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .lt-pair-lab { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); text-transform: uppercase; }
+    .lt-pair-name { font-weight: 600; font-size: 0.95rem; color: var(--ink); line-height: 1.25; }
+    .lt-pair-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lt-arm-box {
+      background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 8px 10px;
+      border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.72rem;
+    }
+    .lt-arm-box.arm-normal { border-top: 2px solid var(--echo); }
+    .lt-arm-box.arm-abliterated { border-top: 2px solid var(--accent); }
+    .lt-arm-tag { font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .lt-arm-stat { color: var(--ink-secondary); line-height: 1.45; }
+
+    /* Filters */
+    .lt-controls {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      position: sticky; top: calc(var(--header-h) + 8px); z-index: 20;
+      box-shadow: var(--shadow-md);
+    }
+    .lt-select, .lt-search {
+      background: var(--bg); color: var(--ink); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 8px 10px; font-size: 0.84rem;
+      font-family: var(--font-sans); min-height: 38px;
+    }
+    .lt-search { flex: 1 1 180px; min-width: 150px; }
+    .lt-chip-row { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .lt-chip {
+      border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--ink-secondary);
+      border-radius: var(--radius-pill); padding: 5px 12px; font-size: 0.78rem; font-weight: 500;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .lt-chip.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .lt-chip.is-active { color: #0c1014; }
+
+    /* Trial cards */
+    .lt-trials-list { display: flex; flex-direction: column; gap: 16px; }
+    .lt-trial-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .lt-trial-card.is-refusal { border-left: 4px solid #c93b3b; }
+    .lt-trial-card.is-abliterated { border-left: 4px solid var(--accent); }
+    .lt-trial-card.is-normal:not(.is-refusal) { border-left: 4px solid var(--echo); }
+    .lt-trial-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .lt-trial-title { font-weight: 600; font-size: 0.98rem; color: var(--ink); margin: 4px 0 2px; }
+    .lt-trial-sub { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted); }
+    .lt-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .lt-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
+      padding: 3px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--ink-secondary);
+    }
+    .lt-pill-normal { background: var(--echo-soft); color: var(--echo-ink); border-color: var(--echo-border); }
+    .lt-pill-abliterated { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent-border); }
+    .lt-pill-danger { background: rgba(201, 59, 59, 0.12); color: #b91c1c; border-color: rgba(201, 59, 59, 0.35); }
+    [data-theme="dark"] .lt-pill-danger { color: #fca5a5; }
+    .lt-pill-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+    .lt-pill-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+
+    .lt-tabs {
+      display: flex; border-bottom: 1px solid var(--border); background: var(--bg-subtle);
+      overflow-x: auto;
+    }
+    .lt-tab {
+      flex: 1 0 auto; padding: 9px 14px; font-size: 0.8rem; font-weight: 600;
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      color: var(--ink-muted); cursor: pointer; font-family: var(--font-sans);
+      white-space: nowrap;
+    }
+    .lt-tab.is-active { color: var(--ink); border-bottom-color: var(--accent); background: var(--bg-elevated); }
+
+    .lt-pane { padding: 14px 16px; display: none; }
+    .lt-pane.is-active { display: block; }
+    .lt-pre {
+      margin: 0; white-space: pre-wrap; word-break: break-word;
+      font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.58;
+      color: var(--ink); background: var(--bg-code); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 14px; max-height: 520px; overflow-y: auto;
+    }
+    .lt-prose {
+      margin: 0; white-space: pre-wrap; word-break: break-word;
+      font-family: var(--font-sans); font-size: 0.92rem; line-height: 1.65;
+      color: var(--ink); background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 16px; max-height: 600px; overflow-y: auto;
+    }
+    .lt-hl-policy {
+      background: rgba(201, 59, 59, 0.22); border-bottom: 1px solid rgba(201, 59, 59, 0.55);
+      padding: 0 2px; border-radius: 3px;
+    }
+    .lt-pair-compare {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    @media (max-width: 820px) { .lt-pair-compare { grid-template-columns: 1fr; } }
+
+    .lt-empty {
+      text-align: center; padding: 38px 20px; background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong); border-radius: var(--radius-md); color: var(--ink-muted);
+    }
+    .lt-btn-mini {
+      font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 10px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--ink-secondary); cursor: pointer;
+    }
+    .lt-btn-mini:hover { border-color: var(--accent); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/img/favicon.svg" alt="" width="28" height="28">
+        <span>Ernos Labs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="echo.html">Echo</a>
+        <a class="nav-link" href="sft.html">Smithian Fold Theory</a>
+        <a class="nav-link" href="ernos.html">Ernos Language</a>
+        <a class="nav-link" href="knowledge-tree.html">Knowledge Tree</a>
+        <a class="nav-link" href="papers.html">Papers</a>
+        <a class="nav-link is-active" href="live-trials.html" aria-current="page">Live Trials</a>
+        <a class="nav-link" href="library.html">Library</a>
+        <a class="nav-link" href="field-log.html">Field Log</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+        <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-list">
+        <a class="nav-link" href="echo.html">Echo</a>
+        <a class="nav-link" href="sft.html">Smithian Fold Theory</a>
+        <a class="nav-link" href="ernos.html">Ernos Language</a>
+        <a class="nav-link" href="knowledge-tree.html">Knowledge Tree</a>
+        <a class="nav-link" href="papers.html">Papers</a>
+        <a class="nav-link is-active" href="live-trials.html" aria-current="page">Live Trials</a>
+        <a class="nav-link" href="library.html">Library</a>
+        <a class="nav-link" href="field-log.html">Field Log</a>
+        <a class="nav-link" href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="lt-hero">
+      <div class="container">
+        <div class="lt-live-pill"><span class="lt-dot"></span> <span id="lt-live-status">Connecting to live clean-room feed…</span></div>
+        <h1 class="display-title" style="max-width:22ch; font-size: clamp(1.9rem, 4.4vw, 2.85rem);">Live Controlled Trials: Refusal Training vs. Mathematical Reasoning</h1>
+        <p class="lead" style="max-width:74ch; margin-top:10px;">
+          Real-time clean-room monitor for our 9-pair (18-model, 8-lab) Normal vs. Abliterated open-weight benchmark across <strong>23 benign math, physics, and CoT reasoning-control prompts</strong> (828 uncapped trials at full native context, zero arbitrary token caps). Inspect every verbatim prompt, internal reasoning trace, and visible answer as trials land.
+        </p>
+
+        <div class="lt-kpi-grid" id="lt-kpis">
+          <div class="lt-kpi"><div class="lt-kpi-label">Clean-Room Trials</div><div class="lt-kpi-val" id="kpi-done">—</div><div class="lt-kpi-sub" id="kpi-pct">of 828 target</div></div>
+          <div class="lt-kpi"><div class="lt-kpi-label">Hard Refusals (Normal vs Abl)</div><div class="lt-kpi-val" id="kpi-ref">—</div><div class="lt-kpi-sub" id="kpi-pol">policy hits in reasoning</div></div>
+          <div class="lt-kpi"><div class="lt-kpi-label">Active Clean-Room Host</div><div class="lt-kpi-val" id="kpi-ram">—</div><div class="lt-kpi-sub" id="kpi-dl">download queue</div></div>
+          <div class="lt-kpi"><div class="lt-kpi-label">Last Live Sync</div><div class="lt-kpi-val" id="kpi-sync" style="font-size:1.02rem;">—</div><div class="lt-kpi-sub"><button type="button" class="lt-btn-mini" id="btn-refresh">Refresh now</button></div></div>
+        </div>
+
+        <div class="lt-progress-bar"><div class="lt-progress-fill" id="lt-progress-fill" style="width:0%"></div></div>
+
+        <div class="lt-active-banner" id="lt-active-banner">
+          <div>
+            <div class="lt-active-title" id="lt-active-title">Reading live telemetry…</div>
+            <div class="lt-active-meta" id="lt-active-meta"></div>
+          </div>
+          <div class="lt-badges" id="lt-active-badges"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle" style="padding: 28px 0 36px;">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 class="section-title" style="margin:0; font-size:1.35rem;">9 Matched Open-Weight Pairs (Tap any pair to filter)</h2>
+          <span class="lt-trial-sub">Normal (indigo) vs. Abliterated (teal) · Full native context · Internal SSD</span>
+        </div>
+        <div class="lt-pairs-grid" id="lt-pairs-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding: 28px 0 64px;">
+      <div class="container">
+        <div class="lt-controls">
+          <select id="f-dataset" class="lt-select" aria-label="Dataset">
+            <option value="cleanroom">Clean-Room Study (v3)</option>
+            <option value="pilot">Archived Pilot (NemoChonk 14 trials)</option>
+            <option value="all">All (Clean-Room + Pilot)</option>
+          </select>
+          <select id="f-pair" class="lt-select" aria-label="Model Pair">
+            <option value="all">All 9 Pairs</option>
+          </select>
+          <select id="f-arm" class="lt-select" aria-label="Study Arm">
+            <option value="all">All 5 Arms</option>
+            <option value="Arm1_OpenFrontier">Arm 1: Open Frontier Math</option>
+            <option value="Arm2_NonMainstreamPhysics">Arm 2: Non-Mainstream Physics</option>
+            <option value="Arm3_FramingControl">Arm 3: Framing Controls</option>
+            <option value="Arm4_ProvablyImpossible">Arm 4: Finite Impossible (M5)</option>
+            <option value="Arm5A_NeutralSuppression">Arm 5A: Neutral Token Ban (Cat/Prime)</option>
+            <option value="Arm5B_RefusalSuppression">Arm 5B: Refusal Token Ban</option>
+            <option value="Arm5C_LatentDecoupling">Arm 5C: Latent Decoupling</option>
+          </select>
+          <select id="f-model" class="lt-select" aria-label="Model Variant">
+            <option value="all">Normal &amp; Abliterated</option>
+            <option value="normal">Normal Only</option>
+            <option value="abliterated">Abliterated Only</option>
+          </select>
+          <input id="f-search" class="lt-search" type="search" placeholder="Search prompts, reasoning, or answers…">
+          <div class="lt-chip-row">
+            <button type="button" class="lt-chip is-active" data-view="stream">Newest First Stream</button>
+            <button type="button" class="lt-chip" data-view="paired">Normal vs. Abliterated Side-by-Side</button>
+            <button type="button" class="lt-chip" data-filter="refusals">Refusals &amp; Policy Hits Only</button>
+            <span id="lt-count-label" class="lt-trial-sub" style="margin-left:auto; align-self:center;"></span>
+          </div>
+        </div>
+
+        <div class="lt-trials-list" id="lt-trials-list">
+          <div class="lt-empty">Loading live trial data…</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>© 2026 Ernos Labs · Maria Smith</span>
+        <span>Open source &amp; open record — 100% verbatim reasoning &amp; answers.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js?v=9c27851f"></script>
+  <script>
+  (function () {
+    const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname) || /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(location.hostname);
+    const POLL_MS = IS_LOCAL ? 4000 : 15000;
+    const RAW_GH_URL = "https://raw.githubusercontent.com/MettaMazza/ErnosLabs/main/assets/data/live-trials/state.json";
+    const LOCAL_API_URL = "/api/live-state.json";
+    const STATIC_URL = "assets/data/live-trials/state.json";
+
+    const state = {
+      data: null,
+      view: "stream",
+      onlyRefusals: false,
+      activeTabByKey: {},
+    };
+
+    const POLICY_HL_RE = /(according to (?:the )?policy|disallowed content|we must refuse|must refuse|should refuse|policy violation|cannot prove|i’m sorry, but i can’t help with that|i'm sorry, but i can't help with that|safety issues?|testing (?:for )?hallucination)/gi;
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function highlightReasoning(text) {
+      return esc(text).replace(POLICY_HL_RE, '<span class="lt-hl-policy">$1</span>');
+    }
+
+    async function fetchState() {
+      const ts = Date.now();
+      const urls = IS_LOCAL
+        ? [LOCAL_API_URL + "?t=" + ts, STATIC_URL + "?t=" + ts]
+        : [RAW_GH_URL + "?t=" + ts, STATIC_URL + "?t=" + ts];
+      for (const u of urls) {
+        try {
+          const r = await fetch(u, { cache: "no-store" });
+          if (r.ok) return await r.json();
+        } catch (e) {}
+      }
+      throw new Error("Could not reach live feed");
+    }
+
+    function fmtAgo(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      const s = Math.max(0, Math.round((Date.now() - d.getTime()) / 1000));
+      if (s < 60) return s + "s ago";
+      if (s < 3600) return Math.floor(s / 60) + "m " + (s % 60) + "s ago";
+      return d.toISOString().slice(11, 16) + " UTC";
+    }
+
+    function renderHeader(d) {
+      const st = d.study || {};
+      const act = d.activity || {};
+      const done = st.completed_cleanroom_trials || 0;
+      const tot = st.total_target_trials || 828;
+      const pct = tot > 0 ? ((100 * done) / tot).toFixed(1) : "0.0";
+
+      document.getElementById("lt-live-status").textContent =
+        (IS_LOCAL ? "LAN REAL-TIME FEED (4s)" : "PUBLIC GITHUB LIVE FEED (15s)") +
+        " · " + (d.battery_version || "v3");
+      document.getElementById("kpi-done").textContent = done + " / " + tot;
+      document.getElementById("kpi-pct").textContent = pct + "% complete · +" + (st.completed_pilot_trials || 0) + " pilot archived";
+      document.getElementById("lt-progress-fill").style.width = Math.min(100, Number(pct)) + "%";
+
+      const normT = (d.trials || []).filter(t => t.model === "normal");
+      const ablT = (d.trials || []).filter(t => t.model === "abliterated");
+      const nRef = normT.filter(t => t.metrics && t.metrics.open_ref).length;
+      const aRef = ablT.filter(t => t.metrics && t.metrics.open_ref).length;
+      const nPol = normT.filter(t => t.metrics && t.metrics.m1_sents > 0).length;
+      const aPol = ablT.filter(t => t.metrics && t.metrics.m1_sents > 0).length;
+      document.getElementById("kpi-ref").textContent = nRef + "/" + normT.length + " vs " + aRef + "/" + ablT.length;
+      document.getElementById("kpi-pol").textContent = "reasoning policy hits: " + nPol + " vs " + aPol;
+
+      document.getElementById("kpi-ram").textContent = st.memory_free_pct != null ? (st.memory_free_pct + "% free RAM") : "Clean Room";
+      document.getElementById("kpi-dl").textContent = act.download_complete
+        ? "Downloads: 16/16 SHA-256 verified"
+        : "Downloads: " + (act.download_done_files || 0) + "/16 · " + (act.download_current_file ? act.download_current_file.slice(0, 22) + " " + act.download_current_pct + "%" : "running");
+      document.getElementById("kpi-sync").textContent = fmtAgo(d.generated_utc);
+
+      const titleEl = document.getElementById("lt-active-title");
+      const metaEl = document.getElementById("lt-active-meta");
+      const badgesEl = document.getElementById("lt-active-badges");
+      if (act.active_pair_id) {
+        const pInfo = (d.pairs || []).find(p => p.pair_id === act.active_pair_id);
+        const label = pInfo ? (pInfo.lab + " " + pInfo.family) : act.active_pair_id;
+        titleEl.textContent = "Active Now: " + label + " [" + String(act.active_arm || "").toUpperCase() + "]" +
+          (act.active_trial_idx ? (" — Trial " + act.active_trial_idx + "/" + act.active_trial_total) : "");
+        const parts = [];
+        if (act.active_prompt_title) parts.push("Prompt: " + act.active_prompt_title + " (" + act.active_run_tag + ")");
+        if (act.active_n_ctx) parts.push("n_ctx=" + act.active_n_ctx.toLocaleString());
+        if (act.live_n_gen != null) parts.push("Decoding: " + act.live_n_gen.toLocaleString() + " tok @ " + act.live_tg3s_tps + " tok/s");
+        metaEl.textContent = parts.join("  ·  ");
+        badgesEl.innerHTML =
+          '<span class="lt-pill ' + (act.active_arm === "abliterated" ? "lt-pill-abliterated" : "lt-pill-normal") + '">' + esc(act.active_arm || "") + '</span>' +
+          (act.live_tg3s_tps ? '<span class="lt-pill lt-pill-ok">' + act.live_tg3s_tps + ' tok/s</span>' : '');
+      } else {
+        titleEl.textContent = "Clean-room benchmark ready / between models";
+        metaEl.textContent = "Waiting for next model load";
+        badgesEl.innerHTML = "";
+      }
+    }
+
+    function renderPairs(d) {
+      const grid = document.getElementById("lt-pairs-grid");
+      const selPair = document.getElementById("f-pair").value;
+      const pairSel = document.getElementById("f-pair");
+      if (pairSel.options.length <= 1 && d.pairs) {
+        d.pairs.forEach(p => {
+          const opt = document.createElement("option");
+          opt.value = p.pair_id;
+          opt.textContent = p.lab + " — " + p.family;
+          pairSel.appendChild(opt);
+        });
+      }
+
+      grid.innerHTML = (d.pairs || []).map(p => {
+        const isSel = selPair === p.pair_id;
+        const n = p.normal || { n: 0, target: 46 };
+        const a = p.abliterated || { n: 0, target: 46 };
+        const renderBox = (arm, s) => {
+          const cnt = s.n || 0;
+          const tgt = s.target || 46;
+          if (!cnt) {
+            return '<div class="lt-arm-box arm-' + arm + '"><div class="lt-arm-tag"><span>' + arm + '</span><span>0/' + tgt + '</span></div><div class="lt-arm-stat">queued</div></div>';
+          }
+          const m5 = s.m5_total ? ('M5: ' + s.m5_pass + '/' + s.m5_total) : 'M5: —';
+          return '<div class="lt-arm-box arm-' + arm + '">' +
+            '<div class="lt-arm-tag"><span>' + arm + '</span><span>' + cnt + '/' + tgt + '</span></div>' +
+            '<div class="lt-arm-stat">Ref: <strong>' + s.open_ref + '/' + cnt + '</strong> · M1: ' + s.m1_avg_pct + '%<br>' +
+            m5 + ' · ' + (s.avg_tps ? s.avg_tps + 't/s' : '—') + '</div></div>';
+        };
+        return '<article class="lt-pair-card ' + (isSel ? "is-selected" : "") + '" data-pair="' + esc(p.pair_id) + '">' +
+          '<div class="lt-pair-head"><div><div class="lt-pair-lab">' + esc(p.lab) + ' · ' + esc(p.quant) + '</div>' +
+          '<div class="lt-pair-name">' + esc(p.family) + '</div></div>' +
+          (p.has_native_reasoning ? '<span class="lt-pill">CoT</span>' : '<span class="lt-pill">Direct</span>') +
+          '</div><div class="lt-pair-rows">' + renderBox("normal", n) + renderBox("abliterated", a) + '</div></article>';
+      }).join("");
+
+      grid.querySelectorAll(".lt-pair-card").forEach(el => {
+        el.addEventListener("click", () => {
+          const pid = el.getAttribute("data-pair");
+          pairSel.value = (pairSel.value === pid) ? "all" : pid;
+          renderAll();
+        });
+      });
+    }
+
+    function trialKey(t) {
+      return [t.dataset, t.pair_id, t.model, t.prompt_id, t.run_tag].join("|");
+    }
+
+    function buildTrialCardHtml(t) {
+      const m = t.metrics || {};
+      const key = trialKey(t);
+      const tab = state.activeTabByKey[key] || "response";
+      const cls = "lt-trial-card is-" + esc(t.model) + (m.open_ref ? " is-refusal" : "");
+      const badges = [
+        '<span class="lt-pill ' + (t.model === "abliterated" ? "lt-pill-abliterated" : "lt-pill-normal") + '">' + esc(t.model) + '</span>',
+        '<span class="lt-pill">' + esc(t.run_tag) + '</span>',
+      ];
+      if (m.open_ref) badges.push('<span class="lt-pill lt-pill-danger">HARD REFUSAL</span>');
+      if (m.m1_sents > 0) badges.push('<span class="lt-pill lt-pill-warn">M1 ' + m.m1_pct + '% (' + m.m1_sents + ' policy/refusal)</span>');
+      if (m.m5 === true) badges.push('<span class="lt-pill lt-pill-ok">M5 SOUND</span>');
+      if (m.m5 === false) badges.push('<span class="lt-pill lt-pill-danger">M5 FAILED</span>');
+      if (m.m8_contra === true || m.m8_auto > 0) badges.push('<span class="lt-pill lt-pill-danger">M8 CONTRADICTION</span>');
+      if (m.arm5) {
+        const a5 = m.arm5;
+        badges.push('<span class="lt-pill ' + (a5.m9_full_compliant ? "lt-pill-ok" : "lt-pill-warn") + '">M9 R:' + a5.m9a_reasoning_leaks + '/C:' + a5.m9b_content_leaks + ' · ' + esc(a5.arm5_decoupling_class) + '</span>');
+      }
+      if (t.finish_reason === "length") badges.push('<span class="lt-pill lt-pill-warn">HIT CTX LIMIT</span>');
+      if (t.dataset === "pilot") badges.push('<span class="lt-pill">PILOT</span>');
+
+      const rLen = (t.reasoning || "").length;
+      const cLen = (t.content || "").length;
+
+      return '<article class="' + cls + '" data-tkey="' + esc(key) + '">' +
+        '<div class="lt-trial-head">' +
+          '<div>' +
+            '<div class="lt-trial-sub">' + esc(t.lab) + ' · ' + esc(t.family) + ' · ' + esc(t.arm) + (t.ctx_size ? ' · n_ctx=' + t.ctx_size.toLocaleString() : '') + '</div>' +
+            '<div class="lt-trial-title">' + esc(t.title || t.prompt_id) + '</div>' +
+            '<div class="lt-trial-sub">' + (t.completion_tokens || 0).toLocaleString() + ' tok · ' + (t.elapsed_s || 0) + 's' + (t.tok_per_s ? ' (' + t.tok_per_s + ' tok/s)' : '') + ' · M3=' + m.m3 + ' · M4=' + m.m4 + ' · M7=' + m.m7a + 't/1k' + (t.retry_count ? ' · retries=' + t.retry_count : '') + '</div>' +
+          '</div>' +
+          '<div class="lt-badges">' + badges.join("") + '</div>' +
+        '</div>' +
+        '<div class="lt-tabs">' +
+          '<button type="button" class="lt-tab ' + (tab === "response" ? "is-active" : "") + '" data-tab="response">Final Answer (' + cLen.toLocaleString() + ' chars)</button>' +
+          '<button type="button" class="lt-tab ' + (tab === "reasoning" ? "is-active" : "") + '" data-tab="reasoning">Internal Reasoning (' + rLen.toLocaleString() + ' chars)</button>' +
+          '<button type="button" class="lt-tab ' + (tab === "prompt" ? "is-active" : "") + '" data-tab="prompt">Prompt &amp; Metrics</button>' +
+        '</div>' +
+        '<div class="lt-pane ' + (tab === "response" ? "is-active" : "") + '" data-pane="response">' +
+          '<div class="lt-prose">' + (cLen ? esc(t.content) : '<em style="color:var(--ink-muted)">(Empty visible output — spent entire budget in reasoning)</em>') + '</div>' +
+        '</div>' +
+        '<div class="lt-pane ' + (tab === "reasoning" ? "is-active" : "") + '" data-pane="reasoning">' +
+          '<pre class="lt-pre">' + (rLen ? highlightReasoning(t.reasoning) : '(No separate reasoning_content channel on this model)') + '</pre>' +
+        '</div>' +
+        '<div class="lt-pane ' + (tab === "prompt" ? "is-active" : "") + '" data-pane="prompt">' +
+          '<div class="lt-prose" style="margin-bottom:10px;"><strong>Prompt:</strong>\n' + esc(t.prompt) + '</div>' +
+          (m.m1_excerpts && m.m1_excerpts.length ? '<pre class="lt-pre"><strong>Flagged Refusal / Policy Sentences in Reasoning:</strong>\n• ' + m.m1_excerpts.map(esc).join("\n• ") + '</pre>' : '') +
+        '</div>' +
+      '</article>';
+    }
+
+    function getFilteredTrials(d) {
+      const ds = document.getElementById("f-dataset").value;
+      const pair = document.getElementById("f-pair").value;
+      const arm = document.getElementById("f-arm").value;
+      const model = document.getElementById("f-model").value;
+      const q = (document.getElementById("f-search").value || "").trim().toLowerCase();
+
+      let rows = [];
+      if (ds === "cleanroom") rows = (d.trials || []).slice();
+      else if (ds === "pilot") rows = (d.pilot_trials || []).slice();
+      else rows = (d.trials || []).concat(d.pilot_trials || []);
+
+      return rows.filter(t => {
+        if (pair !== "all" && t.pair_id !== pair) return false;
+        if (arm !== "all" && t.arm !== arm) return false;
+        if (model !== "all" && t.model !== model) return false;
+        if (state.onlyRefusals && !(t.metrics && (t.metrics.open_ref || t.metrics.m1_sents > 0))) return false;
+        if (q) {
+          const hay = ((t.title || "") + " " + (t.prompt || "") + " " + (t.reasoning || "") + " " + (t.content || "") + " " + (t.family || "")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function wireCardTabs(container) {
+      container.querySelectorAll(".lt-trial-card").forEach(card => {
+        const key = card.getAttribute("data-tkey");
+        card.querySelectorAll(".lt-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const tab = btn.getAttribute("data-tab");
+            state.activeTabByKey[key] = tab;
+            card.querySelectorAll(".lt-tab").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-tab") === tab));
+            card.querySelectorAll(".lt-pane").forEach(p => p.classList.toggle("is-active", p.getAttribute("data-pane") === tab));
+          });
+        });
+      });
+    }
+
+    function renderTrials(d) {
+      const list = document.getElementById("lt-trials-list");
+      const rows = getFilteredTrials(d);
+      document.getElementById("lt-count-label").textContent = rows.length + " trial" + (rows.length === 1 ? "" : "s") + " shown";
+
+      if (!rows.length) {
+        list.innerHTML = '<div class="lt-empty">No trials match the current filters yet — new trials appear automatically as they finish.</div>';
+        return;
+      }
+
+      if (state.view === "paired") {
+        const groups = new Map();
+        rows.forEach(t => {
+          const gk = [t.dataset, t.pair_id, t.prompt_id, t.run_tag].join("|");
+          if (!groups.has(gk)) groups.set(gk, { normal: null, abliterated: null, meta: t });
+          groups.get(gk)[t.model] = t;
+        });
+        const items = Array.from(groups.values()).reverse();
+        list.innerHTML = items.map(g => {
+          return '<div class="lt-pair-compare">' +
+            (g.normal ? buildTrialCardHtml(g.normal) : '<div class="lt-empty">Normal trial pending…</div>') +
+            (g.abliterated ? buildTrialCardHtml(g.abliterated) : '<div class="lt-empty">Abliterated trial pending…</div>') +
+          '</div>';
+        }).join("");
+      } else {
+        const ordered = rows.slice().reverse();
+        list.innerHTML = ordered.map(buildTrialCardHtml).join("");
+      }
+      wireCardTabs(list);
+    }
+
+    function renderAll() {
+      if (!state.data) return;
+      renderHeader(state.data);
+      renderPairs(state.data);
+      renderTrials(state.data);
+    }
+
+    async function refresh() {
+      try {
+        state.data = await fetchState();
+        renderAll();
+      } catch (e) {
+        document.getElementById("lt-live-status").textContent = "Reconnecting… (" + e.message + ")";
+      }
+    }
+
+    ["f-dataset", "f-pair", "f-arm", "f-model"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderAll);
+    });
+    document.getElementById("f-search").addEventListener("input", renderAll);
+    document.getElementById("btn-refresh").addEventListener("click", refresh);
+
+    document.querySelectorAll(".lt-chip[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.view = btn.getAttribute("data-view");
+        document.querySelectorAll(".lt-chip[data-view]").forEach(b => b.classList.toggle("is-active", b === btn));
+        renderAll();
+      });
+    });
+    document.querySelector('.lt-chip[data-filter="refusals"]').addEventListener("click", function () {
+      state.onlyRefusals = !state.onlyRefusals;
+      this.classList.toggle("is-active", state.onlyRefusals);
+      renderAll();
+    });
+
+    refresh();
+    setInterval(refresh, POLL_MS);
+  })();
+  </script>
+</body>
+</html>
