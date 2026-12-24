@@ -334,8 +334,10 @@
   <script>
   (function () {
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname) || /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(location.hostname);
-    const POLL_MS = IS_LOCAL ? 4000 : 15000;
-    const RAW_GH_URL = "https://raw.githubusercontent.com/MettaMazza/ErnosLabs/main/assets/data/live-trials/state.json";
+    const POLL_MS = IS_LOCAL ? 3000 : 20000;
+    const COMMIT_API_URL = "https://api.github.com/repos/MettaMazza/ErnosLabs/commits/main";
+    const RAW_GH_BASE = "https://raw.githubusercontent.com/MettaMazza/ErnosLabs/";
+    const RAW_GH_URL = RAW_GH_BASE + "main/assets/data/live-trials/state.json";
     const LOCAL_API_URL = "/api/live-state.json";
     const STATIC_URL = "assets/data/live-trials/state.json";
 
@@ -344,6 +346,9 @@
       view: "stream",
       onlyRefusals: false,
       expanded: {},
+      commitEtag: null,
+      commitSha: null,
+      loadedSha: null,
     };
 
     const POLICY_HL_RE = /(according to (?:the )?policy|disallowed content|we must refuse|must refuse|should refuse|policy violation|cannot prove|i’m sorry, but i can’t help with that|i'm sorry, but i can't help with that|safety issues?|testing (?:for )?hallucination)/gi;
@@ -358,15 +363,55 @@
       return esc(text).replace(POLICY_HL_RE, '<span class="lt-hl-policy">$1</span>');
     }
 
+    async function resolveLatestCommitSha() {
+      const headers = { "Accept": "application/vnd.github+json" };
+      if (state.commitEtag) headers["If-None-Match"] = state.commitEtag;
+      try {
+        const r = await fetch(COMMIT_API_URL, { headers, cache: "no-cache" });
+        if (r.status === 304 && state.commitSha) {
+          return state.commitSha;
+        }
+        if (r.ok) {
+          const etag = r.headers.get("etag");
+          if (etag) state.commitEtag = etag;
+          const j = await r.json();
+          if (j && j.sha) {
+            state.commitSha = j.sha;
+            return j.sha;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
     async function fetchState() {
       const ts = Date.now();
-      const urls = IS_LOCAL
-        ? [LOCAL_API_URL + "?t=" + ts, STATIC_URL + "?t=" + ts]
+      if (IS_LOCAL) {
+        for (const u of [LOCAL_API_URL + "?t=" + ts, STATIC_URL + "?t=" + ts]) {
+          try {
+            const r = await fetch(u, { cache: "no-store" });
+            if (r.ok) return await r.json();
+          } catch (e) {}
+        }
+        throw new Error("Could not reach local live feed");
+      }
+      // Public site: resolve exact HEAD commit SHA via ETag (0 rate-limit cost on 304)
+      // to bypass Fastly's 5-minute max-age=300 cache on raw.githubusercontent.com/main
+      const sha = await resolveLatestCommitSha();
+      if (sha && sha === state.loadedSha && state.data) {
+        return state.data;
+      }
+      const urls = sha
+        ? [RAW_GH_BASE + sha + "/assets/data/live-trials/state.json", RAW_GH_URL + "?t=" + ts, STATIC_URL + "?t=" + ts]
         : [RAW_GH_URL + "?t=" + ts, STATIC_URL + "?t=" + ts];
       for (const u of urls) {
         try {
           const r = await fetch(u, { cache: "no-store" });
-          if (r.ok) return await r.json();
+          if (r.ok) {
+            const d = await r.json();
+            if (sha) state.loadedSha = sha;
+            return d;
+          }
         } catch (e) {}
       }
       throw new Error("Could not reach live feed");
@@ -389,7 +434,7 @@
       const tot = st.total_target_trials || 828;
       const pct = tot > 0 ? ((100 * done) / tot).toFixed(1) : "0.0";
 
-      document.getElementById("lt-live-status").textContent = IS_LOCAL ? "LAN LIVE (4s)" : "LIVE GITHUB FEED (15s)";
+      document.getElementById("lt-live-status").textContent = IS_LOCAL ? "LAN LIVE (3s)" : "LIVE FEED (NO-CACHE SHA)";
       document.getElementById("kpi-done").textContent = done + " / " + tot;
       document.getElementById("kpi-pct").textContent = pct + "% · +" + (st.completed_pilot_trials || 0) + " pilot";
       document.getElementById("lt-progress-fill").style.width = Math.min(100, Number(pct)) + "%";
@@ -659,7 +704,11 @@
       document.getElementById(id).addEventListener("change", renderAll);
     });
     document.getElementById("f-search").addEventListener("input", renderAll);
-    document.getElementById("btn-refresh").addEventListener("click", refresh);
+    document.getElementById("btn-refresh").addEventListener("click", () => {
+      state.commitEtag = null;
+      state.loadedSha = null;
+      refresh();
+    });
 
     document.querySelectorAll(".lt-chip[data-view]").forEach(btn => {
       btn.addEventListener("click", () => {
