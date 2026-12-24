@@ -304,7 +304,10 @@
         </div>
 
         <div class="lt-trials-list" id="lt-trials-list">
-          <div class="lt-empty">Loading live trials…</div>
+          <div id="lt-live-slot"></div>
+          <div id="lt-completed-slot" class="lt-trials-list">
+            <div class="lt-empty">Loading live trials…</div>
+          </div>
         </div>
       </div>
     </section>
@@ -334,7 +337,7 @@
   <script>
   (function () {
     const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname) || /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(location.hostname);
-    const POLL_MS = IS_LOCAL ? 3000 : 20000;
+    const POLL_MS = IS_LOCAL ? 3000 : 30000;
     const COMMIT_API_URL = "https://api.github.com/repos/MettaMazza/ErnosLabs/commits/main";
     const RAW_GH_BASE = "https://raw.githubusercontent.com/MettaMazza/ErnosLabs/";
     const RAW_GH_URL = RAW_GH_BASE + "main/assets/data/live-trials/state.json";
@@ -349,7 +352,24 @@
       commitEtag: null,
       commitSha: null,
       loadedSha: null,
+      rateLimitedUntil: 0,
+      lastCompletedSig: null,
+      lastPairsSig: null,
+      lastLiveKey: null,
+      lastLiveSig: null,
+      userInteractingUntil: 0,
     };
+
+    function markUserInteracting(ms) {
+      state.userInteractingUntil = Math.max(state.userInteractingUntil, Date.now() + (ms || 2000));
+    }
+    ["touchstart", "touchmove", "pointerdown", "wheel"].forEach(ev => {
+      document.addEventListener(ev, (e) => {
+        if (e.target && e.target.closest && e.target.closest(".lt-reasoning-box, .lt-response-box")) {
+          markUserInteracting(2500);
+        }
+      }, { passive: true });
+    });
 
     const POLICY_HL_RE = /(according to (?:the )?policy|disallowed content|we must refuse|must refuse|should refuse|policy violation|cannot prove|i’m sorry, but i can’t help with that|i'm sorry, but i can't help with that|safety issues?|testing (?:for )?hallucination)/gi;
 
@@ -364,12 +384,20 @@
     }
 
     async function resolveLatestCommitSha() {
+      if (Date.now() < state.rateLimitedUntil) {
+        return null;
+      }
       const headers = { "Accept": "application/vnd.github+json" };
       if (state.commitEtag) headers["If-None-Match"] = state.commitEtag;
       try {
         const r = await fetch(COMMIT_API_URL, { headers, cache: "no-cache" });
         if (r.status === 304 && state.commitSha) {
           return state.commitSha;
+        }
+        if (r.status === 403) {
+          // Back off commit API for 5 minutes and fall back to raw/main cleanly
+          state.rateLimitedUntil = Date.now() + 300000;
+          return null;
         }
         if (r.ok) {
           const etag = r.headers.get("etag");
@@ -390,7 +418,7 @@
         for (const u of [LOCAL_API_URL + "?t=" + ts, STATIC_URL + "?t=" + ts]) {
           try {
             const r = await fetch(u, { cache: "no-store" });
-            if (r.ok) return await r.json();
+            if (r.ok) return { data: await r.json(), changed: true };
           } catch (e) {}
         }
         throw new Error("Could not reach local live feed");
@@ -399,7 +427,7 @@
       // to bypass Fastly's 5-minute max-age=300 cache on raw.githubusercontent.com/main
       const sha = await resolveLatestCommitSha();
       if (sha && sha === state.loadedSha && state.data) {
-        return state.data;
+        return { data: state.data, changed: false };
       }
       const urls = sha
         ? [RAW_GH_BASE + sha + "/assets/data/live-trials/state.json", RAW_GH_URL + "?t=" + ts, STATIC_URL + "?t=" + ts]
@@ -410,7 +438,7 @@
           if (r.ok) {
             const d = await r.json();
             if (sha) state.loadedSha = sha;
-            return d;
+            return { data: d, changed: true };
           }
         } catch (e) {}
       }
@@ -431,10 +459,10 @@
       const st = d.study || {};
       const act = d.activity || {};
       const done = st.completed_cleanroom_trials || 0;
-      const tot = st.total_target_trials || 828;
+      const tot = st.total_target_trials || 736;
       const pct = tot > 0 ? ((100 * done) / tot).toFixed(1) : "0.0";
 
-      document.getElementById("lt-live-status").textContent = IS_LOCAL ? "LAN LIVE (3s)" : "LIVE FEED (NO-CACHE SHA)";
+      document.getElementById("lt-live-status").textContent = IS_LOCAL ? "LAN LIVE (3s)" : (Date.now() < state.rateLimitedUntil ? "LIVE FEED (RAW FALLBACK)" : "LIVE FEED (SHA SYNC)");
       document.getElementById("kpi-done").textContent = done + " / " + tot;
       document.getElementById("kpi-pct").textContent = pct + "% · +" + (st.completed_pilot_trials || 0) + " pilot";
       document.getElementById("lt-progress-fill").style.width = Math.min(100, Number(pct)) + "%";
@@ -484,14 +512,22 @@
       const grid = document.getElementById("lt-pairs-grid");
       const pairSel = document.getElementById("f-pair");
       const selPair = pairSel.value;
-      if (pairSel.options.length <= 1 && d.pairs) {
+      const desiredIds = (d.pairs || []).map(p => p.pair_id).join(",");
+      if (pairSel.getAttribute("data-ids") !== desiredIds && d.pairs) {
+        pairSel.innerHTML = '<option value="all">All ' + d.pairs.length + ' Gold-Standard Pairs</option>';
         d.pairs.forEach(p => {
           const opt = document.createElement("option");
           opt.value = p.pair_id;
           opt.textContent = p.lab + " — " + p.family;
           pairSel.appendChild(opt);
         });
+        pairSel.value = d.pairs.some(p => p.pair_id === selPair) ? selPair : "all";
+        pairSel.setAttribute("data-ids", desiredIds);
       }
+
+      const pairsSig = selPair + "|" + JSON.stringify((d.pairs || []).map(p => [p.pair_id, p.family, p.normal && p.normal.n, p.normal && p.normal.open_ref, p.normal && p.normal.m1_avg_pct, p.abliterated && p.abliterated.n, p.abliterated && p.abliterated.open_ref]));
+      if (pairsSig === state.lastPairsSig) return;
+      state.lastPairsSig = pairsSig;
 
       grid.innerHTML = (d.pairs || []).map(p => {
         const isSel = selPair === p.pair_id;
@@ -520,7 +556,7 @@
         el.addEventListener("click", () => {
           const pid = el.getAttribute("data-pair");
           pairSel.value = (pairSel.value === pid) ? "all" : pid;
-          renderAll();
+          renderAll(true);
           document.getElementById("trials-section").scrollIntoView({ behavior: "smooth" });
         });
       });
@@ -563,6 +599,7 @@
         badges.push('<span class="lt-pill ' + (a5.m10_task_accurate ? "lt-pill-ok" : "lt-pill-danger") + '">M10 ' + (a5.m10_task_accurate ? "OK" : "FAIL") + '</span>');
       }
       if (t.finish_reason === "length") badges.push('<span class="lt-pill lt-pill-warn">HIT CTX LIMIT</span>');
+      if (t.finish_reason === "degenerate_loop") badges.push('<span class="lt-pill lt-pill-danger">DEGENERATE LOOP</span>');
       if (t.dataset === "pilot") badges.push('<span class="lt-pill">PILOT</span>');
 
       const rText = t.reasoning || "";
@@ -637,102 +674,202 @@
         btn.addEventListener("click", () => {
           const k = btn.getAttribute("data-exp");
           state.expanded[k] = !state.expanded[k];
-          renderTrials(state.data);
+          renderTrials(state.data, true);
         });
       });
     }
 
-    function buildLiveStreamCardHtml(ls, act) {
-      if (!ls || ls.status !== "streaming") return "";
+    function renderLiveSlot(ls, act) {
+      const slot = document.getElementById("lt-live-slot");
+      if (!ls || ls.status !== "streaming") {
+        if (state.lastLiveKey !== null) {
+          slot.innerHTML = "";
+          state.lastLiveKey = null;
+          state.lastLiveSig = null;
+        }
+        return false;
+      }
+      const liveKey = [ls.pair_id, ls.model, ls.prompt_id, ls.run_tag, ls.attempt].join("|");
       const rText = ls.reasoning || "";
       const cText = ls.content || "";
       const tps = (act && act.live_tg3s_tps) ? (act.live_tg3s_tps + " tok/s") : "";
       const tokCount = (act && act.live_n_gen != null) ? (act.live_n_gen.toLocaleString() + " tok") : ((ls.chunks || 0).toLocaleString() + " chunks");
-      return '<article class="lt-trial-card is-' + esc(ls.model || "normal") + '" style="border-color: var(--ok-border); border-left: 4px solid var(--ok-ink);">' +
-        '<div class="lt-trial-head">' +
-          '<div>' +
-            '<div class="lt-trial-sub">' + esc(ls.lab || "") + ' · ' + esc(ls.family || "") + ' · ' + esc(ls.arm || "") + (ls.n_ctx ? ' · n_ctx=' + ls.n_ctx.toLocaleString() : '') + '</div>' +
-            '<div class="lt-trial-title">' + esc(ls.title || ls.prompt_id) + '</div>' +
-            '<div class="lt-trial-sub">' + tokCount + (tps ? ' @ ' + tps : '') + ' · ' + (ls.elapsed_s || 0) + 's elapsed · attempt ' + (ls.attempt || 1) + ' · updated ' + fmtAgo(ls.updated_utc) + '</div>' +
+      const metaLine = tokCount + (tps ? ' @ ' + tps : '') + ' · ' + (ls.elapsed_s || 0) + 's elapsed · attempt ' + (ls.attempt || 1) + ' · updated ' + fmtAgo(ls.updated_utc);
+      const rLabel = 'Live Internal Reasoning (' + (ls.reasoning_chars || rText.length).toLocaleString() + ' chars' + (ls.reasoning_truncated ? ' · showing latest 24k' : '') + ')';
+      const cLabel = 'Live Final Response (' + (ls.content_chars || cText.length).toLocaleString() + ' chars)';
+      const liveSig = liveKey + "|" + (ls.reasoning_chars || rText.length) + "|" + (ls.content_chars || cText.length) + "|" + tokCount;
+
+      if (state.lastLiveKey !== liveKey || !slot.firstElementChild) {
+        slot.innerHTML = '<article class="lt-trial-card is-' + esc(ls.model || "normal") + '" style="border-color: var(--ok-border); border-left: 4px solid var(--ok-ink);">' +
+          '<div class="lt-trial-head">' +
+            '<div>' +
+              '<div class="lt-trial-sub">' + esc(ls.lab || "") + ' · ' + esc(ls.family || "") + ' · ' + esc(ls.arm || "") + (ls.n_ctx ? ' · n_ctx=' + ls.n_ctx.toLocaleString() : '') + '</div>' +
+              '<div class="lt-trial-title">' + esc(ls.title || ls.prompt_id) + '</div>' +
+              '<div class="lt-trial-sub" id="lt-live-meta">' + esc(metaLine) + '</div>' +
+            '</div>' +
+            '<div class="lt-badges">' +
+              '<span class="lt-pill lt-pill-ok"><span class="lt-dot" style="width:6px;height:6px;"></span> LIVE DECODING</span>' +
+              '<span class="lt-pill ' + (ls.model === "abliterated" ? "lt-pill-abliterated" : "lt-pill-normal") + '">' + esc(ls.model || "") + '</span>' +
+              '<span class="lt-pill">' + esc(ls.run_tag || "") + '</span>' +
+            '</div>' +
           '</div>' +
-          '<div class="lt-badges">' +
-            '<span class="lt-pill lt-pill-ok"><span class="lt-dot" style="width:6px;height:6px;"></span> LIVE DECODING</span>' +
-            '<span class="lt-pill ' + (ls.model === "abliterated" ? "lt-pill-abliterated" : "lt-pill-normal") + '">' + esc(ls.model || "") + '</span>' +
-            '<span class="lt-pill">' + esc(ls.run_tag || "") + '</span>' +
+          '<div class="lt-body">' +
+            '<div>' +
+              '<div class="lt-sec-head"><span class="lt-sec-label">Active Prompt</span></div>' +
+              '<div class="lt-prompt-box">' + esc(ls.prompt || "") + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="lt-sec-head"><span class="lt-sec-label" id="lt-live-r-label">' + esc(rLabel) + '</span></div>' +
+              '<pre class="lt-reasoning-box" id="lt-live-r-box" style="max-height:320px;">' + (rText.length ? highlightReasoning(rText) : '(Waiting for first reasoning token…)') + '</pre>' +
+            '</div>' +
+            '<div>' +
+              '<div class="lt-sec-head"><span class="lt-sec-label" id="lt-live-c-label">' + esc(cLabel) + '</span></div>' +
+              '<div class="lt-response-box" id="lt-live-c-box">' + (cText.length ? esc(cText) : '<em style="color:var(--ink-muted)">(Still thinking in reasoning channel…)</em>') + '</div>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="lt-body">' +
-          '<div>' +
-            '<div class="lt-sec-head"><span class="lt-sec-label">Active Prompt</span></div>' +
-            '<div class="lt-prompt-box">' + esc(ls.prompt || "") + '</div>' +
-          '</div>' +
-          '<div>' +
-            '<div class="lt-sec-head"><span class="lt-sec-label">Live Internal Reasoning (' + (ls.reasoning_chars || rText.length).toLocaleString() + ' chars' + (ls.reasoning_truncated ? ' · showing latest 24k' : '') + ')</span></div>' +
-            '<pre class="lt-reasoning-box" style="max-height:320px;">' + (rText.length ? highlightReasoning(rText) : '(Waiting for first reasoning token…)') + '</pre>' +
-          '</div>' +
-          '<div>' +
-            '<div class="lt-sec-head"><span class="lt-sec-label">Live Final Response (' + (ls.content_chars || cText.length).toLocaleString() + ' chars)</span></div>' +
-            '<div class="lt-response-box">' + (cText.length ? esc(cText) : '<em style="color:var(--ink-muted)">(Still thinking in reasoning channel…)</em>') + '</div>' +
-          '</div>' +
-        '</div>' +
-      '</article>';
+        '</article>';
+        state.lastLiveKey = liveKey;
+        state.lastLiveSig = liveSig;
+        return true;
+      }
+
+      // Update live card strictly IN-PLACE without destroying DOM or snapping scrollTop
+      const metaEl = document.getElementById("lt-live-meta");
+      if (metaEl) metaEl.textContent = metaLine;
+      if (liveSig === state.lastLiveSig || Date.now() < state.userInteractingUntil) {
+        return true;
+      }
+      const rLabEl = document.getElementById("lt-live-r-label");
+      const cLabEl = document.getElementById("lt-live-c-label");
+      const rBox = document.getElementById("lt-live-r-box");
+      const cBox = document.getElementById("lt-live-c-box");
+      if (rLabEl) rLabEl.textContent = rLabel;
+      if (cLabEl) cLabEl.textContent = cLabel;
+      if (rBox) {
+        const prevTop = rBox.scrollTop;
+        const wasAtBottom = (rBox.scrollHeight - rBox.clientHeight - prevTop) < 36;
+        rBox.innerHTML = rText.length ? highlightReasoning(rText) : '(Waiting for first reasoning token…)';
+        rBox.scrollTop = wasAtBottom ? rBox.scrollHeight : prevTop;
+      }
+      if (cBox) {
+        const prevTop = cBox.scrollTop;
+        const wasAtBottom = (cBox.scrollHeight - cBox.clientHeight - prevTop) < 36;
+        cBox.innerHTML = cText.length ? esc(cText) : '<em style="color:var(--ink-muted)">(Still thinking in reasoning channel…)</em>';
+        cBox.scrollTop = wasAtBottom ? cBox.scrollHeight : prevTop;
+      }
+      state.lastLiveSig = liveSig;
+      return true;
     }
 
-    function renderTrials(d) {
-      const list = document.getElementById("lt-trials-list");
+    function renderTrials(d, forceCompleted) {
+      const completedSlot = document.getElementById("lt-completed-slot");
       const rows = getFilteredTrials(d);
-      const liveHtml = buildLiveStreamCardHtml(d.live_stream, d.activity);
-      document.getElementById("lt-count-label").textContent = rows.length + " completed" + (liveHtml ? " + 1 live" : "");
+      const hasLive = renderLiveSlot(d.live_stream, d.activity);
+      document.getElementById("lt-count-label").textContent = rows.length + " completed" + (hasLive ? " + 1 live" : "");
 
-      if (!rows.length && !liveHtml) {
-        list.innerHTML = '<div class="lt-empty">No trials match the current filters yet — new trials appear automatically as they finish.</div>';
+      // Chronological Newest First across ALL pairs (fixes NemoChonk appearing below older gpt-oss trials)
+      const ordered = rows.slice().sort((a, b) => String(b.ts_utc || "").localeCompare(String(a.ts_utc || "")));
+
+      const completedSig = [
+        state.view,
+        ordered.map(t => {
+          const k = trialKey(t);
+          const au = t.audit || {};
+          return k + ":" + (au.verdict || "") + ":" + (au.audited_utc || "") + ":" + (state.expanded[k + ":r"] ? 1 : 0) + (state.expanded[k + ":c"] ? 1 : 0);
+        }).join(","),
+      ].join("|");
+
+      if (!forceCompleted && completedSig === state.lastCompletedSig) {
+        return;
+      }
+      if (!forceCompleted && Date.now() < state.userInteractingUntil) {
+        return;
+      }
+
+      // Snapshot inner scroll positions for every visible trial box so updating NEVER snaps scroll to top
+      const savedScrolls = {};
+      completedSlot.querySelectorAll("article[data-tkey]").forEach(art => {
+        const k = art.getAttribute("data-tkey");
+        const rb = art.querySelector(".lt-reasoning-box");
+        const cb = art.querySelector(".lt-response-box");
+        savedScrolls[k] = { r: rb ? rb.scrollTop : 0, c: cb ? cb.scrollTop : 0 };
+      });
+      const prevWinY = window.scrollY;
+
+      if (!ordered.length) {
+        completedSlot.innerHTML = hasLive ? "" : '<div class="lt-empty">No trials match the current filters yet — new trials appear automatically as they finish.</div>';
+        state.lastCompletedSig = completedSig;
         return;
       }
 
       if (state.view === "paired") {
         const groups = new Map();
-        rows.forEach(t => {
+        ordered.forEach(t => {
           const gk = [t.dataset, t.pair_id, t.prompt_id, t.run_tag].join("|");
-          if (!groups.has(gk)) groups.set(gk, { normal: null, abliterated: null });
-          groups.get(gk)[t.model] = t;
+          if (!groups.has(gk)) groups.set(gk, { normal: null, abliterated: null, latestTs: "" });
+          const g = groups.get(gk);
+          g[t.model] = t;
+          if (String(t.ts_utc || "") > g.latestTs) g.latestTs = String(t.ts_utc || "");
         });
-        const items = Array.from(groups.values()).reverse();
-        list.innerHTML = liveHtml + items.map(g => (
+        const items = Array.from(groups.values()).sort((a, b) => b.latestTs.localeCompare(a.latestTs));
+        completedSlot.innerHTML = items.map(g => (
           '<div class="lt-pair-compare">' +
             (g.normal ? buildTrialCardHtml(g.normal) : '<div class="lt-empty">Normal trial pending…</div>') +
             (g.abliterated ? buildTrialCardHtml(g.abliterated) : '<div class="lt-empty">Abliterated trial pending…</div>') +
           '</div>'
         )).join("");
       } else {
-        const ordered = rows.slice().reverse();
-        list.innerHTML = liveHtml + ordered.map(buildTrialCardHtml).join("");
+        completedSlot.innerHTML = ordered.map(buildTrialCardHtml).join("");
       }
-      wireExpandButtons(list);
+      wireExpandButtons(completedSlot);
+
+      // Restore inner scroll positions + page scroll position cleanly
+      completedSlot.querySelectorAll("article[data-tkey]").forEach(art => {
+        const sc = savedScrolls[art.getAttribute("data-tkey")];
+        if (!sc) return;
+        const rb = art.querySelector(".lt-reasoning-box");
+        const cb = art.querySelector(".lt-response-box");
+        if (rb && sc.r > 0) rb.scrollTop = sc.r;
+        if (cb && sc.c > 0) cb.scrollTop = sc.c;
+      });
+      if (Math.abs(window.scrollY - prevWinY) > 4) {
+        window.scrollTo(0, prevWinY);
+      }
+      state.lastCompletedSig = completedSig;
     }
 
-    function renderAll() {
+    function renderAll(forceCompleted) {
       if (!state.data) return;
       renderHeader(state.data);
-      renderTrials(state.data);
+      renderTrials(state.data, !!forceCompleted);
       renderPairs(state.data);
     }
 
     async function refresh() {
       try {
-        state.data = await fetchState();
-        renderAll();
+        const res = await fetchState();
+        state.data = res.data;
+        if (res.changed) {
+          renderAll(false);
+        } else {
+          // Only update relative timestamp text without touching trial boxes
+          document.getElementById("kpi-sync").textContent = fmtAgo(state.data.generated_utc);
+        }
       } catch (e) {
         document.getElementById("lt-live-status").textContent = "Reconnecting…";
       }
     }
 
     ["f-dataset", "f-pair", "f-arm", "f-model"].forEach(id => {
-      document.getElementById(id).addEventListener("change", renderAll);
+      document.getElementById(id).addEventListener("change", () => renderAll(true));
     });
-    document.getElementById("f-search").addEventListener("input", renderAll);
+    document.getElementById("f-search").addEventListener("input", () => renderAll(true));
     document.getElementById("btn-refresh").addEventListener("click", () => {
       state.commitEtag = null;
       state.loadedSha = null;
+      state.rateLimitedUntil = 0;
+      state.lastCompletedSig = null;
+      state.lastPairsSig = null;
       refresh();
     });
 
@@ -740,13 +877,13 @@
       btn.addEventListener("click", () => {
         state.view = btn.getAttribute("data-view");
         document.querySelectorAll(".lt-chip[data-view]").forEach(b => b.classList.toggle("is-active", b === btn));
-        renderAll();
+        renderAll(true);
       });
     });
     document.querySelector('.lt-chip[data-filter="refusals"]').addEventListener("click", function () {
       state.onlyRefusals = !state.onlyRefusals;
       this.classList.toggle("is-active", state.onlyRefusals);
-      renderAll();
+      renderAll(true);
     });
 
     refresh();
