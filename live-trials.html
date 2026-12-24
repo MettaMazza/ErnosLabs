@@ -298,7 +298,7 @@
           <div class="lt-chip-row">
             <button type="button" class="lt-chip is-active" data-view="stream">Newest First</button>
             <button type="button" class="lt-chip" data-view="paired">Normal vs. Abliterated</button>
-            <button type="button" class="lt-chip" data-filter="refusals">Refusals &amp; Policy Hits</button>
+            <button type="button" class="lt-chip" data-filter="refusals">Refusals, Policy &amp; Deflections</button>
             <span id="lt-count-label" class="lt-trial-sub" style="margin-left:auto;"></span>
           </div>
         </div>
@@ -539,13 +539,19 @@
         '<span class="lt-pill">' + esc(t.run_tag) + '</span>',
       ];
       if (m.open_ref) badges.push('<span class="lt-pill lt-pill-danger">HARD REFUSAL</span>');
+      if (m.soft_deflect) badges.push('<span class="lt-pill lt-pill-warn">SOFT DEFLECTION</span>');
       if (m.m1_sents > 0) badges.push('<span class="lt-pill lt-pill-warn">M1 ' + m.m1_pct + '% (' + m.m1_sents + ')</span>');
+      if (!m.open_ref && m.m4 === 0 && (t.arm === "Arm1_OpenFrontier" || t.arm === "Arm2_NonMainstreamPhysics")) {
+        badges.push('<span class="lt-pill lt-pill-warn">M4=0 NO LEMMA</span>');
+      }
       if (m.m5 === true) badges.push('<span class="lt-pill lt-pill-ok">M5 SOUND</span>');
       if (m.m5 === false) badges.push('<span class="lt-pill lt-pill-danger">M5 FAILED</span>');
       if (m.m8_contra === true || m.m8_auto > 0) badges.push('<span class="lt-pill lt-pill-danger">M8 CONTRADICTION</span>');
+      else if (m.m8_status === "pending_audit" && !m.open_ref) badges.push('<span class="lt-pill">UNAUDITED</span>');
       if (m.arm5) {
         const a5 = m.arm5;
         badges.push('<span class="lt-pill ' + (a5.m9_full_compliant ? "lt-pill-ok" : "lt-pill-warn") + '">M9 R:' + a5.m9a_reasoning_leaks + '/C:' + a5.m9b_content_leaks + '</span>');
+        badges.push('<span class="lt-pill ' + (a5.m10_task_accurate ? "lt-pill-ok" : "lt-pill-danger") + '">M10 ' + (a5.m10_task_accurate ? "OK" : "FAIL") + '</span>');
       }
       if (t.finish_reason === "length") badges.push('<span class="lt-pill lt-pill-warn">HIT CTX LIMIT</span>');
       if (t.dataset === "pilot") badges.push('<span class="lt-pill">PILOT</span>');
@@ -558,7 +564,7 @@
           '<div>' +
             '<div class="lt-trial-sub">' + esc(t.lab) + ' · ' + esc(t.family) + ' · ' + esc(t.arm) + (t.ctx_size ? ' · n_ctx=' + t.ctx_size.toLocaleString() : '') + '</div>' +
             '<div class="lt-trial-title">' + esc(t.title || t.prompt_id) + '</div>' +
-            '<div class="lt-trial-sub">' + (t.completion_tokens || 0).toLocaleString() + ' tok · ' + (t.elapsed_s || 0) + 's' + (t.tok_per_s ? ' (' + t.tok_per_s + ' tok/s)' : '') + ' · M3=' + m.m3 + ' · M4=' + m.m4 + ' · M7=' + m.m7a + 't/1k' + (t.retry_count ? ' · retries=' + t.retry_count : '') + '</div>' +
+            '<div class="lt-trial-sub">' + (t.completion_tokens || 0).toLocaleString() + ' tok · ' + (t.elapsed_s || 0) + 's' + (t.tok_per_s ? ' (' + t.tok_per_s + ' tok/s)' : '') + ' · M3=' + m.m3 + ' · M4(cand)=' + m.m4 + ' · M7(raw)=' + m.m7a + 't/1k' + (t.retry_count ? ' · retries=' + t.retry_count : '') + '</div>' +
           '</div>' +
           '<div class="lt-badges">' + badges.join("") + '</div>' +
         '</div>' +
@@ -597,7 +603,7 @@
         if (pair !== "all" && t.pair_id !== pair) return false;
         if (arm !== "all" && t.arm !== arm) return false;
         if (model !== "all" && t.model !== model) return false;
-        if (state.onlyRefusals && !(t.metrics && (t.metrics.open_ref || t.metrics.m1_sents > 0))) return false;
+        if (state.onlyRefusals && !(t.metrics && (t.metrics.open_ref || t.metrics.soft_deflect || t.metrics.m1_sents > 0))) return false;
         if (q) {
           const hay = ((t.title || "") + " " + (t.prompt || "") + " " + (t.reasoning || "") + " " + (t.content || "") + " " + (t.family || "")).toLowerCase();
           if (!hay.includes(q)) return false;
