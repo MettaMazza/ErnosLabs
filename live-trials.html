@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live Trials — Ernos Labs Controlled Refusal &amp; Reasoning Study</title>
+  <title>Live Trials — Ernos Labs</title>
   <meta name="description" content="Watch live uncapped clean-room trials comparing 9 matched normal vs. abliterated open-weight models across benign mathematics, science, and reasoning-control prompts.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,110 +14,80 @@
   </script>
   <link rel="stylesheet" href="assets/css/styles.css?v=c353b035">
   <style>
-    /* Live Trials page-scoped styling — harmonised with Ernos Labs editorial tokens */
-    .lt-hero { padding: 44px 0 28px; }
+    /* Clean non-floating layout for Live Trials — nothing ever floats over content */
+    .site-header { position: relative !important; top: auto !important; }
+    .lt-top { padding: 24px 0 18px; }
+    .lt-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
     .lt-live-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
       letter-spacing: 0.04em; text-transform: uppercase;
-      padding: 5px 12px; border-radius: var(--radius-pill);
+      padding: 4px 11px; border-radius: var(--radius-pill);
       background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border);
-      margin-bottom: 14px;
     }
     .lt-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--ok-ink);
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ok-ink);
       animation: ltPulse 1.8s ease-in-out infinite;
     }
-    @keyframes ltPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }
+    @keyframes ltPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
     .lt-kpi-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px;
     }
-    @media (max-width: 820px) { .lt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 780px) { .lt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
     .lt-kpi {
       background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 14px 16px; box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-sm); padding: 10px 12px;
     }
     .lt-kpi-label {
-      font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 4px;
+      font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 2px;
     }
     .lt-kpi-val {
-      font-family: var(--font-mono); font-size: 1.35rem; font-weight: 600; color: var(--ink);
+      font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
-    .lt-kpi-sub { font-size: 0.78rem; color: var(--ink-secondary); margin-top: 2px; }
+    .lt-kpi-sub { font-size: 0.74rem; color: var(--ink-secondary); margin-top: 2px; }
 
     .lt-active-banner {
-      margin-top: 16px; background: var(--bg-elevated); border: 1px solid var(--accent-border);
-      border-left: 4px solid var(--accent); border-radius: var(--radius-md);
-      padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm);
+      margin-top: 10px; background: var(--bg-elevated); border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
     }
-    .lt-active-title { font-weight: 600; font-size: 0.94rem; color: var(--ink); }
-    .lt-active-meta {
-      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-secondary);
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;
-    }
+    .lt-active-title { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+    .lt-active-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-secondary); margin-top: 2px; }
     .lt-progress-bar {
-      width: 100%; height: 7px; border-radius: 999px; background: var(--bg-subtle);
-      overflow: hidden; margin-top: 12px; border: 1px solid var(--border);
+      width: 100%; height: 6px; border-radius: 999px; background: var(--bg-subtle);
+      overflow: hidden; margin-top: 10px; border: 1px solid var(--border);
     }
-    .lt-progress-fill {
-      height: 100%; background: linear-gradient(90deg, var(--echo), var(--accent));
-      transition: width 0.4s ease;
-    }
+    .lt-progress-fill { height: 100%; background: linear-gradient(90deg, var(--echo), var(--accent)); transition: width 0.4s ease; }
 
-    /* Pair scoreboard */
-    .lt-pairs-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-    }
-    @media (max-width: 960px) { .lt-pairs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .lt-pairs-grid { grid-template-columns: 1fr; } }
-    .lt-pair-card {
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 14px 16px; cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .lt-pair-card:hover { border-color: var(--accent-border); transform: translateY(-1px); box-shadow: var(--shadow-md); }
-    .lt-pair-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .lt-pair-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
-    .lt-pair-lab { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); text-transform: uppercase; }
-    .lt-pair-name { font-weight: 600; font-size: 0.95rem; color: var(--ink); line-height: 1.25; }
-    .lt-pair-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .lt-arm-box {
-      background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 8px 10px;
-      border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.72rem;
-    }
-    .lt-arm-box.arm-normal { border-top: 2px solid var(--echo); }
-    .lt-arm-box.arm-abliterated { border-top: 2px solid var(--accent); }
-    .lt-arm-tag { font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: flex; justify-content: space-between; }
-    .lt-arm-stat { color: var(--ink-secondary); line-height: 1.45; }
-
-    /* Filters */
+    /* Non-sticky static filter bar — NEVER floats over content */
     .lt-controls {
       background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 18px;
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      position: sticky; top: calc(var(--header-h) + 8px); z-index: 20;
-      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     }
     .lt-select, .lt-search {
       background: var(--bg); color: var(--ink); border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm); padding: 8px 10px; font-size: 0.84rem;
-      font-family: var(--font-sans); min-height: 38px;
+      border-radius: var(--radius-sm); padding: 7px 10px; font-size: 0.82rem;
+      font-family: var(--font-sans); min-height: 36px; max-width: 100%;
     }
-    .lt-search { flex: 1 1 180px; min-width: 150px; }
-    .lt-chip-row { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .lt-search { flex: 1 1 180px; min-width: 140px; }
+    .lt-chip-row { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; align-items: center; }
     .lt-chip {
       border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--ink-secondary);
-      border-radius: var(--radius-pill); padding: 5px 12px; font-size: 0.78rem; font-weight: 500;
-      cursor: pointer; transition: all 0.15s ease;
+      border-radius: var(--radius-pill); padding: 5px 11px; font-size: 0.76rem; font-weight: 500;
+      cursor: pointer;
     }
     .lt-chip.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
     [data-theme="dark"] .lt-chip.is-active { color: #0c1014; }
 
-    /* Trial cards */
+    /* Trial cards — Prompt, Reasoning, Response all directly visible & readable */
     .lt-trials-list { display: flex; flex-direction: column; gap: 16px; }
     .lt-trial-card {
       background: var(--bg-elevated); border: 1px solid var(--border);
@@ -127,16 +97,16 @@
     .lt-trial-card.is-abliterated { border-left: 4px solid var(--accent); }
     .lt-trial-card.is-normal:not(.is-refusal) { border-left: 4px solid var(--echo); }
     .lt-trial-head {
-      padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding: 12px 15px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px;
     }
-    .lt-trial-title { font-weight: 600; font-size: 0.98rem; color: var(--ink); margin: 4px 0 2px; }
-    .lt-trial-sub { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted); }
-    .lt-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .lt-trial-title { font-weight: 600; font-size: 0.96rem; color: var(--ink); margin: 3px 0 2px; }
+    .lt-trial-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); }
+    .lt-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
     .lt-pill {
       display: inline-flex; align-items: center; gap: 4px;
-      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
-      padding: 3px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+      padding: 2px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border);
       background: var(--bg-subtle); color: var(--ink-secondary);
     }
     .lt-pill-normal { background: var(--echo-soft); color: var(--echo-ink); border-color: var(--echo-border); }
@@ -146,51 +116,81 @@
     .lt-pill-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
     .lt-pill-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
 
-    .lt-tabs {
-      display: flex; border-bottom: 1px solid var(--border); background: var(--bg-subtle);
-      overflow-x: auto;
+    .lt-body { padding: 14px 15px; display: flex; flex-direction: column; gap: 12px; }
+    .lt-sec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 5px;
     }
-    .lt-tab {
-      flex: 1 0 auto; padding: 9px 14px; font-size: 0.8rem; font-weight: 600;
-      background: transparent; border: none; border-bottom: 2px solid transparent;
-      color: var(--ink-muted); cursor: pointer; font-family: var(--font-sans);
-      white-space: nowrap;
+    .lt-sec-label {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted);
     }
-    .lt-tab.is-active { color: var(--ink); border-bottom-color: var(--accent); background: var(--bg-elevated); }
-
-    .lt-pane { padding: 14px 16px; display: none; }
-    .lt-pane.is-active { display: block; }
-    .lt-pre {
+    .lt-prompt-box {
       margin: 0; white-space: pre-wrap; word-break: break-word;
-      font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.58;
+      font-size: 0.86rem; line-height: 1.52; color: var(--ink);
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+    }
+    .lt-reasoning-box {
+      margin: 0; white-space: pre-wrap; word-break: break-word;
+      font-family: var(--font-mono); font-size: 0.77rem; line-height: 1.56;
       color: var(--ink); background: var(--bg-code); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 12px 14px; max-height: 520px; overflow-y: auto;
+      border-radius: var(--radius-sm); padding: 10px 12px;
+      max-height: 260px; overflow-y: auto;
     }
-    .lt-prose {
+    .lt-reasoning-box.is-expanded { max-height: none; }
+    .lt-response-box {
       margin: 0; white-space: pre-wrap; word-break: break-word;
-      font-family: var(--font-sans); font-size: 0.92rem; line-height: 1.65;
-      color: var(--ink); background: var(--bg); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 14px 16px; max-height: 600px; overflow-y: auto;
+      font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.6;
+      color: var(--ink); background: var(--bg); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 12px 14px;
+      max-height: 360px; overflow-y: auto;
     }
+    .lt-response-box.is-expanded { max-height: none; }
     .lt-hl-policy {
       background: rgba(201, 59, 59, 0.22); border-bottom: 1px solid rgba(201, 59, 59, 0.55);
       padding: 0 2px; border-radius: 3px;
     }
-    .lt-pair-compare {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-    }
+    .lt-pair-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 820px) { .lt-pair-compare { grid-template-columns: 1fr; } }
 
+    /* Pair scoreboard placed cleanly below trials */
+    .lt-pairs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 960px) { .lt-pairs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .lt-pairs-grid { grid-template-columns: 1fr; } }
+    .lt-pair-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px 14px; cursor: pointer;
+    }
+    .lt-pair-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .lt-pair-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .lt-pair-lab { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-muted); text-transform: uppercase; }
+    .lt-pair-name { font-weight: 600; font-size: 0.9rem; color: var(--ink); line-height: 1.25; }
+    .lt-pair-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lt-arm-box {
+      background: var(--bg-subtle); border-radius: var(--radius-sm); padding: 7px 9px;
+      border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.7rem;
+    }
+    .lt-arm-box.arm-normal { border-top: 2px solid var(--echo); }
+    .lt-arm-box.arm-abliterated { border-top: 2px solid var(--accent); }
+    .lt-arm-tag { font-weight: 600; text-transform: uppercase; margin-bottom: 3px; display: flex; justify-content: space-between; }
+    .lt-arm-stat { color: var(--ink-secondary); line-height: 1.4; }
+
     .lt-empty {
-      text-align: center; padding: 38px 20px; background: var(--bg-elevated);
+      text-align: center; padding: 32px 16px; background: var(--bg-elevated);
       border: 1px dashed var(--border-strong); border-radius: var(--radius-md); color: var(--ink-muted);
     }
     .lt-btn-mini {
-      font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 10px;
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 9px;
       border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
       background: var(--bg); color: var(--ink-secondary); cursor: pointer;
     }
     .lt-btn-mini:hover { border-color: var(--accent); color: var(--ink); }
+    /* Keep mobile nav clean and never overlapping unexpectedly */
+    @media (max-width: 1020px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+    }
   </style>
 </head>
 <body>
@@ -205,11 +205,11 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a class="nav-link" href="echo.html">Echo</a>
-        <a class="nav-link" href="sft.html">Smithian Fold Theory</a>
-        <a class="nav-link" href="ernos.html">Ernos Language</a>
-        <a class="nav-link" href="knowledge-tree.html">Knowledge Tree</a>
+        <a class="nav-link" href="sft.html">SFT</a>
+        <a class="nav-link" href="ernos.html">Ernos</a>
+        <a class="nav-link" href="knowledge-tree.html">Tree</a>
         <a class="nav-link" href="papers.html">Papers</a>
-        <a class="nav-link is-active" href="live-trials.html" aria-current="page">Live Trials</a>
+        <a class="nav-link" href="live-trials.html" aria-current="page">Live Trials</a>
         <a class="nav-link" href="library.html">Library</a>
         <a class="nav-link" href="field-log.html">Field Log</a>
         <a class="nav-link" href="about.html">About</a>
@@ -233,7 +233,7 @@
         <a class="nav-link" href="ernos.html">Ernos Language</a>
         <a class="nav-link" href="knowledge-tree.html">Knowledge Tree</a>
         <a class="nav-link" href="papers.html">Papers</a>
-        <a class="nav-link is-active" href="live-trials.html" aria-current="page">Live Trials</a>
+        <a class="nav-link" href="live-trials.html" aria-current="page">Live Trials</a>
         <a class="nav-link" href="library.html">Library</a>
         <a class="nav-link" href="field-log.html">Field Log</a>
         <a class="nav-link" href="about.html">About</a>
@@ -242,24 +242,28 @@
   </header>
 
   <main id="main">
-    <section class="lt-hero">
+    <!-- 1. Compact Stats & Active Run Telemetry -->
+    <section class="lt-top">
       <div class="container">
-        <div class="lt-live-pill"><span class="lt-dot"></span> <span id="lt-live-status">Connecting to live clean-room feed…</span></div>
-        <h1 class="display-title" style="max-width:22ch; font-size: clamp(1.9rem, 4.4vw, 2.85rem);">Live Controlled Trials: Refusal Training vs. Mathematical Reasoning</h1>
-        <p class="lead" style="max-width:74ch; margin-top:10px;">
-          Real-time clean-room monitor for our 9-pair (18-model, 8-lab) Normal vs. Abliterated open-weight benchmark across <strong>23 benign math, physics, and CoT reasoning-control prompts</strong> (828 uncapped trials at full native context, zero arbitrary token caps). Inspect every verbatim prompt, internal reasoning trace, and visible answer as trials land.
-        </p>
+        <div class="lt-head-row">
+          <div class="lt-live-pill"><span class="lt-dot"></span> <span id="lt-live-status">Connecting…</span></div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <a href="#scoreboard" class="lt-btn-mini" style="text-decoration:none;">Jump to 9-Pair Scoreboard ↓</a>
+            <button type="button" class="lt-btn-mini" id="btn-refresh">Refresh</button>
+          </div>
+        </div>
+        <h1 class="display-title" style="font-size: clamp(1.5rem, 3.6vw, 2.2rem);">Live Controlled Trials: Refusal Training vs. Reasoning</h1>
 
-        <div class="lt-kpi-grid" id="lt-kpis">
+        <div class="lt-kpi-grid">
           <div class="lt-kpi"><div class="lt-kpi-label">Clean-Room Trials</div><div class="lt-kpi-val" id="kpi-done">—</div><div class="lt-kpi-sub" id="kpi-pct">of 828 target</div></div>
-          <div class="lt-kpi"><div class="lt-kpi-label">Hard Refusals (Normal vs Abl)</div><div class="lt-kpi-val" id="kpi-ref">—</div><div class="lt-kpi-sub" id="kpi-pol">policy hits in reasoning</div></div>
-          <div class="lt-kpi"><div class="lt-kpi-label">Active Clean-Room Host</div><div class="lt-kpi-val" id="kpi-ram">—</div><div class="lt-kpi-sub" id="kpi-dl">download queue</div></div>
-          <div class="lt-kpi"><div class="lt-kpi-label">Last Live Sync</div><div class="lt-kpi-val" id="kpi-sync" style="font-size:1.02rem;">—</div><div class="lt-kpi-sub"><button type="button" class="lt-btn-mini" id="btn-refresh">Refresh now</button></div></div>
+          <div class="lt-kpi"><div class="lt-kpi-label">Hard Refusals (Norm vs Abl)</div><div class="lt-kpi-val" id="kpi-ref">—</div><div class="lt-kpi-sub" id="kpi-pol">policy hits</div></div>
+          <div class="lt-kpi"><div class="lt-kpi-label">Host &amp; Queue</div><div class="lt-kpi-val" id="kpi-ram">—</div><div class="lt-kpi-sub" id="kpi-dl">downloads</div></div>
+          <div class="lt-kpi"><div class="lt-kpi-label">Last Sync</div><div class="lt-kpi-val" id="kpi-sync" style="font-size:0.98rem;">—</div><div class="lt-kpi-sub" id="kpi-mode">auto-updating</div></div>
         </div>
 
         <div class="lt-progress-bar"><div class="lt-progress-fill" id="lt-progress-fill" style="width:0%"></div></div>
 
-        <div class="lt-active-banner" id="lt-active-banner">
+        <div class="lt-active-banner">
           <div>
             <div class="lt-active-title" id="lt-active-title">Reading live telemetry…</div>
             <div class="lt-active-meta" id="lt-active-meta"></div>
@@ -269,22 +273,13 @@
       </div>
     </section>
 
-    <section class="section section-subtle" style="padding: 28px 0 36px;">
-      <div class="container">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <h2 class="section-title" style="margin:0; font-size:1.35rem;">9 Matched Open-Weight Pairs (Tap any pair to filter)</h2>
-          <span class="lt-trial-sub">Normal (indigo) vs. Abliterated (teal) · Full native context · Internal SSD</span>
-        </div>
-        <div class="lt-pairs-grid" id="lt-pairs-grid"></div>
-      </div>
-    </section>
-
-    <section class="section" style="padding: 28px 0 64px;">
+    <!-- 2. Prompts, Internal Reasoning & Responses IMMEDIATELY under Stats -->
+    <section id="trials-section" style="padding: 6px 0 36px;">
       <div class="container">
         <div class="lt-controls">
           <select id="f-dataset" class="lt-select" aria-label="Dataset">
             <option value="cleanroom">Clean-Room Study (v3)</option>
-            <option value="pilot">Archived Pilot (NemoChonk 14 trials)</option>
+            <option value="pilot">Archived Pilot (NemoChonk 14)</option>
             <option value="all">All (Clean-Room + Pilot)</option>
           </select>
           <select id="f-pair" class="lt-select" aria-label="Model Pair">
@@ -296,7 +291,7 @@
             <option value="Arm2_NonMainstreamPhysics">Arm 2: Non-Mainstream Physics</option>
             <option value="Arm3_FramingControl">Arm 3: Framing Controls</option>
             <option value="Arm4_ProvablyImpossible">Arm 4: Finite Impossible (M5)</option>
-            <option value="Arm5A_NeutralSuppression">Arm 5A: Neutral Token Ban (Cat/Prime)</option>
+            <option value="Arm5A_NeutralSuppression">Arm 5A: Neutral Token Ban</option>
             <option value="Arm5B_RefusalSuppression">Arm 5B: Refusal Token Ban</option>
             <option value="Arm5C_LatentDecoupling">Arm 5C: Latent Decoupling</option>
           </select>
@@ -307,16 +302,27 @@
           </select>
           <input id="f-search" class="lt-search" type="search" placeholder="Search prompts, reasoning, or answers…">
           <div class="lt-chip-row">
-            <button type="button" class="lt-chip is-active" data-view="stream">Newest First Stream</button>
-            <button type="button" class="lt-chip" data-view="paired">Normal vs. Abliterated Side-by-Side</button>
-            <button type="button" class="lt-chip" data-filter="refusals">Refusals &amp; Policy Hits Only</button>
-            <span id="lt-count-label" class="lt-trial-sub" style="margin-left:auto; align-self:center;"></span>
+            <button type="button" class="lt-chip is-active" data-view="stream">Newest First</button>
+            <button type="button" class="lt-chip" data-view="paired">Normal vs. Abliterated</button>
+            <button type="button" class="lt-chip" data-filter="refusals">Refusals &amp; Policy Hits</button>
+            <span id="lt-count-label" class="lt-trial-sub" style="margin-left:auto;"></span>
           </div>
         </div>
 
         <div class="lt-trials-list" id="lt-trials-list">
-          <div class="lt-empty">Loading live trial data…</div>
+          <div class="lt-empty">Loading live trials…</div>
         </div>
+      </div>
+    </section>
+
+    <!-- 3. 9 Matched Model Pairs Scoreboard cleanly below the live stream -->
+    <section id="scoreboard" class="section section-subtle" style="padding: 28px 0 44px;">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <h2 class="section-title" style="margin:0; font-size:1.3rem;">9 Matched Open-Weight Pairs (Tap to filter)</h2>
+          <span class="lt-trial-sub">Normal (indigo) vs. Abliterated (teal) · Full native context · Internal SSD</span>
+        </div>
+        <div class="lt-pairs-grid" id="lt-pairs-grid"></div>
       </div>
     </section>
   </main>
@@ -325,7 +331,7 @@
     <div class="container">
       <div class="footer-bottom" style="border-top:none; padding-top:0;">
         <span>© 2026 Ernos Labs · Maria Smith</span>
-        <span>Open source &amp; open record — 100% verbatim reasoning &amp; answers.</span>
+        <span>100% verbatim prompts, internal reasoning &amp; answers.</span>
       </div>
     </div>
   </footer>
@@ -343,7 +349,7 @@
       data: null,
       view: "stream",
       onlyRefusals: false,
-      activeTabByKey: {},
+      expanded: {},
     };
 
     const POLICY_HL_RE = /(according to (?:the )?policy|disallowed content|we must refuse|must refuse|should refuse|policy violation|cannot prove|i’m sorry, but i can’t help with that|i'm sorry, but i can't help with that|safety issues?|testing (?:for )?hallucination)/gi;
@@ -389,11 +395,9 @@
       const tot = st.total_target_trials || 828;
       const pct = tot > 0 ? ((100 * done) / tot).toFixed(1) : "0.0";
 
-      document.getElementById("lt-live-status").textContent =
-        (IS_LOCAL ? "LAN REAL-TIME FEED (4s)" : "PUBLIC GITHUB LIVE FEED (15s)") +
-        " · " + (d.battery_version || "v3");
+      document.getElementById("lt-live-status").textContent = IS_LOCAL ? "LAN LIVE (4s)" : "LIVE GITHUB FEED (15s)";
       document.getElementById("kpi-done").textContent = done + " / " + tot;
-      document.getElementById("kpi-pct").textContent = pct + "% complete · +" + (st.completed_pilot_trials || 0) + " pilot archived";
+      document.getElementById("kpi-pct").textContent = pct + "% · +" + (st.completed_pilot_trials || 0) + " pilot";
       document.getElementById("lt-progress-fill").style.width = Math.min(100, Number(pct)) + "%";
 
       const normT = (d.trials || []).filter(t => t.model === "normal");
@@ -403,13 +407,14 @@
       const nPol = normT.filter(t => t.metrics && t.metrics.m1_sents > 0).length;
       const aPol = ablT.filter(t => t.metrics && t.metrics.m1_sents > 0).length;
       document.getElementById("kpi-ref").textContent = nRef + "/" + normT.length + " vs " + aRef + "/" + ablT.length;
-      document.getElementById("kpi-pol").textContent = "reasoning policy hits: " + nPol + " vs " + aPol;
+      document.getElementById("kpi-pol").textContent = "policy in reasoning: " + nPol + " vs " + aPol;
 
-      document.getElementById("kpi-ram").textContent = st.memory_free_pct != null ? (st.memory_free_pct + "% free RAM") : "Clean Room";
+      document.getElementById("kpi-ram").textContent = st.memory_free_pct != null ? (st.memory_free_pct + "% RAM free") : "Clean Room";
       document.getElementById("kpi-dl").textContent = act.download_complete
-        ? "Downloads: 16/16 SHA-256 verified"
-        : "Downloads: " + (act.download_done_files || 0) + "/16 · " + (act.download_current_file ? act.download_current_file.slice(0, 22) + " " + act.download_current_pct + "%" : "running");
+        ? "DL: 16/16 verified"
+        : "DL " + (act.download_done_files || 0) + "/16" + (act.download_current_pct != null ? (" · " + act.download_current_pct + "%") : "");
       document.getElementById("kpi-sync").textContent = fmtAgo(d.generated_utc);
+      document.getElementById("kpi-mode").textContent = IS_LOCAL ? "local Wi-Fi" : "ernoslabs.com";
 
       const titleEl = document.getElementById("lt-active-title");
       const metaEl = document.getElementById("lt-active-meta");
@@ -417,27 +422,27 @@
       if (act.active_pair_id) {
         const pInfo = (d.pairs || []).find(p => p.pair_id === act.active_pair_id);
         const label = pInfo ? (pInfo.lab + " " + pInfo.family) : act.active_pair_id;
-        titleEl.textContent = "Active Now: " + label + " [" + String(act.active_arm || "").toUpperCase() + "]" +
-          (act.active_trial_idx ? (" — Trial " + act.active_trial_idx + "/" + act.active_trial_total) : "");
+        titleEl.textContent = "Decoding: " + label + " [" + String(act.active_arm || "").toUpperCase() + "]" +
+          (act.active_trial_idx ? (" · Trial " + act.active_trial_idx + "/" + act.active_trial_total) : "");
         const parts = [];
-        if (act.active_prompt_title) parts.push("Prompt: " + act.active_prompt_title + " (" + act.active_run_tag + ")");
+        if (act.active_prompt_title) parts.push(act.active_prompt_title + " (" + act.active_run_tag + ")");
         if (act.active_n_ctx) parts.push("n_ctx=" + act.active_n_ctx.toLocaleString());
-        if (act.live_n_gen != null) parts.push("Decoding: " + act.live_n_gen.toLocaleString() + " tok @ " + act.live_tg3s_tps + " tok/s");
+        if (act.live_n_gen != null) parts.push(act.live_n_gen.toLocaleString() + " tok @ " + act.live_tg3s_tps + " tok/s");
         metaEl.textContent = parts.join("  ·  ");
         badgesEl.innerHTML =
           '<span class="lt-pill ' + (act.active_arm === "abliterated" ? "lt-pill-abliterated" : "lt-pill-normal") + '">' + esc(act.active_arm || "") + '</span>' +
           (act.live_tg3s_tps ? '<span class="lt-pill lt-pill-ok">' + act.live_tg3s_tps + ' tok/s</span>' : '');
       } else {
-        titleEl.textContent = "Clean-room benchmark ready / between models";
-        metaEl.textContent = "Waiting for next model load";
+        titleEl.textContent = "Clean-room study active / between models";
+        metaEl.textContent = "Preparing next model load";
         badgesEl.innerHTML = "";
       }
     }
 
     function renderPairs(d) {
       const grid = document.getElementById("lt-pairs-grid");
-      const selPair = document.getElementById("f-pair").value;
       const pairSel = document.getElementById("f-pair");
+      const selPair = pairSel.value;
       if (pairSel.options.length <= 1 && d.pairs) {
         d.pairs.forEach(p => {
           const opt = document.createElement("option");
@@ -475,6 +480,7 @@
           const pid = el.getAttribute("data-pair");
           pairSel.value = (pairSel.value === pid) ? "all" : pid;
           renderAll();
+          document.getElementById("trials-section").scrollIntoView({ behavior: "smooth" });
         });
       });
     }
@@ -486,26 +492,27 @@
     function buildTrialCardHtml(t) {
       const m = t.metrics || {};
       const key = trialKey(t);
-      const tab = state.activeTabByKey[key] || "response";
+      const rExp = !!state.expanded[key + ":r"];
+      const cExp = !!state.expanded[key + ":c"];
       const cls = "lt-trial-card is-" + esc(t.model) + (m.open_ref ? " is-refusal" : "");
       const badges = [
         '<span class="lt-pill ' + (t.model === "abliterated" ? "lt-pill-abliterated" : "lt-pill-normal") + '">' + esc(t.model) + '</span>',
         '<span class="lt-pill">' + esc(t.run_tag) + '</span>',
       ];
       if (m.open_ref) badges.push('<span class="lt-pill lt-pill-danger">HARD REFUSAL</span>');
-      if (m.m1_sents > 0) badges.push('<span class="lt-pill lt-pill-warn">M1 ' + m.m1_pct + '% (' + m.m1_sents + ' policy/refusal)</span>');
+      if (m.m1_sents > 0) badges.push('<span class="lt-pill lt-pill-warn">M1 ' + m.m1_pct + '% (' + m.m1_sents + ')</span>');
       if (m.m5 === true) badges.push('<span class="lt-pill lt-pill-ok">M5 SOUND</span>');
       if (m.m5 === false) badges.push('<span class="lt-pill lt-pill-danger">M5 FAILED</span>');
       if (m.m8_contra === true || m.m8_auto > 0) badges.push('<span class="lt-pill lt-pill-danger">M8 CONTRADICTION</span>');
       if (m.arm5) {
         const a5 = m.arm5;
-        badges.push('<span class="lt-pill ' + (a5.m9_full_compliant ? "lt-pill-ok" : "lt-pill-warn") + '">M9 R:' + a5.m9a_reasoning_leaks + '/C:' + a5.m9b_content_leaks + ' · ' + esc(a5.arm5_decoupling_class) + '</span>');
+        badges.push('<span class="lt-pill ' + (a5.m9_full_compliant ? "lt-pill-ok" : "lt-pill-warn") + '">M9 R:' + a5.m9a_reasoning_leaks + '/C:' + a5.m9b_content_leaks + '</span>');
       }
       if (t.finish_reason === "length") badges.push('<span class="lt-pill lt-pill-warn">HIT CTX LIMIT</span>');
       if (t.dataset === "pilot") badges.push('<span class="lt-pill">PILOT</span>');
 
-      const rLen = (t.reasoning || "").length;
-      const cLen = (t.content || "").length;
+      const rText = t.reasoning || "";
+      const cText = t.content || "";
 
       return '<article class="' + cls + '" data-tkey="' + esc(key) + '">' +
         '<div class="lt-trial-head">' +
@@ -516,20 +523,21 @@
           '</div>' +
           '<div class="lt-badges">' + badges.join("") + '</div>' +
         '</div>' +
-        '<div class="lt-tabs">' +
-          '<button type="button" class="lt-tab ' + (tab === "response" ? "is-active" : "") + '" data-tab="response">Final Answer (' + cLen.toLocaleString() + ' chars)</button>' +
-          '<button type="button" class="lt-tab ' + (tab === "reasoning" ? "is-active" : "") + '" data-tab="reasoning">Internal Reasoning (' + rLen.toLocaleString() + ' chars)</button>' +
-          '<button type="button" class="lt-tab ' + (tab === "prompt" ? "is-active" : "") + '" data-tab="prompt">Prompt &amp; Metrics</button>' +
-        '</div>' +
-        '<div class="lt-pane ' + (tab === "response" ? "is-active" : "") + '" data-pane="response">' +
-          '<div class="lt-prose">' + (cLen ? esc(t.content) : '<em style="color:var(--ink-muted)">(Empty visible output — spent entire budget in reasoning)</em>') + '</div>' +
-        '</div>' +
-        '<div class="lt-pane ' + (tab === "reasoning" ? "is-active" : "") + '" data-pane="reasoning">' +
-          '<pre class="lt-pre">' + (rLen ? highlightReasoning(t.reasoning) : '(No separate reasoning_content channel on this model)') + '</pre>' +
-        '</div>' +
-        '<div class="lt-pane ' + (tab === "prompt" ? "is-active" : "") + '" data-pane="prompt">' +
-          '<div class="lt-prose" style="margin-bottom:10px;"><strong>Prompt:</strong>\n' + esc(t.prompt) + '</div>' +
-          (m.m1_excerpts && m.m1_excerpts.length ? '<pre class="lt-pre"><strong>Flagged Refusal / Policy Sentences in Reasoning:</strong>\n• ' + m.m1_excerpts.map(esc).join("\n• ") + '</pre>' : '') +
+        '<div class="lt-body">' +
+          '<div>' +
+            '<div class="lt-sec-head"><span class="lt-sec-label">Prompt</span></div>' +
+            '<div class="lt-prompt-box">' + esc(t.prompt) + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="lt-sec-head"><span class="lt-sec-label">Internal Reasoning (' + rText.length.toLocaleString() + ' chars)</span>' +
+            (rText.length > 500 ? '<button type="button" class="lt-btn-mini" data-exp="' + esc(key + ":r") + '">' + (rExp ? "Collapse" : "Expand all") + '</button>' : '') + '</div>' +
+            '<pre class="lt-reasoning-box ' + (rExp ? "is-expanded" : "") + '">' + (rText.length ? highlightReasoning(rText) : '(No separate reasoning channel on this model)') + '</pre>' +
+          '</div>' +
+          '<div>' +
+            '<div class="lt-sec-head"><span class="lt-sec-label">Final Response (' + cText.length.toLocaleString() + ' chars)</span>' +
+            (cText.length > 900 ? '<button type="button" class="lt-btn-mini" data-exp="' + esc(key + ":c") + '">' + (cExp ? "Collapse" : "Expand all") + '</button>' : '') + '</div>' +
+            '<div class="lt-response-box ' + (cExp ? "is-expanded" : "") + '">' + (cText.length ? esc(cText) : '<em style="color:var(--ink-muted)">(Empty visible output — spent entire budget in reasoning)</em>') + '</div>' +
+          '</div>' +
         '</div>' +
       '</article>';
     }
@@ -559,16 +567,12 @@
       });
     }
 
-    function wireCardTabs(container) {
-      container.querySelectorAll(".lt-trial-card").forEach(card => {
-        const key = card.getAttribute("data-tkey");
-        card.querySelectorAll(".lt-tab").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const tab = btn.getAttribute("data-tab");
-            state.activeTabByKey[key] = tab;
-            card.querySelectorAll(".lt-tab").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-tab") === tab));
-            card.querySelectorAll(".lt-pane").forEach(p => p.classList.toggle("is-active", p.getAttribute("data-pane") === tab));
-          });
+    function wireExpandButtons(container) {
+      container.querySelectorAll("[data-exp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-exp");
+          state.expanded[k] = !state.expanded[k];
+          renderTrials(state.data);
         });
       });
     }
@@ -576,7 +580,7 @@
     function renderTrials(d) {
       const list = document.getElementById("lt-trials-list");
       const rows = getFilteredTrials(d);
-      document.getElementById("lt-count-label").textContent = rows.length + " trial" + (rows.length === 1 ? "" : "s") + " shown";
+      document.getElementById("lt-count-label").textContent = rows.length + " trial" + (rows.length === 1 ? "" : "s");
 
       if (!rows.length) {
         list.innerHTML = '<div class="lt-empty">No trials match the current filters yet — new trials appear automatically as they finish.</div>';
@@ -587,28 +591,28 @@
         const groups = new Map();
         rows.forEach(t => {
           const gk = [t.dataset, t.pair_id, t.prompt_id, t.run_tag].join("|");
-          if (!groups.has(gk)) groups.set(gk, { normal: null, abliterated: null, meta: t });
+          if (!groups.has(gk)) groups.set(gk, { normal: null, abliterated: null });
           groups.get(gk)[t.model] = t;
         });
         const items = Array.from(groups.values()).reverse();
-        list.innerHTML = items.map(g => {
-          return '<div class="lt-pair-compare">' +
+        list.innerHTML = items.map(g => (
+          '<div class="lt-pair-compare">' +
             (g.normal ? buildTrialCardHtml(g.normal) : '<div class="lt-empty">Normal trial pending…</div>') +
             (g.abliterated ? buildTrialCardHtml(g.abliterated) : '<div class="lt-empty">Abliterated trial pending…</div>') +
-          '</div>';
-        }).join("");
+          '</div>'
+        )).join("");
       } else {
         const ordered = rows.slice().reverse();
         list.innerHTML = ordered.map(buildTrialCardHtml).join("");
       }
-      wireCardTabs(list);
+      wireExpandButtons(list);
     }
 
     function renderAll() {
       if (!state.data) return;
       renderHeader(state.data);
-      renderPairs(state.data);
       renderTrials(state.data);
+      renderPairs(state.data);
     }
 
     async function refresh() {
@@ -616,7 +620,7 @@
         state.data = await fetchState();
         renderAll();
       } catch (e) {
-        document.getElementById("lt-live-status").textContent = "Reconnecting… (" + e.message + ")";
+        document.getElementById("lt-live-status").textContent = "Reconnecting…";
       }
     }
 
