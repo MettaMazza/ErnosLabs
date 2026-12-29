@@ -9,6 +9,15 @@
 
   const COLLECTIONS = [
     {
+      id: "observer",
+      label: "The Observer",
+      title: "The Observer",
+      description:
+        "Book One — where Maria Smith's real-life account meets Echo, Smithian Fold Theory, The Smithian Aether Hypothesis, and a 2081 speculative future.",
+      badgeClass: "badge-sft",
+      gridClass: "",
+    },
+    {
       id: "documentary",
       label: "Documentary",
       title: "Behind the Creator",
@@ -47,6 +56,15 @@
   ];
 
   const BOOKS = [
+    {
+      id: "the-observer",
+      collection: "observer",
+      title: "The Observer: Something Almost Remembered",
+      summary:
+        "Book One — memoir through Chapter Nine, followed by a speculative 2081 narrative built around Echo, Smithian Fold Theory, and a temporal information war.",
+      words: 68475,
+      file: "content/library/the-observer.md",
+    },
     {
       id: "behind-the-creator",
       collection: "documentary",

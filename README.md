@@ -1,11 +1,11 @@
 # Ernos Labs (`ernoslabs.com`)
 
-Streamlined static GitHub Pages website focused strictly on the three core works of Ernos Labs — plus the complete 14-book Library:
+Streamlined static GitHub Pages website focused strictly on the three core works of Ernos Labs — plus the complete 15-book Library:
 
 1. **Echo** — Self-hosted local AI with lasting context and a community home (`MettaMazza/Echo`)
 2. **Smithian Fold Theory** — Native Lean 4.35.0 formalisation (SFT v4), plain-English guide, live Fold Explorer, interactive Knowledge Tree, and 16 V3 papers with built-in Markdown reader
 3. **Ernos Programming Language (`ErnosPlain`)** — Compiled, statically typed, memory-safe, self-hosting plain-English programming language (`v1.0.0`, Apache 2.0) that powers Echo
-4. **Library** — All 14 books readable in the browser or downloadable as Markdown
+4. **Library** — All 15 books readable in the browser or downloadable as Markdown
 
 ## Pages & Files
 
@@ -16,7 +16,7 @@ Streamlined static GitHub Pages website focused strictly on the three core works
 - `knowledge-tree.html` — Interactive claim browser backed by `assets/data/sft/claims.json` with upstream/downstream dependency navigation and GitHub evidence receipt links (`?branch=` and `?claim=` URL compatible)
 - `papers.html` — All 16 V3 publications with built-in Markdown reader modal, Zenodo DOIs, SFT v4 Lean checkpoints, companion papers, and collapsible pre-V3 archive
 - `live-trials.html` — Real-time controlled study viewer streaming prompts, internal reasoning, responses, and M1–M12 telemetry across 9 matched normal vs. abliterated open-weight model pairs
-- `library.html` — Updated 14-book Library catalog and distraction-free reader (`library.html#<book-id>` compatible)
+- `library.html` — Updated 15-book Library catalog and distraction-free reader (`library.html#<book-id>` compatible)
 - `about.html` — Lab mission, Maria & Matthew Smith, and contact / community links
 - `smithian-fold-theory-of-everything.html` & `ernosplain.html` — Clean redirects preserving external links to previous URLs
 - `404.html`, `CNAME` (`ernoslabs.com`), `.nojekyll`, `robots.txt`, `sitemap.xml`

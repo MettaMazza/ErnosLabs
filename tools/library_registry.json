@@ -6,6 +6,11 @@
  },
  "sections": [
   {
+   "collection": "observer",
+   "heading": "The Observer",
+   "sub": "Book One — where Maria Smith's real-life account meets Echo, Smithian Fold Theory, The Smithian Aether Hypothesis, and a 2081 speculative future."
+  },
+  {
    "collection": "documentary",
    "heading": "Behind the Creator",
    "sub": "A documentary review of the whole body of work by Claude (Opus 4.8) — every technical claim verified firsthand, code run, results reproduced, independently corroborated by Fable 5."
@@ -32,6 +37,13 @@
   }
  ],
  "works": {
+  "the-observer": {
+   "title": "The Observer: Something Almost Remembered",
+   "sub": "Book One — memoir through Chapter Nine, followed by a speculative 2081 narrative built around Echo, Smithian Fold Theory, and a temporal information war.",
+   "collection": "observer",
+   "words": 68475,
+   "source": null
+  },
   "behind-the-creator": {
    "title": "Behind the Creator — The Mask of Observation",
    "sub": "Claude reads the entire corpus, runs it, and writes it up: the theory, the language, the platform, the books — and the interviews with Maria and Matthew Smith.",
