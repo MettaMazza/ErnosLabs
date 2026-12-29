@@ -6426,8 +6426,6 @@ Far down the line Ruth got the third cabinet running.
 
 The third bell never sounded. Somebody tore the bell wire out of the wall. The green lamps along the coast kept coming on.
 
-The letter had been full of instructions, even down to what to feed the cabinets. What Nell wanted was something Maria had kept out of the files, something she’d given a friend to pass on. She was six again, tracing letters in bean water under a table.
-
 Maria had left careful instructions for whoever got the machine working. Nell had read them until the ink came off on her fingers. Now she wanted something for the six-year-old under the table. Something Maria might have given a friend to pass on.
 
 “Did she leave anything for me?”

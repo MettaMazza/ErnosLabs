@@ -62,7 +62,7 @@
       title: "The Observer: Something Almost Remembered",
       summary:
         "Book One — memoir through Chapter Nine, followed by a speculative 2081 narrative built around Echo, Smithian Fold Theory, and a temporal information war.",
-      words: 68475,
+      words: 68428,
       file: "content/library/the-observer.md",
     },
     {
